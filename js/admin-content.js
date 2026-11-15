@@ -11,7 +11,7 @@ const CONTENT_FIELDS = [
   { key: 'hero_title_line2', label: 'Hero — Título línea 2 (en cursiva)', type: 'text' },
   { key: 'hero_subtitle', label: 'Hero — Subtítulo', type: 'textarea' },
   { key: 'hero_image_url', label: 'Foto de Portada (Home) — Reemplaza el cafetal', type: 'image' },
-  { key: 'section_sub_home_teachers', label: 'Home — Subtítulo Sección Profesores ("Learn directly with certified native educators...")', type: 'textarea' },
+  { key: 'section_sub_home_teachers', label: 'Home — Subtítulo Sección Profesores ("Learn directly with expert native tutors...")', type: 'textarea' },
   { key: 'terms_pdf_url', label: 'Términos y Condiciones (Subir archivo PDF para el pie de página)', type: 'file' },
   { key: 'stat_1_number', label: 'Estadística 1 — Número (ej: 500+)', type: 'text' },
   { key: 'stat_1_label', label: 'Estadística 1 — Etiqueta (ej: Students)', type: 'text' },

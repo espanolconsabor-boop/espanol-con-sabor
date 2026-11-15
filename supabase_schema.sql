@@ -141,7 +141,7 @@ INSERT INTO public.teachers (name, city, bio, photo_url, display_order)
 VALUES
   ('Camila Acosta', 'Medellín, Antioquia', 'Specialty: Conversational Spanish & Business Spanish. Passionate about Colombian history and literature.', 'images/teacher_camila.jpg', 0),
   ('Valentina Restrepo', 'Bogotá, D.C.', 'Specialty: Pronunciation & Cultural Immersion. Native Paisa with an ear for dialect nuances.', 'images/teacher_valentina.jpg', 1),
-  ('Santiago Moreno', 'Cali, Valle del Cauca', 'Specialty: DELE Exam Preparation & Grammar. Certified teacher with dynamic immersion exercises.', 'images/teacher_santiago.jpg', 2)
+  ('Santiago Moreno', 'Cali, Valle del Cauca', 'Specialty: DELE Exam Preparation & Grammar. Expert native tutor with dynamic immersion exercises.', 'images/teacher_santiago.jpg', 2)
 ON CONFLICT DO NOTHING;
 
 -- Reseñas iniciales
@@ -185,7 +185,7 @@ ON CONFLICT DO NOTHING;
 INSERT INTO public.faqs (question, answer, display_order)
 VALUES
   ('What makes Colombian Spanish the best for learners?', 'Colombian Spanish — especially from Bogotá and the Andean region — is globally considered the clearest, most neutral, and most melodic Spanish in the world. It has clear vowel articulation, minimal consonant drops, and a natural rhythm that makes it ideal for beginners and advanced learners alike.', 0),
-  ('How does the $15 trial class work?', 'Your trial class is a full 30-minute private 1-on-1 session with a certified native teacher. You will discuss your goals, assess your current level, and experience our cultural methodology firsthand. No subscription or long-term commitment required.', 1),
+  ('How does the $15 trial class work?', 'Your trial class is a full 30-minute private 1-on-1 session with an expert native tutor. You will discuss your goals, assess your current level, and experience our cultural methodology firsthand. No subscription or long-term commitment required.', 1),
   ('Can I choose or change my teacher?', 'Yes! You can choose your teacher when booking and change at any time. All our teachers follow the same unified curriculum and keep detailed notes on your progress, so you will never lose continuity.', 2),
   ('What levels do you teach?', 'We teach all levels: Complete Beginner (A1), Elementary (A2), Intermediate (B1/B2), and Advanced/Fluent (C1/C2). We also offer specialized tracks for Medical Spanish, Business Spanish, and DELE exam preparation.', 3),
   ('What platform are classes held on?', 'All classes take place over Zoom or Google Meet. You will receive a calendar invite and direct link immediately upon booking.', 4),
