@@ -86,11 +86,11 @@ async function loadTeachers() {
     console.warn('Error loading teachers:', tchErr);
   }
 
-  // 2. Cargar desde 'tutors' (donde están fotos de perfil/home actualizadas y bios de agendamiento)
+  // 2. Cargar desde RPC seguro 'get_public_tutors' (sin exponer PINs ni tokens privados)
   const tutorsMap = {};
   let tutorsList = [];
   try {
-    const { data: tutData } = await supabaseClient.from('tutors').select('*');
+    const { data: tutData } = await supabaseClient.rpc('get_public_tutors');
     if (tutData && tutData.length) {
       tutorsList = tutData;
       tutData.forEach(tut => {
@@ -193,17 +193,22 @@ async function loadTeachers() {
       const ytId = extractYouTubeId(t.video_url);
       const bookHref = slug ? `reservar.html?tutor=${slug}` : `reservar.html`;
 
+      const isDirectVideo = t.video_url && /\.(mp4|webm|mov)(\?|$)/i.test(t.video_url);
       const videoMarkup = ytId ? `
         <div class="about-video-embed">
           <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="Intro video: ${t.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
+      ` : isDirectVideo ? `
+        <div class="about-video-embed">
+          <video controls preload="metadata" poster="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+            <source src="${t.video_url}" />
+          </video>
+        </div>
       ` : `
-        <div class="about-video-placeholder">
-          <img src="${photo}" alt="${t.name}" class="about-video-img" />
-          <div class="about-video-overlay">
-            <div class="about-play-circle">▶</div>
-            <span class="about-play-title">Video de Presentación</span>
-            <span class="about-play-sub">${t.name} · ${city}</span>
+        <div class="about-video-placeholder" style="cursor:default;">
+          <img src="${photo}" alt="${t.name}, Colombian Spanish tutor in ${city}" class="about-video-img" loading="lazy" />
+          <div class="about-video-overlay" style="background:linear-gradient(to top, rgba(14,90,96,0.78) 0%, rgba(14,90,96,0.12) 48%, transparent 100%); justify-content:flex-end; align-items:flex-start; padding:20px;">
+            <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · ${city}</span>
           </div>
         </div>
       `;
@@ -335,7 +340,7 @@ function openBlogArticle(idx, isStatic = false) {
 
   const dateEl = document.getElementById('modal-article-date');
   if (dateEl) {
-    dateEl.textContent = post.created_at ? new Date(post.created_at).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' }) : 'Lectura de 4 min';
+    dateEl.textContent = post.created_at ? new Date(post.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '4 min read';
   }
 
   const imgEl = document.getElementById('modal-article-img');
@@ -375,9 +380,25 @@ function closeBlogArticle() {
   document.body.style.overflow = '';
 }
 
-// Cerrar modal con la tecla Escape
+function openTermsModal() {
+  const modal = document.getElementById('terms-modal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeTermsModal() {
+  const modal = document.getElementById('terms-modal');
+  if (modal) modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Cerrar modales con la tecla Escape
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeBlogArticle();
+  if (e.key === 'Escape') {
+    closeBlogArticle();
+    closeTermsModal();
+  }
 });
 
 async function loadSiteContent() {
@@ -492,16 +513,19 @@ async function loadSiteContent() {
     footerCreditsEl.textContent = v.footer_credits;
   }
 
-  // Términos y Condiciones (PDF subido en Admin)
+  // Términos y Condiciones (PDF subido en Admin o Modal Legal integrado)
   const termsLink = document.getElementById('footer-terms-link');
   if (termsLink) {
     if (v.terms_pdf_url && v.terms_pdf_url.trim()) {
       termsLink.href = v.terms_pdf_url.trim();
+      termsLink.target = '_blank';
       termsLink.onclick = null;
     } else {
+      termsLink.href = '#terms';
+      termsLink.removeAttribute('target');
       termsLink.onclick = (e) => {
         e.preventDefault();
-        alert('Terms & Conditions document will be available soon.');
+        openTermsModal();
       };
     }
   }

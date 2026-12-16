@@ -209,9 +209,9 @@ function showQuizResult() {
     }
   }
 
-  // Live dynamic sync with Supabase tutors table if updated in Admin
+  // Live dynamic sync with Supabase public tutors RPC
   if (typeof supabaseClient !== 'undefined' && (!window._saborTutorsMap || !window._saborTutorsMap[activeSlug])) {
-    supabaseClient.from('tutors').select('*').then(({ data }) => {
+    supabaseClient.rpc('get_public_tutors').then(({ data }) => {
       if (data && data.length) {
         window._saborTutorsMap = window._saborTutorsMap || {};
         data.forEach(tut => {

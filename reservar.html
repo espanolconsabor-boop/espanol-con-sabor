@@ -571,9 +571,12 @@
     
     <!-- Top Header Banner -->
     <div class="booking-header bg-gradient-to-r from-[#0E5A60] via-[#0E5A60] to-[#2A9D8F] p-6 text-white text-center relative">
-      <div class="booking-brand-pill inline-block bg-[#F2B705] text-[#0E5A60] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+      <a href="/" class="inline-flex items-center gap-1 text-xs font-bold text-white/85 hover:text-[#F2B705] transition sm:absolute sm:top-5 sm:left-6 mb-3 sm:mb-0" style="text-decoration:none;">
+        ← Back to Home
+      </a>
+      <a href="/" class="booking-brand-pill inline-block bg-[#F2B705] text-[#0E5A60] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2 hover:opacity-90 transition" style="text-decoration:none;">
         Español con Sabor
-      </div>
+      </a>
       <h1 id="banner-title" class="booking-title text-2xl md:text-3xl font-extrabold tracking-tight">
         Trial Class — $15 USD (30 Minutes)
       </h1>
@@ -1494,90 +1497,16 @@
       const cleanEmail = email.trim().toLowerCase();
 
       try {
-        // Consultar la tutora asignada en reservas previas del estudiante
-        let assignedTutorId = null;
-        let assignedTutorName = null;
-        try {
-          const { data: bTutor } = await supabaseClient
-            .from('bookings')
-            .select('tutor_id, tutors(id, name)')
-            .ilike('student_email', cleanEmail)
-            .order('created_at', { ascending: false })
-            .limit(1);
-          if (bTutor && bTutor.length > 0 && bTutor[0].tutor_id) {
-            assignedTutorId = bTutor[0].tutor_id;
-            if (bTutor[0].tutors && bTutor[0].tutors.name) {
-              assignedTutorName = bTutor[0].tutors.name;
-            }
+        // Secure RPC lookup (checks active/expired subscription + assigned tutor without exposing table data)
+        const { data: rpcRes, error: rpcErr } = await supabaseClient.rpc('check_student_subscription', { p_email: cleanEmail });
+        if (!rpcErr && rpcRes && rpcRes.found) {
+          if (rpcRes.is_valid && rpcRes.success) {
+            applyActiveMembership(rpcRes);
+            return { success: true, sub: rpcRes };
+          } else if (rpcRes.status === 'past_due' || rpcRes.status === 'cancelled' || rpcRes.status === 'suspended') {
+            applyDeclinedMembership(rpcRes, cleanEmail);
+            return { success: false, status: rpcRes.status };
           }
-        } catch (tErr) {
-          console.warn('Could not query assigned tutor from bookings:', tErr);
-        }
-
-        // 1. RPC check (si la función existe en la base de datos)
-        try {
-          const { data: rpcRes, error: rpcErr } = await supabaseClient.rpc('check_student_subscription', { p_email: cleanEmail });
-          if (!rpcErr && rpcRes && rpcRes.found !== undefined) {
-            if (rpcRes.is_valid && rpcRes.success) {
-              rpcRes.assigned_tutor_id = assignedTutorId;
-              rpcRes.assigned_tutor_name = assignedTutorName;
-              applyActiveMembership(rpcRes);
-              return { success: true, sub: rpcRes };
-            } else if (rpcRes.status === 'past_due' || rpcRes.status === 'cancelled' || rpcRes.status === 'suspended') {
-              applyDeclinedMembership(rpcRes, cleanEmail);
-              return { success: false, status: rpcRes.status };
-            }
-          }
-        } catch (e) {
-          console.warn('RPC check fallback to direct select:', e);
-        }
-
-        // 2. Consulta directa a tabla subscriptions
-        const { data: subs, error: subErr } = await supabaseClient
-          .from('subscriptions')
-          .select('*')
-          .ilike('student_email', cleanEmail)
-          .order('current_period_end', { ascending: false });
-
-        if (subs && subs.length > 0) {
-          const now = new Date();
-          const active = subs.find(s => s.status === 'active' && new Date(s.current_period_end) >= now);
-          const pastDue = subs.find(s => s.status === 'past_due' || s.status === 'cancelled' || new Date(s.current_period_end) < now);
-
-          if (active) {
-            active.assigned_tutor_id = assignedTutorId || active.tutor_id;
-            active.assigned_tutor_name = assignedTutorName;
-            applyActiveMembership(active);
-            return { success: true, sub: active };
-          } else if (pastDue) {
-            applyDeclinedMembership(pastDue, cleanEmail);
-            return { success: false, status: pastDue.status };
-          }
-        }
-
-        // 3. Fallback a reservas previas pagadas
-        const { data: bookings } = await supabaseClient
-          .from('bookings')
-          .select('*')
-          .ilike('student_email', cleanEmail)
-          .eq('payment_status', 'paid')
-          .order('created_at', { ascending: false })
-          .limit(5);
-
-        if (bookings && bookings.length > 0) {
-          const lastBooking = bookings[0];
-          const fallbackSub = {
-            id: lastBooking.subscription_id || 'sub-paid-' + lastBooking.id,
-            student_name: lastBooking.student_name,
-            student_email: lastBooking.student_email,
-            plan_name: lastBooking.dynamic_responses?.plan_title || 'Membresía Activa Español con Sabor',
-            credits_remaining: 4,
-            status: 'active',
-            assigned_tutor_id: assignedTutorId || lastBooking.tutor_id,
-            assigned_tutor_name: assignedTutorName
-          };
-          applyActiveMembership(fallbackSub);
-          return { success: true, sub: fallbackSub };
         }
 
         applyNotFoundMembership(cleanEmail);
@@ -1776,7 +1705,7 @@
 
     async function loadTutorsFromSupabase() {
       try {
-        const { data: tutors, error } = await supabaseClient.from('tutors').select('*');
+        const { data: tutors, error } = await supabaseClient.rpc('get_public_tutors');
         if (error || !tutors || tutors.length === 0) return;
 
         tutors.forEach(t => {
@@ -1837,21 +1766,21 @@
         totalPlanClasses = 4;
         customPrice = 68;
         customDuration = 50;
-        customTitle = 'Suscripción Plan Andina ($68 USD / mes — 4 Clases)';
+        customTitle = 'Andina Plan Subscription ($68 USD / mo — 4 Classes)';
       } else if (planParam === 'cafetera') {
         currentPlanKey = 'cafetera';
         isSubscriptionFlow = true;
         totalPlanClasses = 8;
         customPrice = 128;
         customDuration = 50;
-        customTitle = 'Suscripción Plan Cafetera ($128 USD / mes — 8 Clases)';
+        customTitle = 'Cafetera Plan Subscription ($128 USD / mo — 8 Classes)';
       } else if (planParam === 'caribena') {
         currentPlanKey = 'caribena';
         isSubscriptionFlow = true;
         totalPlanClasses = 12;
         customPrice = 180;
         customDuration = 50;
-        customTitle = 'Suscripción Plan Caribeña ($180 USD / mes — 12 Clases)';
+        customTitle = 'Caribeña Plan Subscription ($180 USD / mo — 12 Classes)';
       } else if (classesParam > 1) {
         isSubscriptionFlow = true;
         totalPlanClasses = classesParam;
@@ -1920,13 +1849,13 @@
       // Configure UI based on flow
       if (isSubscriptionFlow) {
         document.getElementById('banner-title').innerText = `${customTitle}`;
-        document.getElementById('banner-sub').innerText = `${totalPlanClasses} clases de 50 minutos con tu tutora nativa. Escoge tu tutora, tus datos, realiza el pago y agenda tus ${totalPlanClasses} clases de una vez.`;
+        document.getElementById('banner-sub').innerText = `${totalPlanClasses} private 50-minute lessons with your native Colombian teacher. Pick your tutor, enter your details, complete checkout, and schedule all ${totalPlanClasses} classes right away.`;
 
         // Update Stepper Bar labels
         document.getElementById('stepper-label-1').innerText = 'Teacher';
         document.getElementById('stepper-label-2').innerText = 'Your Details';
         document.getElementById('stepper-label-3').innerText = 'Payment';
-        document.getElementById('stepper-label-4').innerText = `Schedule (${totalPlanClasses} Clases)`;
+        document.getElementById('stepper-label-4').innerText = `Schedule (${totalPlanClasses} Classes)`;
 
         // Buttons
         document.getElementById('btn-step-1-text').innerText = 'Continue to Your Details';
@@ -1940,7 +1869,7 @@
         // Summary Card in Payment
         document.getElementById('summary-title').innerText = customTitle;
         document.getElementById('summary-price').innerText = `$${customPrice}`;
-        document.getElementById('summary-time').innerText = `${totalPlanClasses} Clases de 50 min (se agendan al instante luego del pago)`;
+        document.getElementById('summary-time').innerText = `${totalPlanClasses} classes of 50 min (scheduled right after payment)`;
 
         // Initialize multi-class slots
         multiClassSlots = Array.from({ length: totalPlanClasses }, (_, i) => ({
@@ -2137,14 +2066,9 @@
           }
 
           try {
-            const { data: existingTrials } = await supabaseClient
-              .from('bookings')
-              .select('id, status')
-              .eq('booking_link_id', 'b1111111-1111-1111-1111-111111111111')
-              .ilike('student_email', email)
-              .in('status', ['confirmed', 'completed']);
+            const { data: trialCheck } = await supabaseClient.rpc('check_trial_eligibility', { p_email: email });
 
-            if (existingTrials && existingTrials.length > 0) {
+            if (trialCheck && trialCheck.already_used) {
               alert('⚠️ Trial Class Limit Reached:\n\nYou have already booked or completed a Trial Class with this email address (' + email + ').\n\nTrial classes are limited to ONE per student. To continue your Spanish journey with us, please select a subscription plan or contact us!');
               if (btnNext) {
                 btnNext.disabled = false;
@@ -2169,7 +2093,7 @@
       if (!isSubscriptionFlow) {
         document.getElementById('summary-time').innerText = `${selectedDate} at ${selectedTimeSlot}`;
       } else {
-        document.getElementById('summary-time').innerText = `${totalPlanClasses} Clases de 50 min (se agendan al instante luego del pago)`;
+        document.getElementById('summary-time').innerText = `${totalPlanClasses} classes of 50 min (scheduled right after payment)`;
       }
 
       if (isSubscriptionFlow) {
@@ -2603,14 +2527,10 @@
       goToFlowStep(5);
 
       try {
-        const { data: booking } = await supabaseClient
-          .from('bookings')
-          .select('*, tutors(name, email)')
-          .eq('id', bookingId)
-          .single();
+        const { data: booking } = await supabaseClient.rpc('get_booking_confirmation', { p_booking_id: bookingId });
 
-        if (booking) {
-          document.getElementById('confirmed-tutor-name').innerText = booking.tutors?.name || 'María Izquierdo';
+        if (booking && booking.found) {
+          document.getElementById('confirmed-tutor-name').innerText = booking.tutor_name || 'María Izquierdo';
           document.getElementById('confirmed-student-email').innerText = booking.student_email;
           document.getElementById('confirmed-time').innerText = new Date(booking.start_time).toLocaleString('en-US');
           if (booking.meet_link) {

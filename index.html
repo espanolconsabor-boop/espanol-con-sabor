@@ -603,10 +603,10 @@
         </div>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#" class="nav-link active" id="nav-home" onclick="showTab('home'); return false;">Home</a>
-        <a href="#" class="nav-link" id="nav-blog" onclick="showTab('blog'); return false;">Blog</a>
-        <a href="#" class="nav-link" id="nav-about" onclick="showTab('about'); return false;">About Us</a>
-        <a href="#" class="nav-link" id="nav-book" onclick="showTab('book'); return false;">Prices</a>
+        <a href="#home" class="nav-link active" id="nav-home" onclick="showTab('home'); return false;">Home</a>
+        <a href="#blog" class="nav-link" id="nav-blog" onclick="showTab('blog'); return false;">Blog</a>
+        <a href="#about" class="nav-link" id="nav-about" onclick="showTab('about'); return false;">About Us</a>
+        <a href="#book" class="nav-link" id="nav-book" onclick="showTab('book'); return false;">Prices</a>
       </nav>
       <div class="nav-right">
         <button class="btn-nav-cta" id="nav-book-btn" onclick="showTab('book')">Book a Class</button>
@@ -616,10 +616,10 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <a href="#" class="mobile-nav-link" onclick="showTab('home'); closeMobileMenu(); return false;">🏠 Home</a>
-      <a href="#" class="mobile-nav-link" onclick="showTab('blog'); closeMobileMenu(); return false;">📝 Blog</a>
-      <a href="#" class="mobile-nav-link" onclick="showTab('about'); closeMobileMenu(); return false;">👥 About Us</a>
-      <a href="#" class="mobile-nav-link" onclick="showTab('book'); closeMobileMenu(); return false;">💳 Prices</a>
+      <a href="#home" class="mobile-nav-link" onclick="showTab('home'); closeMobileMenu(); return false;">🏠 Home</a>
+      <a href="#blog" class="mobile-nav-link" onclick="showTab('blog'); closeMobileMenu(); return false;">📝 Blog</a>
+      <a href="#about" class="mobile-nav-link" onclick="showTab('about'); closeMobileMenu(); return false;">👥 About Us</a>
+      <a href="#book" class="mobile-nav-link" onclick="showTab('book'); closeMobileMenu(); return false;">💳 Prices</a>
     </div>
   </header>
 
@@ -891,6 +891,62 @@
       </div>
     </section>
 
+    <!-- Quick Pricing Overview on Home (Conversion Boost) -->
+    <section class="home-pricing-preview" id="home-pricing-preview" style="padding: 72px 0; background: #FDF8EC;">
+      <div class="container">
+        <div class="section-header" style="text-align: center; margin-bottom: 36px;">
+          <span class="section-tag">Transparent Pricing</span>
+          <h2 class="section-title">Simple, Flexible Plans — No Hidden Fees</h2>
+          <p class="section-sub">Start with a 30-minute trial class for $15, then choose the monthly rhythm that fits your goals. Cancel anytime.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1080px; margin: 0 auto;">
+          <div style="background: #FFFFFF; border: 1.5px solid rgba(14,90,96,0.12); border-radius: 20px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F; text-transform: uppercase; letter-spacing: 0.04em;">🚀 First Lesson</div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Trial Class</h3>
+              <div style="font-size: 2.1rem; font-weight: 900; color: #0E5A60; line-height: 1;">$15 <span style="font-size: 0.85rem; font-weight: 600; color: #64748B;">/30 min</span></div>
+              <p style="font-size: 0.86rem; color: #52606D; margin: 12px 0 18px;">Level assessment, personalized roadmap &amp; zero commitment.</p>
+            </div>
+            <a href="reservar.html" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 11px 16px; border-radius: 12px; font-weight: 700;">Book Trial →</a>
+          </div>
+
+          <div style="background: #FFFFFF; border: 1.5px solid rgba(14,90,96,0.12); border-radius: 20px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F;">🏔️ Andina</div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Starter</h3>
+              <div style="font-size: 2.1rem; font-weight: 900; color: #0E5A60; line-height: 1;">$17 <span style="font-size: 0.85rem; font-weight: 600; color: #64748B;">/lesson</span></div>
+              <p style="font-size: 0.86rem; color: #52606D; margin: 12px 0 18px;">4 private 50-min classes / month ($68/mo)</p>
+            </div>
+            <a href="reservar.html?plan=andina" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 11px 16px; border-radius: 12px; font-weight: 700;">Choose Andina →</a>
+          </div>
+
+          <div style="background: #FFFFFF; border: 2.5px solid #F2B705; border-radius: 20px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 24px rgba(14,90,96,0.1); position: relative;">
+            <span style="position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #F2B705; color: #0E5A60; font-size: 0.72rem; font-weight: 800; padding: 4px 14px; border-radius: 999px; white-space: nowrap;">★ Most Popular</span>
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F;">☕ Cafetera</div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Growth</h3>
+              <div style="font-size: 2.1rem; font-weight: 900; color: #0E5A60; line-height: 1;">$16 <span style="font-size: 0.85rem; font-weight: 600; color: #64748B;">/lesson</span></div>
+              <p style="font-size: 0.86rem; color: #52606D; margin: 12px 0 18px;">8 private 50-min classes / month ($128/mo)</p>
+            </div>
+            <a href="reservar.html?plan=cafetera" class="btn-primary" style="display: block; text-align: center; text-decoration: none; padding: 11px 16px; border-radius: 12px; font-weight: 800;">Choose Cafetera →</a>
+          </div>
+
+          <div style="background: #FFFFFF; border: 1.5px solid rgba(14,90,96,0.12); border-radius: 20px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F;">🌊 Caribeña</div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Immersive</h3>
+              <div style="font-size: 2.1rem; font-weight: 900; color: #0E5A60; line-height: 1;">$15 <span style="font-size: 0.85rem; font-weight: 600; color: #64748B;">/lesson</span></div>
+              <p style="font-size: 0.86rem; color: #52606D; margin: 12px 0 18px;">12 private 50-min classes / month ($180/mo)</p>
+            </div>
+            <a href="reservar.html?plan=caribena" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 11px 16px; border-radius: 12px; font-weight: 700;">Go Immersive →</a>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 26px;">
+          <a href="#book" onclick="showTab('book'); return false;" style="color: #0E5A60; font-weight: 700; font-size: 0.92rem; text-decoration: underline;">Compare all plan features &amp; read FAQs →</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Final CTA Section -->
     <section class="final-cta">
       <div class="container">
@@ -1072,20 +1128,19 @@
       <div class="container">
         <div class="founder-card" id="founder-card">
           <div class="founder-img-wrapper">
-            <img src="images/founder_avatar.jpg" alt="Carlos Herrera, founder and educational director of Español con Sabor" class="founder-img" loading="lazy" decoding="async" width="1024" height="1024" />
-            <div class="founder-img-badge">Fundador</div>
+            <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/site/founder_maria_opt.jpg" alt="María Izquierdo, founder and lead instructor of Español con Sabor" class="founder-img" loading="lazy" decoding="async" width="666" height="1000" />
+            <div class="founder-img-badge">Founder</div>
           </div>
           <div class="founder-bio">
-            <h2 class="founder-name">Carlos Herrera</h2>
-            <p class="founder-title">Founder &amp; Lead Instructor · Medellín, Colombia 🇨🇴</p>
+            <h2 class="founder-name">María Izquierdo</h2>
+            <p class="founder-title">Founder &amp; Lead Instructor · Bogotá, Colombia 🇨🇴</p>
             <div class="founder-credentials">
-              <span class="credential-badge">🎓 MA Linguistics, Univ. de Antioquia</span>
-              <span class="credential-badge">📜 DELE Certified Examiner</span>
-              <span class="credential-badge">⭐ 10+ Years Teaching</span>
+              <span class="credential-badge">Founder</span>
+              <span class="credential-badge">4+ Years Teaching Experience</span>
             </div>
             <blockquote class="founder-quote">"I didn't just want to teach grammar rules. I wanted to share the music, the warmth, the joy of speaking Spanish the way we Colombians do — with heart."</blockquote>
-            <p class="founder-text">Carlos founded Español con Sabor in 2016 after years of teaching in international schools across Bogotá and Medellín. Frustrated by textbook-heavy approaches that left students sounding robotic, he developed a cultural immersion methodology that weaves Colombian music, literature, food, and daily life into every lesson.</p>
-            <p class="founder-text">Today, the school has grown to a team of expert native tutors, 500+ students from 12 countries, and a mission: make Colombian Spanish accessible, joyful, and genuinely transformative.</p>
+            <p class="founder-text">María founded Español con Sabor after 4+ years of teaching Spanish on international platforms. Frustrated by textbook-heavy approaches that left students sounding robotic, she developed a cultural immersion methodology that weaves Colombian music, literature, food, and daily life into every lesson.</p>
+            <p class="founder-text">Today, the school has grown to a team of expert native tutors, students from 12+ countries, and one clear mission: make Colombian Spanish accessible, joyful, and genuinely transformative.</p>
           </div>
         </div>
       </div>
@@ -1103,12 +1158,10 @@
           
           <article class="about-teacher-row-card" id="about-teacher-maria">
             <div class="about-teacher-media" id="video-wrap-maria">
-              <div class="about-video-placeholder">
-                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG" alt="María Izquierdo" class="about-video-img" />
-                <div class="about-video-overlay">
-                  <div class="about-play-circle">▶</div>
-                  <span class="about-play-title">Video de Presentación</span>
-                  <span class="about-play-sub">María Izquierdo · Bogotá</span>
+              <div class="about-video-placeholder" style="cursor:default;">
+                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG" alt="María Izquierdo" class="about-video-img" loading="lazy" />
+                <div class="about-video-overlay" style="background:linear-gradient(to top, rgba(14,90,96,0.78) 0%, rgba(14,90,96,0.12) 48%, transparent 100%); justify-content:flex-end; align-items:flex-start; padding:20px;">
+                  <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Bogotá</span>
                 </div>
               </div>
               <a href="reservar.html?tutor=maria" class="about-video-book-pill">📅 Book with María →</a>
@@ -1137,12 +1190,10 @@
 
           <article class="about-teacher-row-card" id="about-teacher-daniela">
             <div class="about-teacher-media" id="video-wrap-daniela">
-              <div class="about-video-placeholder">
-                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794457574284_Captura%20de%20pantalla%202026-11-11%20a%20la(s)%2011.25.41%20p.m..png" alt="Daniela García" class="about-video-img" />
-                <div class="about-video-overlay">
-                  <div class="about-play-circle">▶</div>
-                  <span class="about-play-title">Video de Presentación</span>
-                  <span class="about-play-sub">Daniela García · Cartagena</span>
+              <div class="about-video-placeholder" style="cursor:default;">
+                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/daniela_garcia_opt.jpg" alt="Daniela García" class="about-video-img" loading="lazy" />
+                <div class="about-video-overlay" style="background:linear-gradient(to top, rgba(14,90,96,0.78) 0%, rgba(14,90,96,0.12) 48%, transparent 100%); justify-content:flex-end; align-items:flex-start; padding:20px;">
+                  <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Cartagena</span>
                 </div>
               </div>
               <a href="reservar.html?tutor=daniela" class="about-video-book-pill">📅 Book with Daniela →</a>
@@ -1171,12 +1222,10 @@
 
           <article class="about-teacher-row-card" id="about-teacher-valentina">
             <div class="about-teacher-media" id="video-wrap-valentina">
-              <div class="about-video-placeholder">
-                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456474868_Captura%20de%20pantalla%202026-11-11%20a%20la(s)%2011.06.59%20p.m..png" alt="Valentina Gómez" class="about-video-img" />
-                <div class="about-video-overlay">
-                  <div class="about-play-circle">▶</div>
-                  <span class="about-play-title">Video de Presentación</span>
-                  <span class="about-play-sub">Valentina Gómez · Bogotá</span>
+              <div class="about-video-placeholder" style="cursor:default;">
+                <img src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/valentina_gomez_opt.jpg" alt="Valentina Gómez" class="about-video-img" loading="lazy" />
+                <div class="about-video-overlay" style="background:linear-gradient(to top, rgba(14,90,96,0.78) 0%, rgba(14,90,96,0.12) 48%, transparent 100%); justify-content:flex-end; align-items:flex-start; padding:20px;">
+                  <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Bogotá</span>
                 </div>
               </div>
               <a href="reservar.html?tutor=valentina" class="about-video-book-pill">📅 Book with Valentina →</a>
@@ -1401,17 +1450,17 @@
         </div>
         <div class="footer-links-col">
           <h4 class="footer-col-title">Navigate</h4>
-          <a href="#" class="footer-link" onclick="showTab('home'); return false;">Home</a>
-          <a href="#" class="footer-link" onclick="showTab('blog'); return false;">Blog</a>
-          <a href="#" class="footer-link" onclick="showTab('about'); return false;">About Us</a>
-          <a href="#" class="footer-link" onclick="showTab('book'); return false;">Prices</a>
+          <a href="#home" class="footer-link" onclick="showTab('home'); return false;">Home</a>
+          <a href="#blog" class="footer-link" onclick="showTab('blog'); return false;">Blog</a>
+          <a href="#about" class="footer-link" onclick="showTab('about'); return false;">About Us</a>
+          <a href="#book" class="footer-link" onclick="showTab('book'); return false;">Prices</a>
         </div>
         <div class="footer-links-col">
           <h4 class="footer-col-title">Plans</h4>
-          <a href="#" class="footer-link" onclick="showTab('book'); return false;">🏔️ Andina — $89/mo</a>
-          <a href="#" class="footer-link" onclick="showTab('book'); return false;">☕ Cafetera — $159/mo</a>
-          <a href="#" class="footer-link" onclick="showTab('book'); return false;">🌊 Caribeña — $249/mo</a>
-          <a href="#" class="footer-link footer-link--highlight" onclick="showTab('book'); return false;">🚀 Trial Class — $15</a>
+          <a href="#book" class="footer-link" onclick="showTab('book'); return false;">🏔️ Andina — $17/lesson ($68/mo)</a>
+          <a href="#book" class="footer-link" onclick="showTab('book'); return false;">☕ Cafetera — $16/lesson ($128/mo)</a>
+          <a href="#book" class="footer-link" onclick="showTab('book'); return false;">🌊 Caribeña — $15/lesson ($180/mo)</a>
+          <a href="reservar.html" class="footer-link footer-link--highlight">🚀 Trial Class — $15 (30 min)</a>
         </div>
         <div class="footer-links-col">
           <h4 class="footer-col-title">Contact</h4>
@@ -1446,8 +1495,37 @@
         </div>
         <div class="article-modal-text" id="modal-article-content"></div>
         <div class="article-modal-footer">
-          <button class="btn-primary" onclick="closeBlogArticle(); showTab('book');">🚀 Reservar una clase de prueba — $15</button>
-          <button class="btn-secondary" onclick="closeBlogArticle()">← Volver al Blog</button>
+          <button class="btn-primary" onclick="closeBlogArticle(); showTab('book');">🚀 Book a $15 Trial Class</button>
+          <button class="btn-secondary" onclick="closeBlogArticle()">← Back to Blog</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions & Privacy Modal -->
+  <div id="terms-modal" class="article-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="article-modal-backdrop" onclick="closeTermsModal()"></div>
+    <div class="article-modal-container">
+      <button class="article-modal-close" onclick="closeTermsModal()" aria-label="Close Terms and Conditions">✕</button>
+      <div class="article-modal-body">
+        <span class="blog-card-tag" style="background:#0E5A60;">Legal &amp; Policies</span>
+        <h1 class="article-modal-title" id="terms-modal-title">Terms &amp; Conditions &amp; Privacy Policy</h1>
+        <div class="article-modal-meta">
+          <span class="blog-author">☕ Español con Sabor Academy</span>
+          <span class="blog-date">Effective 2026</span>
+        </div>
+        <div class="article-modal-text">
+          <h3 style="color:#0E5A60; margin-top:16px;">1. Acceptance of Terms</h3>
+          <p>By accessing espanolconsaboracademy.com, booking a trial lesson, or subscribing to any monthly plan, you agree to these Terms &amp; Conditions.</p>
+          <h3 style="color:#0E5A60; margin-top:16px;">2. Trial Classes &amp; Monthly Plans</h3>
+          <p>Trial classes are 30-minute private 1-on-1 sessions ($15 USD) limited to one per new student. Monthly plans (Andina: 4 classes/$68, Cafetera: 8 classes/$128, Caribeña: 12 classes/$180) consist of 50-minute private lessons conducted online via Google Meet (or Zoom upon request). Subscriptions can be paused or cancelled anytime before the next billing cycle with no long-term lock-in.</p>
+          <h3 style="color:#0E5A60; margin-top:16px;">3. Rescheduling &amp; Cancellation Policy</h3>
+          <p>You may reschedule any booked class for free with at least <strong>24 hours' advance notice</strong>. Cancellations made with less than 24 hours' notice or missed lessons without prior notice are counted as completed to respect our tutors' reserved time.</p>
+          <h3 style="color:#0E5A60; margin-top:16px;">4. Privacy &amp; Student Data</h3>
+          <p>We collect only the information required to schedule your lessons, generate your Google Meet links, process payments securely through PayPal, and personalize your Spanish roadmap. We never sell or share your personal details with third parties. To request data deletion or assistance, contact us at <a href="mailto:hola@espanolconsaboracademy.com" style="color:#0E5A60; font-weight:700;">hola@espanolconsaboracademy.com</a>.</p>
+        </div>
+        <div class="article-modal-footer">
+          <button class="btn-primary" onclick="closeTermsModal()">Got it</button>
         </div>
       </div>
     </div>

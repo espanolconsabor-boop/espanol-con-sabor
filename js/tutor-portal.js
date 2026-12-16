@@ -4,11 +4,13 @@
  */
 
 const SESSION_KEY = 'sabor_logged_tutor_id';
+const SESSION_PIN_KEY = 'sabor_logged_tutor_pin';
 let currentTutorId = sessionStorage.getItem(SESSION_KEY);
+let currentTutorPin = sessionStorage.getItem(SESSION_PIN_KEY);
 const daysNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
 document.addEventListener('DOMContentLoaded', async () => {
-  if (currentTutorId) {
+  if (currentTutorId && currentTutorPin) {
     showDashboard();
     await loadTutorPortalData();
   } else {
@@ -41,27 +43,26 @@ async function handleTutorLogin(e) {
   errorMsg.classList.add('hidden');
 
   try {
-    // Consultar el PIN de la tutora en Supabase
-    const { data: tutor, error } = await supabaseClient
-      .from('tutors')
-      .select('id, name, access_pin')
-      .eq('id', selectedTutorId)
-      .single();
+    // Verificación segura del PIN en el servidor (RPC) sin exponer PINs ni tokens al navegador
+    const { data: res, error } = await supabaseClient.rpc('tutor_login_and_data', {
+      p_tutor_id: selectedTutorId,
+      p_pin: enteredPin
+    });
 
-    if (error || !tutor) {
-      throw new Error('No se encontró el registro de la tutora.');
+    if (error) {
+      throw new Error('Error de conexión con el servidor. Intenta de nuevo.');
     }
 
-    const expectedPin = tutor.access_pin || '1234';
-
-    if (enteredPin === expectedPin) {
-      currentTutorId = tutor.id;
-      sessionStorage.setItem(SESSION_KEY, tutor.id);
+    if (res && res.ok) {
+      currentTutorId = selectedTutorId;
+      currentTutorPin = enteredPin;
+      sessionStorage.setItem(SESSION_KEY, selectedTutorId);
+      sessionStorage.setItem(SESSION_PIN_KEY, enteredPin);
       showDashboard();
-      await loadTutorPortalData();
+      renderTutorPortalData(res);
     } else {
       errorMsg.classList.remove('hidden');
-      errorMsg.innerText = 'Código PIN incorrecto. Por favor intenta de nuevo.';
+      errorMsg.innerText = (res && res.error) || 'Código PIN incorrecto. Por favor intenta de nuevo.';
       pinInput.value = '';
       pinInput.focus();
     }
@@ -76,30 +77,42 @@ async function handleTutorLogin(e) {
 
 function handleTutorLogout() {
   sessionStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_PIN_KEY);
   currentTutorId = null;
+  currentTutorPin = null;
   const pinInput = document.getElementById('login-pin-input');
   if (pinInput) pinInput.value = '';
   showLoginScreen();
 }
 
 async function loadTutorPortalData() {
-  await Promise.all([loadTutorProfile(), loadTutorClasses(), loadTutorSchedule()]);
+  const { data: res, error } = await supabaseClient.rpc('tutor_login_and_data', {
+    p_tutor_id: currentTutorId,
+    p_pin: currentTutorPin
+  });
+
+  if (error || !res || !res.ok) {
+    handleTutorLogout();
+    return;
+  }
+
+  renderTutorPortalData(res);
 }
 
-async function loadTutorProfile() {
-  const { data: tutor } = await supabaseClient
-    .from('tutors')
-    .select('*')
-    .eq('id', currentTutorId)
-    .single();
+function renderTutorPortalData(res) {
+  renderTutorProfile(res.tutor);
+  renderTutorClasses(res.bookings || []);
+  renderTutorSchedule(res.rules || []);
+}
 
+function renderTutorProfile(tutor) {
   if (!tutor) return;
 
   const headerName = document.getElementById('header-active-name');
   if (headerName) headerName.innerText = tutor.name;
 
   document.getElementById('tutor-name').innerText = tutor.name;
-  document.getElementById('tutor-email').innerText = tutor.email;
+  document.getElementById('tutor-email').innerText = tutor.email || '';
   if (tutor.avatar_url) document.getElementById('tutor-avatar').src = tutor.avatar_url;
 
   // Google OAuth URL button
@@ -110,7 +123,7 @@ async function loadTutorProfile() {
 
   const gcalBtn = document.getElementById('connect-gcal-btn');
   if (gcalBtn) {
-    if (tutor.google_refresh_token_vault) {
+    if (tutor.has_gcal_connected) {
       gcalBtn.innerHTML = '<span>✓ Google Calendar Sincronizado</span>';
       gcalBtn.className = 'bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-default flex items-center space-x-1.5 shadow-sm';
       gcalBtn.href = 'javascript:void(0)';
@@ -121,18 +134,11 @@ async function loadTutorProfile() {
   }
 }
 
-async function loadTutorClasses() {
+function renderTutorClasses(bookings) {
   const list = document.getElementById('classes-list');
   const countEl = document.getElementById('classes-count');
 
-  const { data: bookings, error } = await supabaseClient
-    .from('bookings')
-    .select('*')
-    .eq('tutor_id', currentTutorId)
-    .neq('status', 'cancelled')
-    .order('start_time', { ascending: true });
-
-  if (error || !bookings || bookings.length === 0) {
+  if (!bookings || bookings.length === 0) {
     if (countEl) countEl.innerText = '0';
     list.innerHTML = `
       <div class="p-12 text-center bg-white rounded-3xl border border-gray-200 text-gray-400 text-sm">
@@ -194,15 +200,9 @@ async function loadTutorClasses() {
     .join('');
 }
 
-async function loadTutorSchedule() {
+function renderTutorSchedule(rules) {
   const container = document.getElementById('schedule-rules');
   if (!container) return;
-
-  const { data: rules } = await supabaseClient
-    .from('tutor_availability_rules')
-    .select('*')
-    .eq('tutor_id', currentTutorId)
-    .order('day_of_week', { ascending: true });
 
   const weekDays = [1, 2, 3, 4, 5, 6]; // Lun a Sáb
 
@@ -267,18 +267,14 @@ async function saveScheduleChanges() {
   });
 
   try {
-    const { error: delErr } = await supabaseClient
-      .from('tutor_availability_rules')
-      .delete()
-      .eq('tutor_id', currentTutorId);
+    const { data: res, error } = await supabaseClient.rpc('save_tutor_schedule', {
+      p_tutor_id: currentTutorId,
+      p_pin: currentTutorPin,
+      p_rules: rulesToSave
+    });
 
-    if (delErr) throw delErr;
-
-    const { error: insErr } = await supabaseClient
-      .from('tutor_availability_rules')
-      .insert(rulesToSave);
-
-    if (insErr) throw insErr;
+    if (error) throw error;
+    if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudieron guardar los horarios.');
 
     alert('¡Tus horarios de disponibilidad han sido guardados con éxito!');
   } catch (err) {
