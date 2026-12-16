@@ -325,6 +325,108 @@
       .testimonials-carousel-wrapper { padding: 0 10px !important; }
       .carousel-arrow-btn { display: none !important; }
       .testimonial-card-slide { flex: 0 0 88% !important; min-width: 88% !important; }
+      .btn-nav-portal { display: none !important; }
+    }
+    .btn-nav-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-nav-portal:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #F2B705;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .student-portal-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #FFFFFF;
+      border: 2px solid rgba(14, 90, 96, 0.18);
+      border-radius: 22px;
+      padding: 22px 28px;
+      margin-top: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 6px 22px rgba(14, 90, 96, 0.06);
+    }
+    .student-portal-cta-bar .sp-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .student-portal-cta-bar .sp-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #FFF3D6;
+      border: 1px solid rgba(242, 183, 5, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+    .student-portal-cta-bar .sp-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2A9D8F;
+      margin: 0 0 2px 0;
+    }
+    .student-portal-cta-bar .sp-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0E5A60;
+      margin: 0 0 2px 0;
+    }
+    .student-portal-cta-bar .sp-sub {
+      font-size: 0.85rem;
+      color: #52606D;
+      margin: 0;
+    }
+    .btn-student-portal-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0E5A60;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(14, 90, 96, 0.22);
+      transition: all 0.2s ease;
+    }
+    .btn-student-portal-bar:hover {
+      background: #093c40;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    @media (max-width: 760px) {
+      .student-portal-cta-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+        padding: 20px;
+      }
+      .btn-student-portal-bar {
+        justify-content: center;
+      }
     }
 
     /* Floating Action Buttons */
@@ -608,8 +710,9 @@
         <a href="#about" class="nav-link" id="nav-about" onclick="showTab('about'); return false;">About Us</a>
         <a href="#book" class="nav-link" id="nav-book" onclick="showTab('book'); return false;">Prices</a>
       </nav>
-      <div class="nav-right">
-        <button class="btn-nav-cta" id="nav-book-btn" onclick="showTab('book')">Book a Class</button>
+      <div class="nav-right" style="display:flex; align-items:center; gap:10px;">
+        <a href="reservar.html?mode=member" class="btn-nav-portal" id="nav-student-portal-btn">🎓 Student Portal</a>
+        <a href="reservar.html" class="btn-nav-cta" id="nav-book-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Book a Class</a>
         <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -620,6 +723,8 @@
       <a href="#blog" class="mobile-nav-link" onclick="showTab('blog'); closeMobileMenu(); return false;">📝 Blog</a>
       <a href="#about" class="mobile-nav-link" onclick="showTab('about'); closeMobileMenu(); return false;">👥 About Us</a>
       <a href="#book" class="mobile-nav-link" onclick="showTab('book'); closeMobileMenu(); return false;">💳 Prices</a>
+      <a href="reservar.html?mode=member" class="mobile-nav-link" onclick="closeMobileMenu();">🎓 Student Portal</a>
+      <a href="reservar.html" class="mobile-nav-link" onclick="closeMobileMenu();">📅 Book a Trial Class</a>
     </div>
   </header>
 
@@ -1264,8 +1369,23 @@
               <p class="trial-sub">30 minutes · No commitment · Pick any teacher</p>
             </div>
           </div>
-          <a href="reservar" class="btn-trial" id="trial-booking-btn">
+          <a href="reservar.html" class="btn-trial" id="trial-booking-btn">
             📅 Book Your Trial Class ($15 USD) →
+          </a>
+        </div>
+
+        <!-- Dedicated Existing Student Portal Banner (Brand-Matched) -->
+        <div class="student-portal-cta-bar" id="student-portal-cta-bar">
+          <div class="sp-left">
+            <div class="sp-emoji">🎓</div>
+            <div>
+              <p class="sp-label">Already a Student?</p>
+              <p class="sp-title">Schedule your monthly classes</p>
+              <p class="sp-sub">Sign in with your registered email to book with your assigned teacher — no extra payment needed.</p>
+            </div>
+          </div>
+          <a href="reservar.html?mode=member" class="btn-student-portal-bar" id="prices-student-portal-btn">
+            🎓 Student Portal →
           </a>
         </div>
 
@@ -1513,7 +1633,7 @@
 
   <!-- Floating Action Buttons Cluster (Expanding Circles - Always Visible) -->
   <div class="floating-actions-cluster" id="floating-actions-cluster" style="position: fixed !important; bottom: 24px !important; right: 24px !important; z-index: 999999 !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 14px !important; pointer-events: none !important;">
-    <a href="reservar.html" onclick="if(typeof showTab==='function'){showTab('book');return false;}" class="fab-btn fab-book" id="fab-book-btn" aria-label="Book a Class" style="pointer-events: auto !important;">
+    <a href="reservar.html" class="fab-btn fab-book" id="fab-book-btn" aria-label="Book a Class" style="pointer-events: auto !important;">
       <span class="fab-icon">📅</span>
       <span class="fab-label">Book a Class</span>
     </a>

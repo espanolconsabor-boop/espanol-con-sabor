@@ -131,28 +131,105 @@ async function loadBookingsSubscriptionsView() {
   container.innerHTML = `<p style="color: #888; text-align: center; padding: 30px;">Cargando suscripciones desde Supabase...</p>`;
 
   try {
-    const { data: subs, error } = await supabaseClient
-      .from('subscriptions')
-      .select('*')
-      .order('created_at', { ascending: false });
+    const [subsRes, tutorsRes, pinCfgRes] = await Promise.all([
+      supabaseClient.from('subscriptions').select('*').order('created_at', { ascending: false }),
+      supabaseClient.from('tutors').select('id, name').eq('is_active', true).order('name'),
+      supabaseClient.from('site_content').select('value').eq('key', 'student_pin_required').maybeSingle()
+    ]);
 
-    if (error) throw error;
+    if (subsRes.error) throw subsRes.error;
+    const subs = subsRes.data || [];
+    const tutors = tutorsRes.data || [];
+    const pinRequired = (pinCfgRes.data?.value || '').toLowerCase().trim() === 'true';
 
-    if (!subs || subs.length === 0) {
-      container.innerHTML = `
+    // Top Settings Bar: Student Portal PIN ON/OFF Toggle + Manual Add Button
+    let html = `
+      <div style="background: #FDF8EC; border: 1.5px solid rgba(14,90,96,0.16); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;">
+        <div style="display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px;">
+          <span style="font-size: 22px;">🔐</span>
+          <div>
+            <div style="font-weight: 800; color: #0E5A60; font-size: 14px;">PIN de Acceso para Portal de Estudiantes</div>
+            <div id="student-pin-toggle-desc" style="font-size: 12px; color: #52606D; margin-top: 2px;">
+              ${pinRequired
+                ? '<strong>ACTIVADO (ON):</strong> Los estudiantes deben ingresar su correo y su PIN asignado para agendar sus clases del mes.'
+                : '<strong>DESACTIVADO (OFF):</strong> Los estudiantes ingresan al Portal solo con su correo registrado (PIN opcional).'}
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="btn-toggle-student-pin" onclick="toggleStudentPinSetting(${pinRequired ? 'false' : 'true'})" style="padding: 8px 16px; border-radius: 999px; border: none; font-size: 12px; font-weight: 800; cursor: pointer; background: ${pinRequired ? '#0E5A60' : '#E2E8F0'}; color: ${pinRequired ? '#FFFFFF' : '#334155'}; transition: 0.2s;">
+            ${pinRequired ? '● PIN ACTIVADO (ON)' : '○ PIN DESACTIVADO (OFF)'}
+          </button>
+          <button type="button" onclick="toggleManualSubForm()" style="padding: 8px 14px; border-radius: 10px; border: 1.5px solid #0E5A60; background: #FFFFFF; color: #0E5A60; font-size: 12px; font-weight: 700; cursor: pointer;">
+            + Agregar Estudiante Mensual
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario Rápido para Agregar Suscripción Manual -->
+      <div id="manual-sub-form-wrap" style="display: none; background: #FFFFFF; border: 1.5px solid #2A9D8F; border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; box-shadow: 0 4px 16px rgba(14,90,96,0.06);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h4 style="margin: 0; color: #0E5A60; font-size: 15px;">➕ Registrar Suscripción Mensual Manualmente</h4>
+          <button type="button" onclick="toggleManualSubForm()" style="background: none; border: none; font-size: 18px; color: #64748B; cursor: pointer;">&times;</button>
+        </div>
+        <form onsubmit="createManualSubscription(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;">
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Nombre del Estudiante</label>
+            <input type="text" id="new-sub-name" required placeholder="Ej: Sarah Miller" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Correo Registrado</label>
+            <input type="email" id="new-sub-email" required placeholder="sarah@example.com" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;" />
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Plan Mensual</label>
+            <select id="new-sub-plan" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:white;">
+              <option value="Andina Plan ($68/mo — 4 Classes)|4">Andina — 4 clases ($68/mo)</option>
+              <option value="Cafetera Plan ($128/mo — 8 Classes)|8" selected>Cafetera — 8 clases ($128/mo)</option>
+              <option value="Caribeña Plan ($180/mo — 12 Classes)|12">Caribeña — 12 clases ($180/mo)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Tutora Asignada</label>
+            <select id="new-sub-tutor" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:white;">
+              ${tutors.map(t => `<option value="${t.id}">${t.name}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Estado de Pago</label>
+            <select id="new-sub-status" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:white;">
+              <option value="active">🟢 Pagada / Activa</option>
+              <option value="past_due">🟡 Pago Vencido</option>
+              <option value="cancelled">🔴 Cancelada</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">PIN Estudiante (Opcional)</label>
+            <input type="text" id="new-sub-pin" maxlength="6" placeholder="Ej: 4521" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; box-sizing:border-box;" />
+          </div>
+          <div>
+            <button type="submit" id="btn-create-manual-sub" style="width:100%; padding:9px 14px; background:#0E5A60; color:white; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">Guardar Suscripción ✓</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    if (subs.length === 0) {
+      html += `
         <div style="background: white; border: 1px solid #eee; border-radius: 12px; padding: 40px; text-align: center;">
           <div style="font-size: 40px; margin-bottom: 12px;">💳</div>
           <h3 style="color: #0E5A60; margin: 0 0 8px;">Aún no hay suscripciones registradas</h3>
           <p style="color: #666; font-size: 13px; max-width: 520px; margin: 0 auto; line-height: 1.5;">
-            Cuando los estudiantes adquieran el Plan Andina ($68), Cafetera ($128) o Caribeña ($180) vía PayPal, aparecerán aquí automáticamente con sus créditos disponibles y fechas de renovación.
+            Cuando los estudiantes adquieran el Plan Andina ($68), Cafetera ($128) o Caribeña ($180) vía PayPal (o los registres arriba manualmente), aparecerán aquí con su estado de pago, créditos disponibles, PIN opcional y el selector para cambiar su tutora asignada.
           </p>
         </div>
       `;
+      container.innerHTML = html;
       return;
     }
 
-    let html = `
-      <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+    html += `
+      <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
         <span style="font-weight: 700; color: #0E5A60; font-size: 14px;">Total Suscripciones: ${subs.length}</span>
         <button onclick="loadBookingsSubscriptionsView()" style="background: white; border: 1px solid #ccc; border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;">🔄 Actualizar</button>
       </div>
@@ -160,39 +237,65 @@ async function loadBookingsSubscriptionsView() {
         <table style="width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;">
           <thead>
             <tr style="background: #f8fafc; border-bottom: 1px solid #eee; color: #64748b;">
-              <th style="padding: 12px 16px;">Estudiante</th>
-              <th style="padding: 12px 16px;">Plan</th>
-              <th style="padding: 12px 16px;">Créditos Ciclo</th>
-              <th style="padding: 12px 16px;">Próxima Renovación</th>
-              <th style="padding: 12px 16px;">Estado</th>
-              <th style="padding: 12px 16px;">ID PayPal</th>
+              <th style="padding: 12px 14px;">Estudiante</th>
+              <th style="padding: 12px 14px;">Plan & Créditos</th>
+              <th style="padding: 12px 14px;">Tutora Asignada (Cambiar)</th>
+              <th style="padding: 12px 14px;">Estado de Pago</th>
+              <th style="padding: 12px 14px;">PIN Estudiante</th>
+              <th style="padding: 12px 14px;">Renovación</th>
             </tr>
           </thead>
           <tbody>
     `;
 
     subs.forEach(s => {
-      const isActive = s.status === 'active' && new Date(s.current_period_end) >= new Date();
-      const statusBadge = isActive ?
-        `<span style="background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">🟢 Activa</span>` :
-        `<span style="background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">🔴 ${s.status}</span>`;
+      const isExpired = s.current_period_end && new Date(s.current_period_end) < new Date();
+      const isActive = s.status === 'active' && !isExpired;
+      const statusBadge = isActive
+        ? `<span style="background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">🟢 Pagada / Activa</span>`
+        : s.status === 'past_due' || isExpired
+          ? `<span style="background: #fef3c7; color: #b45309; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">🟡 Pago Vencido</span>`
+          : `<span style="background: #fee2e2; color: #b91c1c; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">🔴 ${s.status}</span>`;
 
       const renewDate = s.current_period_end ? new Date(s.current_period_end).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : 'N/A';
 
+      const tutorOptions = [
+        `<option value="" ${!s.assigned_tutor_id ? 'selected' : ''}>Automática (según prueba)</option>`,
+        ...tutors.map(t => `<option value="${t.id}" ${s.assigned_tutor_id === t.id ? 'selected' : ''}>${t.name}</option>`)
+      ].join('');
+
       html += `
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 12px 16px;">
+          <td style="padding: 12px 14px;">
             <strong style="color: #0E5A60;">${s.student_name || 'Estudiante'}</strong><br/>
             <span style="color: #64748b; font-size: 11px;">${s.student_email}</span>
           </td>
-          <td style="padding: 12px 16px; font-weight: 600; color: #0E5A60;">${s.plan_name || 'Plan Mensual'}</td>
-          <td style="padding: 12px 16px;">
-            <span style="font-weight: 800; color: #0E5A60;">${s.credits_remaining}</span> / ${s.credits_per_cycle} disponibles
+          <td style="padding: 12px 14px;">
+            <div style="font-weight: 700; color: #0E5A60;">${s.plan_name || 'Plan Mensual'}</div>
+            <span style="font-size: 11.5px; color: #475569;"><strong style="color: #2A9D8F;">${s.credits_remaining}</strong> / ${s.credits_per_cycle} clases disp.</span>
           </td>
-          <td style="padding: 12px 16px; color: #334155;">${renewDate}</td>
-          <td style="padding: 12px 16px;">${statusBadge}</td>
-          <td style="padding: 12px 16px;">
-            <code style="background: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 11px; color: #475569;">${s.paypal_subscription_id}</code>
+          <td style="padding: 12px 14px;">
+            <select onchange="updateSubscriptionTutor('${s.id}', this.value, this)" style="padding: 6px 10px; border: 1.5px solid #2A9D8F; border-radius: 8px; font-size: 12px; font-weight: 700; color: #0E5A60; background: #F0FAF8; cursor: pointer; min-width: 170px;">
+              ${tutorOptions}
+            </select>
+          </td>
+          <td style="padding: 12px 14px;">
+            <div style="margin-bottom: 5px;">${statusBadge}</div>
+            <select onchange="updateSubscriptionStatus('${s.id}', this.value)" style="padding: 4px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 11px; color: #334155; background: white;">
+              <option value="active" ${s.status === 'active' ? 'selected' : ''}>Activa (Pagada)</option>
+              <option value="past_due" ${s.status === 'past_due' ? 'selected' : ''}>Pago Vencido</option>
+              <option value="cancelled" ${s.status === 'cancelled' ? 'selected' : ''}>Cancelada</option>
+            </select>
+          </td>
+          <td style="padding: 12px 14px;">
+            <div style="display: flex; align-items: center; gap: 4px;">
+              <input type="text" id="sub-pin-${s.id}" value="${s.student_pin || ''}" maxlength="6" placeholder="Sin PIN" style="width: 72px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; font-weight: 700; color: #0E5A60; letter-spacing: 1px;" />
+              <button type="button" onclick="updateSubscriptionPin('${s.id}')" style="padding: 5px 8px; border: none; border-radius: 6px; background: #0E5A60; color: white; font-size: 11px; font-weight: 700; cursor: pointer;">✓</button>
+            </div>
+          </td>
+          <td style="padding: 12px 14px; color: #334155; font-size: 12px;">
+            ${renewDate}<br/>
+            <code style="background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 10px; color: #64748b;">${s.paypal_subscription_id || 'manual'}</code>
           </td>
         </tr>
       `;
@@ -207,6 +310,117 @@ async function loadBookingsSubscriptionsView() {
     container.innerHTML = html;
   } catch (err) {
     container.innerHTML = `<p style="color: red; text-align: center; padding: 20px;">Error al cargar suscripciones: ${err.message}</p>`;
+  }
+}
+
+async function toggleStudentPinSetting(enablePin) {
+  const btn = document.getElementById('btn-toggle-student-pin');
+  if (btn) btn.disabled = true;
+  try {
+    const { error } = await supabaseClient
+      .from('site_content')
+      .upsert({ key: 'student_pin_required', value: enablePin ? 'true' : 'false' }, { onConflict: 'key' });
+    if (error) throw error;
+    await loadBookingsSubscriptionsView();
+  } catch (err) {
+    alert('Error actualizando configuración de PIN: ' + err.message);
+    if (btn) btn.disabled = false;
+  }
+}
+
+function toggleManualSubForm() {
+  const wrap = document.getElementById('manual-sub-form-wrap');
+  if (wrap) wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+}
+
+async function createManualSubscription(e) {
+  e.preventDefault();
+  const btn = document.getElementById('btn-create-manual-sub');
+  if (btn) { btn.disabled = true; btn.innerText = 'Guardando...'; }
+
+  try {
+    const name = document.getElementById('new-sub-name').value.trim();
+    const email = document.getElementById('new-sub-email').value.trim().toLowerCase();
+    const [planName, creditsStr] = document.getElementById('new-sub-plan').value.split('|');
+    const credits = parseInt(creditsStr, 10) || 4;
+    const tutorId = document.getElementById('new-sub-tutor').value || null;
+    const status = document.getElementById('new-sub-status').value || 'active';
+    const pin = document.getElementById('new-sub-pin').value.trim() || null;
+
+    const { error } = await supabaseClient.from('subscriptions').insert({
+      student_name: name,
+      student_email: email,
+      paypal_subscription_id: 'MANUAL-' + Date.now(),
+      paypal_plan_id: 'manual',
+      plan_name: planName,
+      credits_per_cycle: credits,
+      credits_remaining: credits,
+      current_period_start: new Date().toISOString(),
+      current_period_end: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+      status: status,
+      assigned_tutor_id: tutorId,
+      student_pin: pin
+    });
+    if (error) throw error;
+
+    alert('¡Suscripción registrada con éxito! El estudiante ya puede ingresar al Student Portal.');
+    await loadBookingsSubscriptionsView();
+  } catch (err) {
+    alert('Error creando suscripción: ' + err.message);
+    if (btn) { btn.disabled = false; btn.innerText = 'Guardar Suscripción ✓'; }
+  }
+}
+
+async function updateSubscriptionTutor(subId, newTutorId, selectEl) {
+  try {
+    const { error } = await supabaseClient
+      .from('subscriptions')
+      .update({ assigned_tutor_id: newTutorId || null, updated_at: new Date().toISOString() })
+      .eq('id', subId);
+    if (error) throw error;
+    if (selectEl) {
+      selectEl.style.borderColor = '#15803d';
+      selectEl.style.background = '#dcfce7';
+      setTimeout(() => {
+        selectEl.style.borderColor = '#2A9D8F';
+        selectEl.style.background = '#F0FAF8';
+      }, 1500);
+    }
+  } catch (err) {
+    alert('Error al cambiar la tutora asignada: ' + err.message);
+  }
+}
+
+async function updateSubscriptionStatus(subId, newStatus) {
+  try {
+    const updates = { status: newStatus, updated_at: new Date().toISOString() };
+    if (newStatus === 'active') {
+      updates.current_period_end = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    }
+    const { error } = await supabaseClient.from('subscriptions').update(updates).eq('id', subId);
+    if (error) throw error;
+    await loadBookingsSubscriptionsView();
+  } catch (err) {
+    alert('Error actualizando estado de pago: ' + err.message);
+  }
+}
+
+async function updateSubscriptionPin(subId) {
+  const inp = document.getElementById(`sub-pin-${subId}`);
+  const pinVal = inp ? inp.value.trim() : '';
+  try {
+    const { error } = await supabaseClient
+      .from('subscriptions')
+      .update({ student_pin: pinVal || null, updated_at: new Date().toISOString() })
+      .eq('id', subId);
+    if (error) throw error;
+    if (inp) {
+      inp.style.borderColor = '#15803d';
+      inp.style.background = '#dcfce7';
+      setTimeout(() => { inp.style.borderColor = '#cbd5e1'; inp.style.background = '#FFFFFF'; }, 1200);
+    }
+  } catch (err) {
+    alert('Error guardando PIN del estudiante: ' + err.message);
   }
 }
 

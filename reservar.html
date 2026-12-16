@@ -562,6 +562,291 @@
       background: #0E5A60 !important;
       color: #FFFFFF !important;
     }
+
+    /* Student Portal Dedicated Login Card (Brand-Aligned) */
+    .student-portal-login-card {
+      max-width: 480px;
+      margin: 12px auto 24px;
+      background: #FFFFFF;
+      border: 2px solid rgba(14, 90, 96, 0.14);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 32px rgba(14, 90, 96, 0.08);
+    }
+    .student-portal-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #FFF3D6;
+      border: 1.5px solid rgba(242, 183, 5, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 0 auto 14px;
+    }
+
+    /* Weekly Calendar Grid (Inspired by Preply Weekly View, Brand Palette) */
+    .weekly-cal-wrapper {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(14, 90, 96, 0.14);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(14, 90, 96, 0.06);
+    }
+    .weekly-cal-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #FDF8EC;
+      border-bottom: 1.5px solid rgba(14, 90, 96, 0.1);
+    }
+    .weekly-cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .weekly-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(14, 90, 96, 0.2);
+      background: #FFFFFF;
+      color: #0E5A60;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .weekly-nav-btn:hover:not(:disabled) {
+      background: #0E5A60;
+      color: #FFFFFF;
+      border-color: #0E5A60;
+    }
+    .weekly-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .weekly-today-btn {
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(14, 90, 96, 0.22);
+      background: #FFFFFF;
+      color: #0E5A60;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .weekly-today-btn:hover {
+      background: #0E5A60;
+      color: #FFFFFF;
+    }
+    .weekly-range-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0E5A60;
+      margin: 0 4px;
+    }
+    .weekly-cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #52606D;
+    }
+    .weekly-legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .weekly-cal-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .weekly-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(104px, 1fr));
+      min-width: 728px;
+    }
+    .weekly-day-col {
+      border-right: 1px solid #EEF2F5;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+    .weekly-day-col:last-child {
+      border-right: none;
+    }
+    .weekly-day-col.is-past {
+      background: #F8FAFC;
+    }
+    .weekly-day-header {
+      text-align: center;
+      padding: 12px 6px 10px;
+      border-bottom: 1.5px solid #EEF2F5;
+      background: #FFFFFF;
+    }
+    .weekly-day-col.is-today .weekly-day-header {
+      border-top: 3px solid #F2B705;
+      background: #FFFDF7;
+    }
+    .weekly-day-col.has-selected .weekly-day-header {
+      border-top: 3px solid #0E5A60;
+      background: #F0F9F8;
+    }
+    .weekly-day-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+    }
+    .weekly-day-num {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 900;
+      color: #0E5A60;
+      margin-top: 2px;
+    }
+    .weekly-day-col.is-past .weekly-day-num {
+      color: #94A3B8;
+    }
+    .weekly-slots-stack {
+      padding: 10px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-height: 230px;
+    }
+    .weekly-slot-btn {
+      width: 100%;
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 1.5px solid #DCE7E8;
+      background: #FFFFFF;
+      color: #0E5A60;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      line-height: 1.25;
+      font-family: inherit;
+    }
+    .weekly-slot-btn:hover {
+      border-color: #2A9D8F;
+      background: #F0FAF8;
+      transform: translateY(-1px);
+    }
+    .weekly-slot-btn.selected {
+      background: #0E5A60 !important;
+      border-color: #0E5A60 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(14, 90, 96, 0.24);
+    }
+    .weekly-slot-btn.selected-other {
+      background: #2A9D8F !important;
+      border-color: #2A9D8F !important;
+      color: #FFFFFF !important;
+    }
+    .weekly-slot-badge {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #F2B705;
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+    .weekly-past-label {
+      margin: auto;
+      font-size: 11px;
+      color: #CBD5E1;
+      font-weight: 600;
+      text-align: center;
+      padding: 16px 4px;
+    }
+
+    /* Interactive Weekday & Time Pills for Auto-Scheduling */
+    .weekday-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .weekday-pill {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0E5A60;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .weekday-pill:hover {
+      border-color: #2A9D8F;
+      background: #F0FAF8;
+    }
+    .weekday-pill.selected {
+      background: #0E5A60;
+      border-color: #0E5A60;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(14, 90, 96, 0.2);
+    }
+    .time-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .routine-time-pill {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #0E5A60;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .routine-time-pill:hover {
+      border-color: #2A9D8F;
+      background: #F0FAF8;
+    }
+    .routine-time-pill.selected {
+      background: #F2B705;
+      border-color: #F2B705;
+      color: #0E5A60;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(242, 183, 5, 0.28);
+    }
+    .locked-tutor-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #FFFFFF;
+      border: 2px solid #2A9D8F;
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 14px rgba(14, 90, 96, 0.06);
+    }
   </style>
 </head>
 <body class="min-h-screen py-8 px-4 flex flex-col items-center justify-center">
@@ -571,17 +856,14 @@
     
     <!-- Top Header Banner -->
     <div class="booking-header bg-gradient-to-r from-[#0E5A60] via-[#0E5A60] to-[#2A9D8F] p-6 text-white text-center relative">
-      <a href="/" class="inline-flex items-center gap-1 text-xs font-bold text-white/85 hover:text-[#F2B705] transition sm:absolute sm:top-5 sm:left-6 mb-3 sm:mb-0" style="text-decoration:none;">
-        ← Back to Home
-      </a>
-      <a href="/" class="booking-brand-pill inline-block bg-[#F2B705] text-[#0E5A60] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2 hover:opacity-90 transition" style="text-decoration:none;">
+      <a href="/" class="booking-brand-pill inline-block bg-[#F2B705] text-[#0E5A60] text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2 hover:opacity-90 transition" style="text-decoration:none !important; color:#0E5A60 !important;">
         Español con Sabor
       </a>
       <h1 id="banner-title" class="booking-title text-2xl md:text-3xl font-extrabold tracking-tight">
         Trial Class — $15 USD (30 Minutes)
       </h1>
       <p id="banner-sub" class="booking-sub text-white/80 text-xs md:text-sm max-w-xl mx-auto mt-1">
-        30 minutes · No commitment · Choose your native Colombian teacher or redeem your monthly membership.
+        30 minutes · No commitment · Choose your native Colombian teacher.
       </p>
 
       <!-- Stepper Progress Bar -->
@@ -606,28 +888,55 @@
           <span class="step-label text-xs font-medium text-white/50 hidden md:inline" id="stepper-label-4">Payment</span>
         </div>
       </div>
-      <div id="mobile-step-indicator" class="mobile-step-indicator">Paso 1 de 4 · Selecciona tu Tutora</div>
+      <div id="mobile-step-indicator" class="mobile-step-indicator">Step 1 of 4 · Choose Your Teacher</div>
     </div>
 
     <!-- Step Container -->
     <div class="booking-body p-6 md:p-8 bg-[#FFF3D6]/20">
 
-      <!-- Member Portal Quick Bar -->
-      <div id="member-quick-access-bar" class="member-portal-bar">
-        <div class="member-portal-bar-text">
-          <span style="font-size: 1.25rem;">☕</span>
-          <span>Already have an account or active membership? <strong>Sign in with your email to book this month's classes.</strong></span>
+      <!-- Dedicated Student Portal Login Card (Shown ONLY in ?mode=member) -->
+      <div id="student-portal-login-card" class="student-portal-login-card hidden">
+        <div class="text-center mb-6">
+          <div class="student-portal-icon">🎓</div>
+          <h2 class="text-2xl font-extrabold text-[#0E5A60]">Student Portal</h2>
+          <p class="text-xs text-gray-600 mt-1 leading-relaxed">
+            Sign in with your registered email to schedule your monthly classes with your assigned teacher — no extra payment required.
+          </p>
         </div>
-        <button type="button" onclick="openMemberLookupModal()" class="member-portal-bar-btn">
-          Sign in with email →
-        </button>
+
+        <form id="portal-login-form" onsubmit="submitPortalLogin(event)" class="space-y-4">
+          <div>
+            <label for="portal-member-email" class="block text-xs font-bold text-[#0E5A60] uppercase tracking-wider mb-1.5">Registered Email</label>
+            <input type="email" id="portal-member-email" required placeholder="your-email@example.com" class="form-input w-full px-4 py-3 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#0E5A60]" />
+          </div>
+
+          <div id="portal-pin-group" class="hidden">
+            <label for="portal-member-pin" class="block text-xs font-bold text-[#0E5A60] uppercase tracking-wider mb-1.5">Student PIN</label>
+            <input type="password" id="portal-member-pin" inputmode="numeric" maxlength="8" placeholder="Enter your assigned PIN" class="form-input w-full px-4 py-3 text-sm border border-gray-200 rounded-xl outline-none focus:border-[#0E5A60] tracking-widest font-bold" />
+            <p class="text-[11px] text-gray-500 mt-1">Your personal Student PIN assigned by our team.</p>
+          </div>
+
+          <div id="portal-login-feedback" class="text-xs hidden p-3.5 rounded-xl leading-relaxed"></div>
+
+          <button type="submit" id="btn-portal-login-submit" class="btn-primary-action w-full bg-[#0E5A60] hover:bg-[#093c40] text-white text-sm font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+            <span>Access My Monthly Schedule</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="text-center mt-5 pt-4 border-t border-gray-100">
+          <p class="text-xs text-gray-500">
+            New to Español con Sabor?
+            <a href="reservar.html" style="color:#0E5A60; font-weight:700; text-decoration:underline;">Book a $15 Trial Class →</a>
+          </p>
+        </div>
       </div>
 
       <!-- Active Member Banner -->
       <div id="member-active-status-bar" class="member-active-card hidden">
         <div>
           <h4 id="member-status-title">Hi, Student! Active Membership</h4>
-          <p id="member-status-sub">Your monthly PayPal payment is up to date ✓. You have classes ready to book this month without paying again.</p>
+          <p id="member-status-sub">Your monthly subscription is active ✓. You have classes ready to book this month without paying again.</p>
         </div>
         <span class="member-active-badge">Active Member ✓</span>
       </div>
@@ -635,61 +944,21 @@
       <!-- Declined / Expired Member Banner -->
       <div id="member-declined-status-bar" class="member-declined-card hidden">
         <div>
-          <h4 id="member-declined-title">⚠️ Monthly payment not received or declined</h4>
-          <p id="member-declined-sub">Your PayPal subscription is inactive or your payment method was declined. To book your classes, please update your payment method in PayPal.</p>
+          <h4 id="member-declined-title">⚠️ Payment Expired or Not Processed</h4>
+          <p id="member-declined-sub">Your payment method has expired or your latest monthly payment could not be processed. Please update your payment method in PayPal or contact us to reactivate your classes.</p>
         </div>
-        <button type="button" onclick="goToFlowStep(3)" class="btn-primary-action bg-[#9f1239] hover:bg-[#881337] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs">
-          Update Payment in PayPal →
-        </button>
+        <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I%20need%20help%20updating%20my%20monthly%20subscription%20payment" target="_blank" rel="noopener noreferrer" class="btn-primary-action bg-[#9f1239] hover:bg-[#881337] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs" style="text-decoration:none;">
+          Get Help on WhatsApp →
+        </a>
       </div>
 
-      <!-- Member Lookup Modal -->
-      <div id="member-lookup-modal" class="member-modal-overlay hidden">
-        <div class="member-modal-box space-y-4">
-          <div class="flex justify-between items-center pb-2 border-b border-gray-100">
-            <h3 class="font-bold text-[#0E5A60] text-base flex items-center gap-2">
-              <span>☕</span> Español con Sabor Monthly Membership
-            </h3>
-            <button type="button" onclick="closeMemberLookupModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold leading-none">&times;</button>
-          </div>
-          <p class="text-xs text-gray-600 leading-relaxed">
-            Enter the email address registered with your PayPal subscription. We will instantly verify your account so you can book your classes <strong>without paying again</strong>.
-          </p>
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-gray-700">Your Registered Email:</label>
-            <input type="email" id="modal-member-email" placeholder="your-email@example.com" class="form-input w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-xl outline-none" />
-          </div>
-          <div id="modal-member-feedback" class="text-xs hidden p-3 rounded-xl"></div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeMemberLookupModal()" class="px-4 py-2 text-xs font-semibold text-gray-500 hover:bg-gray-100 rounded-xl">Cancel</button>
-            <button type="button" onclick="submitMemberLookup()" id="btn-modal-member-lookup" class="btn-primary-action bg-[#0E5A60] hover:bg-[#093c40] text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
-              <span>Verify & Schedule</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      
-      <!-- STEP 1: Teacher Selection -->
+      <!-- STEP 1: Teacher Selection (Clean & Uncluttered for Trial / New Plan Checkout) -->
       <div id="step-1" class="space-y-6">
         <div class="step-heading-group text-center max-w-xl mx-auto">
           <h2 class="step-heading text-2xl font-bold text-[#0E5A60]">Choose Your Teacher</h2>
           <p class="step-description text-gray-600 text-sm mt-1">
-            Our teachers are expert native Colombian tutors. Pick your preferred tutor or choose automatic matching for fastest booking.
+            Pick your preferred native Colombian tutor below, or choose automatic matching for the fastest availability.
           </p>
-        </div>
-
-        <!-- Step 1 Top Action Bar (Fast-Track Continue & Teacher Selection Pill) -->
-        <div class="step-1-top-bar">
-          <div class="step-1-top-pill">
-            <span style="font-size: 1.1rem;">👩‍🏫</span>
-            <span>Teacher:</span>
-            <strong id="selected-teacher-pill" style="font-weight: 800; color: #0E5A60;">✨ Any Available Teacher (Fastest)</strong>
-          </div>
-          <button type="button" onclick="handleTeacherContinue()" class="btn-top-continue" id="btn-top-continue">
-            <span>Continue to Schedule</span>
-            <span>→</span>
-          </button>
         </div>
 
         <!-- Any Teacher Option -->
@@ -725,7 +994,7 @@
           <div onclick="selectTutor('daniela', this)" id="tutor-card-daniela" class="tutor-card relative p-5 rounded-2xl border-2 cursor-pointer transition flex flex-col justify-between">
             <div>
               <div class="tutor-photo-wrap relative mb-3 flex items-center justify-center">
-                <img id="tutor-img-daniela" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794457574284_Captura%20de%20pantalla%202026-11-11%20a%20la(s)%2011.25.41%20p.m..png" alt="Daniela García" class="tutor-photo w-24 h-24 rounded-full object-cover border-2 border-[#0E5A60]/20 shadow-sm">
+                <img id="tutor-img-daniela" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/daniela_garcia_opt.jpg" alt="Daniela García" class="tutor-photo w-24 h-24 rounded-full object-cover border-2 border-[#0E5A60]/20 shadow-sm">
                 <span id="tutor-rating-daniela" class="tutor-stars-badge absolute -bottom-1 bg-[#F2B705] text-[#0E5A60] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">★ 4.9</span>
               </div>
               <h3 id="tutor-name-daniela" class="tutor-name text-center font-bold text-gray-900 text-base">Daniela García</h3>
@@ -738,12 +1007,12 @@
           <div onclick="selectTutor('valentina', this)" id="tutor-card-valentina" class="tutor-card relative p-5 rounded-2xl border-2 cursor-pointer transition flex flex-col justify-between">
             <div>
               <div class="tutor-photo-wrap relative mb-3 flex items-center justify-center">
-                <img id="tutor-img-valentina" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456474868_Captura%20de%20pantalla%202026-11-11%20a%20la(s)%2011.06.59%20p.m..png" alt="Valentina Gómez" class="tutor-photo w-24 h-24 rounded-full object-cover border-2 border-[#0E5A60]/20 shadow-sm">
+                <img id="tutor-img-valentina" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/valentina_gomez_opt.jpg" alt="Valentina Gómez" class="tutor-photo w-24 h-24 rounded-full object-cover border-2 border-[#0E5A60]/20 shadow-sm">
                 <span id="tutor-rating-valentina" class="tutor-stars-badge absolute -bottom-1 bg-[#F2B705] text-[#0E5A60] text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm">★ 4.9</span>
               </div>
               <h3 id="tutor-name-valentina" class="tutor-name text-center font-bold text-gray-900 text-base">Valentina Gómez</h3>
               <p id="tutor-headline-valentina" class="tutor-headline text-center text-xs text-[#2A9D8F] font-semibold mt-0.5">Travel Spanish &amp; Real-World Immersion</p>
-              <p id="tutor-bio-valentina" class="tutor-bio text-xs text-gray-500 mt-2 text-center leading-relaxed">Focused on beginner to intermediate students (A1 to B1). Dynamic, fun classes packed with Latin cultural flavor</p>
+              <p id="tutor-bio-valentina" class="tutor-bio text-xs text-gray-500 mt-2 text-center leading-relaxed">Focused on beginner to intermediate students (A1 to B1). Dynamic, fun classes packed with Latin cultural flavor.</p>
             </div>
           </div>
         </div>
@@ -756,107 +1025,107 @@
         </div>
       </div>
 
-      <!-- STEP 2: Date & Time -->
+      <!-- STEP 2: Date & Time (Weekly Calendar Grid + Inline Manual / Auto-Schedule Mode) -->
       <div id="step-2" class="space-y-6 hidden">
-        
-        <!-- Multi-Class Panel for Subscriptions (Shown after payment approval) -->
+
+        <!-- Locked Assigned Tutor Card (Shown for Active Monthly Members) -->
+        <div id="locked-tutor-banner" class="locked-tutor-banner hidden">
+          <div class="flex items-center gap-3.5">
+            <img id="locked-tutor-avatar" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG" alt="Assigned Tutor" class="w-12 h-12 rounded-full object-cover border-2 border-[#0E5A60]" />
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#2A9D8F] block">Your Assigned Teacher</span>
+              <h4 id="locked-tutor-name" class="font-extrabold text-[#0E5A60] text-base leading-tight">María Izquierdo</h4>
+              <p id="locked-tutor-meta" class="text-xs text-gray-500 mt-0.5">All your monthly lessons are scheduled directly with your assigned tutor.</p>
+            </div>
+          </div>
+          <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I'd%20like%20to%20request%20a%20teacher%20change%20for%20my%20monthly%20plan" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#0E5A60] bg-[#FFF3D6] hover:bg-[#F2B705]/40 px-3.5 py-2 rounded-xl border border-[#F2B705]/50 transition" style="text-decoration:none;">
+            Need a teacher change? Message us ↗
+          </a>
+        </div>
+
+        <!-- Multi-Class Panel for Subscriptions & Active Members (Inside Same Scheduling Flow) -->
         <div id="multi-class-panel" class="space-y-4 hidden">
           <div class="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div class="flex items-center space-x-3">
               <span class="text-2xl">🎉</span>
               <div>
-                <h4 class="font-bold text-emerald-900 text-sm" id="sub-paid-notice-title">Subscription Approved & Active!</h4>
-                <p class="text-xs text-emerald-700" id="sub-paid-notice-sub">Your payment has been recorded. Choose your preferred scheduling mode below:</p>
+                <h4 class="font-bold text-emerald-900 text-sm" id="sub-paid-notice-title">Subscription Active!</h4>
+                <p class="text-xs text-emerald-700" id="sub-paid-notice-sub">Choose how you want to schedule your classes for this month below:</p>
               </div>
             </div>
-            <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center">✓ Payment Confirmed</span>
+            <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center">✓ Active Plan</span>
           </div>
 
-          <!-- Central Switcher: Schedule Manually vs Auto-Schedule -->
+          <!-- Inline Mode Switcher: Manual vs Auto-Schedule Every Week -->
           <div class="schedule-mode-toggle-wrap">
             <button type="button" id="tab-mode-manual" onclick="setScheduleMode('manual')" class="schedule-mode-tab active">
-              <span>🗓️ Schedule Manually</span>
+              <span>🗓️ Schedule Each Class Manually</span>
             </button>
             <button type="button" id="tab-mode-auto" onclick="setScheduleMode('auto')" class="schedule-mode-tab">
-              <span>⚡ Auto-Schedule (Routine)</span>
+              <span>⚡ Auto-Schedule Same Day &amp; Time</span>
             </button>
           </div>
 
-          <!-- Mode 1: Manual Multi-Class Grid -->
+          <!-- Mode 1: Manual Multi-Class Cards -->
           <div id="schedule-view-manual" class="space-y-2">
             <div class="flex items-center justify-between">
               <label class="block text-xs font-bold uppercase tracking-wider text-[#0E5A60]" id="multi-class-header-label">
                 Your Classes to Schedule (<span id="scheduled-count" class="text-[#2A9D8F]">0</span> of <span id="total-count">4</span> Scheduled)
               </label>
-              <span class="text-xs text-gray-500 hidden sm:inline">Click each card to select its day and time below</span>
+              <span class="text-xs text-gray-500 hidden sm:inline">Click any time slot in the weekly calendar below</span>
             </div>
-            <!-- Class Tabs Container (Clean Modern Grid) -->
             <div id="class-tabs-container" class="class-tabs-grid">
               <!-- Dynamically populated via JS -->
             </div>
           </div>
 
-          <!-- Mode 2: Auto-Schedule Weekly Routine -->
+          <!-- Mode 2: Auto-Schedule Same Day & Time Every Week (Interactive Weekday Pills) -->
           <div id="schedule-view-auto" class="auto-schedule-box hidden">
             <div class="auto-schedule-header">
               <h4 class="auto-schedule-title">
                 <span>⚡</span>
-                <span>Quick Routine: Repeat on the same day &amp; time every week</span>
+                <span>Auto-Schedule Every Week (Same Day &amp; Time)</span>
               </h4>
-              <span class="auto-schedule-badge">1-Click Setup</span>
+              <span class="auto-schedule-badge">Save Time</span>
             </div>
             <p class="auto-schedule-sub">
-              Pick your preferred recurring day(s) and time. We will automatically generate your full month schedule in 1 click:
+              <strong>Save time and reach your Spanish goals faster</strong> — lock in your favorite day(s) and time so your full month is scheduled automatically in one click.
             </p>
 
-            <div class="routine-picker-grid">
-              <!-- Day 1 Selector -->
-              <div class="routine-picker-col">
-                <label class="routine-picker-label">Every (Day of Week)</label>
-                <select id="routine-day-1" class="sabor-select">
-                  <option value="1">Every Monday</option>
-                  <option value="2" selected>Every Tuesday</option>
-                  <option value="3">Every Wednesday</option>
-                  <option value="4">Every Thursday</option>
-                  <option value="5">Every Friday</option>
-                  <option value="6">Every Saturday</option>
-                </select>
+            <div class="space-y-4">
+              <div>
+                <label class="routine-picker-label">Choose your recurring weekday(s) <span id="routine-days-hint" style="font-weight:500; text-transform:none; color:#52606D;">(e.g. Every Tue, or Every Tue &amp; Thu)</span></label>
+                <div class="weekday-pills-row" id="routine-weekday-pills">
+                  <button type="button" class="weekday-pill" data-day="1" onclick="toggleRoutineWeekday(1, this)">Every Mon</button>
+                  <button type="button" class="weekday-pill selected" data-day="2" onclick="toggleRoutineWeekday(2, this)">Every Tue</button>
+                  <button type="button" class="weekday-pill" data-day="3" onclick="toggleRoutineWeekday(3, this)">Every Wed</button>
+                  <button type="button" class="weekday-pill" data-day="4" onclick="toggleRoutineWeekday(4, this)">Every Thu</button>
+                  <button type="button" class="weekday-pill" data-day="5" onclick="toggleRoutineWeekday(5, this)">Every Fri</button>
+                  <button type="button" class="weekday-pill" data-day="6" onclick="toggleRoutineWeekday(6, this)">Every Sat</button>
+                  <button type="button" class="weekday-pill" data-day="0" onclick="toggleRoutineWeekday(0, this)">Every Sun</button>
+                </div>
               </div>
 
-              <!-- Day 2 Selector (Only shown if plan has >= 8 classes) -->
-              <div id="routine-day-2-wrap" class="routine-picker-col hidden">
-                <label class="routine-picker-label">Second Day (Every)</label>
-                <select id="routine-day-2" class="sabor-select">
-                  <option value="1">Every Monday</option>
-                  <option value="2">Every Tuesday</option>
-                  <option value="3">Every Wednesday</option>
-                  <option value="4" selected>Every Thursday</option>
-                  <option value="5">Every Friday</option>
-                  <option value="6">Every Saturday</option>
-                </select>
-              </div>
-
-              <!-- Time Selector -->
-              <div class="routine-picker-col">
-                <label class="routine-picker-label">Preferred Time</label>
-                <select id="routine-time" class="sabor-select">
-                  <option value="09:00 AM">09:00 AM (50 min)</option>
-                  <option value="10:30 AM" selected>10:30 AM (50 min)</option>
-                  <option value="02:00 PM">02:00 PM (50 min)</option>
-                  <option value="03:30 PM">03:30 PM (50 min)</option>
-                  <option value="05:00 PM">05:00 PM (50 min)</option>
-                  <option value="06:30 PM">06:30 PM (50 min)</option>
-                </select>
+              <div>
+                <label class="routine-picker-label">Preferred Time (same time every session)</label>
+                <div class="time-pill-row" id="routine-time-pills">
+                  <button type="button" class="routine-time-pill" data-time="09:00 AM" onclick="selectRoutineTime('09:00 AM', this)">09:00 AM</button>
+                  <button type="button" class="routine-time-pill selected" data-time="10:30 AM" onclick="selectRoutineTime('10:30 AM', this)">10:30 AM</button>
+                  <button type="button" class="routine-time-pill" data-time="02:00 PM" onclick="selectRoutineTime('02:00 PM', this)">02:00 PM</button>
+                  <button type="button" class="routine-time-pill" data-time="03:30 PM" onclick="selectRoutineTime('03:30 PM', this)">03:30 PM</button>
+                  <button type="button" class="routine-time-pill" data-time="05:00 PM" onclick="selectRoutineTime('05:00 PM', this)">05:00 PM</button>
+                  <button type="button" class="routine-time-pill" data-time="06:30 PM" onclick="selectRoutineTime('06:30 PM', this)">06:30 PM</button>
+                </div>
               </div>
             </div>
 
             <div class="auto-schedule-footer">
               <div class="flexible-rescheduling-badge">
                 <span>🔄</span>
-                <span><strong>Flexible Rescheduling:</strong> Need to change a specific date later? Free 24h rescheduling anytime.</span>
+                <span><strong>Flexible Rescheduling:</strong> Need to move one date later? Free 24h rescheduling anytime.</span>
               </div>
               <button type="button" onclick="applyWeeklyRoutine()" class="btn-primary-action">
-                <span>⚡ Auto-Schedule All Classes</span>
+                <span>⚡ Auto-Schedule My Month →</span>
               </button>
             </div>
           </div>
@@ -864,10 +1133,10 @@
 
         <div class="pb-2 border-b border-gray-100">
           <div>
-            <h2 class="text-2xl font-bold text-[#0E5A60]" id="schedule-step-title">Select Date & Time</h2>
+            <h2 class="text-2xl font-bold text-[#0E5A60]" id="schedule-step-title">Select Date &amp; Time</h2>
             <p class="text-gray-600 text-sm mt-0.5" id="schedule-step-sub">Session duration: <strong class="text-[#0E5A60]" id="session-duration-text">30 minutes</strong></p>
           </div>
-          <!-- Hidden Timezone (auto-detected via JS in the background, UI removed as requested) -->
+          <!-- Hidden Timezone (auto-detected via JS in the background) -->
           <select id="tz-select" class="hidden">
             <option value="America/New_York" selected>America/New_York</option>
             <option value="America/Chicago">America/Chicago</option>
@@ -879,25 +1148,24 @@
           </select>
         </div>
 
-        <!-- Horizontal Days Selector with Scroll Buttons -->
-        <div>
-          <div class="carousel-nav-row flex items-center justify-between mb-2">
-            <label class="carousel-nav-label block text-xs font-semibold text-gray-500 uppercase tracking-wider">Select a Day (Next 45 Days)</label>
-            <div class="carousel-arrows flex space-x-1">
-              <button onclick="scrollDaysCarousel(-180)" type="button" class="carousel-arrow-btn-small w-7 h-7 rounded-lg border border-gray-200 bg-white hover:bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600 shadow-sm">‹</button>
-              <button onclick="scrollDaysCarousel(180)" type="button" class="carousel-arrow-btn-small w-7 h-7 rounded-lg border border-gray-200 bg-white hover:bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600 shadow-sm">›</button>
+        <!-- Visual Weekly Calendar Grid (Mon–Sun Columns + Time Slots) -->
+        <div class="weekly-cal-wrapper" id="weekly-calendar-container">
+          <div class="weekly-cal-toolbar">
+            <div class="weekly-cal-nav">
+              <button type="button" id="btn-week-prev" onclick="changeCalendarWeek(-1)" class="weekly-nav-btn" aria-label="Previous week">‹</button>
+              <button type="button" id="btn-week-next" onclick="changeCalendarWeek(1)" class="weekly-nav-btn" aria-label="Next week">›</button>
+              <span id="weekly-range-label" class="weekly-range-label">Loading week...</span>
+              <button type="button" onclick="jumpToCurrentWeek()" class="weekly-today-btn">This Week</button>
+            </div>
+            <div class="weekly-cal-legend">
+              <span><span class="weekly-legend-dot" style="background:#FFFFFF; border:1.5px solid #2A9D8F;"></span>Available</span>
+              <span><span class="weekly-legend-dot" style="background:#0E5A60;"></span>Selected</span>
             </div>
           </div>
-          <div id="days-carousel" class="days-carousel flex gap-2 overflow-x-auto pb-2 custom-scroll scroll-smooth">
-            <!-- Dynamically populated via JS -->
-          </div>
-        </div>
-
-        <!-- Time Slots Grid -->
-        <div>
-          <label class="carousel-nav-label block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Available times for this date</label>
-          <div id="slots-grid" class="slots-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <!-- Populated via JS -->
+          <div class="weekly-cal-scroll">
+            <div id="weekly-cal-grid" class="weekly-cal-grid">
+              <!-- Populated dynamically by renderWeeklyCalendar() -->
+            </div>
           </div>
         </div>
 
@@ -905,10 +1173,10 @@
         <div id="multi-class-summary-box" class="summary-classes-card hidden">
           <div class="summary-classes-header">
             <div>
-              <h4 class="summary-classes-title">Resumen de tus Clases Seleccionadas</h4>
-              <p class="text-xs text-gray-600" id="multi-class-summary-desc" style="margin:2px 0 0 0;">Todas tus clases de 50 minutos con tu tutora nativa.</p>
+              <h4 class="summary-classes-title">Selected Classes Summary</h4>
+              <p class="text-xs text-gray-600" id="multi-class-summary-desc" style="margin:2px 0 0 0;">All your 50-minute private sessions with your native Colombian teacher.</p>
             </div>
-            <span class="summary-classes-badge" id="multi-class-summary-badge">Todas Listas ✓</span>
+            <span class="summary-classes-badge" id="multi-class-summary-badge">All Ready ✓</span>
           </div>
 
           <div id="multi-class-slots-list" class="space-y-2 text-xs">
@@ -916,7 +1184,7 @@
           </div>
 
           <button id="btn-confirm-all-classes" onclick="confirmAllSubscriptionClasses()" class="btn-primary-action" style="width: 100%; margin-top: 14px; padding: 15px; font-size: 15px;">
-            <span>Confirmar y Guardar Mis Clases ✓</span>
+            <span>Confirm &amp; Book My Classes ✓</span>
           </button>
         </div>
 
@@ -1297,70 +1565,107 @@
     }
 
     // ===================================================
-    // MODAL & MEMBER VERIFICATION FUNCTIONS
+    // STUDENT PORTAL LOGIN & MEMBER VERIFICATION
     // ===================================================
-    function openMemberLookupModal() {
-      const modal = document.getElementById('member-lookup-modal');
-      if (modal) modal.classList.remove('hidden');
-      const inp = document.getElementById('modal-member-email');
-      if (inp) {
-        if (!inp.value && document.getElementById('input-email')) {
-          inp.value = document.getElementById('input-email').value;
-        }
-        setTimeout(() => inp.focus(), 150);
+    let studentPortalPinRequired = false;
+    let routineSelectedDays = [2]; // Default: Every Tuesday (auto-adds Thu for >=8 classes)
+    let routineSelectedTime = '10:30 AM';
+    let currentCalendarWeekStart = null; // Monday Date object of currently shown week
+    const WEEKLY_SLOTS = ['09:00 AM', '10:30 AM', '02:00 PM', '03:30 PM', '05:00 PM', '06:30 PM'];
+
+    async function loadStudentPortalConfig() {
+      try {
+        const { data } = await supabaseClient.rpc('get_student_portal_config');
+        studentPortalPinRequired = !!(data && data.pin_required);
+        const pinGroup = document.getElementById('portal-pin-group');
+        const pinInput = document.getElementById('portal-member-pin');
+        if (pinGroup) pinGroup.classList.toggle('hidden', !studentPortalPinRequired);
+        if (pinInput) pinInput.required = studentPortalPinRequired;
+      } catch (e) {
+        console.warn('Could not load student portal config:', e);
       }
     }
 
-    function closeMemberLookupModal() {
-      const modal = document.getElementById('member-lookup-modal');
-      if (modal) modal.classList.add('hidden');
+    function showStudentPortalLogin() {
+      document.getElementById('banner-title').innerText = 'Student Portal — Monthly Classes';
+      document.getElementById('banner-sub').innerText = 'Sign in with your registered email to schedule your monthly lessons with your assigned teacher.';
+      const stepper = document.getElementById('stepper');
+      if (stepper) stepper.classList.add('hidden');
+      const mobInd = document.getElementById('mobile-step-indicator');
+      if (mobInd) mobInd.classList.add('hidden');
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById('step-' + i);
+        if (el) el.classList.add('hidden');
+      }
+      const portalCard = document.getElementById('student-portal-login-card');
+      if (portalCard) portalCard.classList.remove('hidden');
+      loadStudentPortalConfig();
+      const inp = document.getElementById('portal-member-email');
+      if (inp) setTimeout(() => inp.focus(), 150);
     }
 
-    async function submitMemberLookup() {
-      const inp = document.getElementById('modal-member-email');
-      const email = inp ? inp.value.trim() : '';
-      const btn = document.getElementById('btn-modal-member-lookup');
-      const feedback = document.getElementById('modal-member-feedback');
+    async function submitPortalLogin(e) {
+      if (e) e.preventDefault();
+      const emailInp = document.getElementById('portal-member-email');
+      const pinInp = document.getElementById('portal-member-pin');
+      const btn = document.getElementById('btn-portal-login-submit');
+      const feedback = document.getElementById('portal-login-feedback');
+
+      const email = emailInp ? emailInp.value.trim() : '';
+      const pin = pinInp ? pinInp.value.trim() : '';
 
       if (!email || !email.includes('@')) {
         if (feedback) {
-          feedback.className = 'text-xs p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 block';
-          feedback.innerText = 'Please enter a valid email address.';
+          feedback.className = 'text-xs p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 block';
+          feedback.innerText = 'Please enter a valid registered email address.';
         }
         return;
       }
 
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Verifying...</span>`;
+        btn.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>Verifying your membership...</span>`;
       }
       if (feedback) {
-        feedback.className = 'text-xs p-3 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 block';
-        feedback.innerText = 'Checking subscription status in Supabase and PayPal...';
+        feedback.className = 'text-xs p-3.5 rounded-xl bg-[#FDF8EC] text-[#0E5A60] border border-[#0E5A60]/20 block';
+        feedback.innerText = 'Checking your registration and payment status...';
       }
 
-      const res = await verifyMemberEmail(email);
+      const res = await verifyMemberEmail(email, pin);
 
       if (btn) {
         btn.disabled = false;
-        btn.innerHTML = `<span>Verify & Schedule</span> <span>→</span>`;
+        btn.innerHTML = `<span>Access My Monthly Schedule</span> <span>→</span>`;
       }
 
       if (res.success) {
-        closeMemberLookupModal();
-      } else if (res.status === 'past_due' || res.status === 'cancelled' || res.status === 'declined') {
+        const portalCard = document.getElementById('student-portal-login-card');
+        if (portalCard) portalCard.classList.add('hidden');
+        const stepper = document.getElementById('stepper');
+        if (stepper) stepper.classList.remove('hidden');
+        const mobInd = document.getElementById('mobile-step-indicator');
+        if (mobInd) mobInd.classList.remove('hidden');
+      } else if (res.status === 'pin_required' || res.status === 'pin_invalid') {
+        const pinGroup = document.getElementById('portal-pin-group');
+        if (pinGroup) pinGroup.classList.remove('hidden');
         if (feedback) {
-          feedback.className = 'text-xs p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 block';
-          feedback.innerHTML = `<strong>⚠️ Monthly payment not received / declined:</strong> Your PayPal subscription appears inactive or past due. You can reactivate it below.`;
+          feedback.className = 'text-xs p-3.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 block';
+          feedback.innerHTML = `<strong>🔒 Student PIN Required:</strong> ${res.error || 'Please enter your assigned Student PIN.'}`;
         }
-        setTimeout(() => {
-          closeMemberLookupModal();
-          goToFlowStep(3); // Payment step
-        }, 2200);
+      } else if (res.status === 'past_due' || res.status === 'expired' || res.status === 'cancelled' || res.status === 'suspended' || res.status === 'declined') {
+        if (feedback) {
+          feedback.className = 'text-xs p-3.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 block';
+          feedback.innerHTML = `<strong>⚠️ Payment Expired or Not Processed:</strong> ${res.error || 'Your payment method is expired or your monthly payment could not be processed. Please update your payment method in PayPal or contact us on WhatsApp.'}`;
+        }
+      } else if (res.status === 'no_credits') {
+        if (feedback) {
+          feedback.className = 'text-xs p-3.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block';
+          feedback.innerHTML = `<strong>✅ All Classes Scheduled:</strong> ${res.error}`;
+        }
       } else {
         if (feedback) {
-          feedback.className = 'text-xs p-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 block';
-          feedback.innerText = "We couldn't find an active membership with this email. You can subscribe to one of our plans below.";
+          feedback.className = 'text-xs p-3.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 block';
+          feedback.innerHTML = `${res.error || "We could not find an active monthly subscription for this email."} <a href="/#book" style="color:#0E5A60; font-weight:800; text-decoration:underline; display:inline-block; margin-top:4px;">View Monthly Plans →</a>`;
         }
       }
     }
@@ -1372,6 +1677,7 @@
       activeSubscriptionId = sub.subscription_id || sub.id;
       totalPlanClasses = sub.credits_remaining || sub.credits_per_cycle || 4;
       customTitle = sub.plan_name || 'Español con Sabor Monthly Membership';
+      customDuration = 50;
 
       // Auto fill student data
       const nameInp = document.getElementById('input-name');
@@ -1389,22 +1695,18 @@
         meetLink: ''
       }));
 
-      // Show Active Member Bar
-      const quickBar = document.getElementById('member-quick-access-bar');
-      if (quickBar) quickBar.classList.add('hidden');
+      // Default weekday routine pills based on plan classes
+      if (totalPlanClasses >= 12) routineSelectedDays = [1, 3, 5];
+      else if (totalPlanClasses >= 8) routineSelectedDays = [2, 4];
+      else routineSelectedDays = [2];
+      syncRoutinePillsUI();
+
+      const portalCard = document.getElementById('student-portal-login-card');
+      if (portalCard) portalCard.classList.add('hidden');
       const declinedBar = document.getElementById('member-declined-status-bar');
       if (declinedBar) declinedBar.classList.add('hidden');
 
-      const activeBar = document.getElementById('member-active-status-bar');
-      if (activeBar) {
-        activeBar.classList.remove('hidden');
-        const titleEl = document.getElementById('member-status-title');
-        if (titleEl) titleEl.innerText = `Hi, ${sub.student_name || 'Student'}! Active Membership`;
-        const subEl = document.getElementById('member-status-sub');
-        if (subEl) subEl.innerText = `Your monthly PayPal subscription is active ✓. You have ${totalPlanClasses} classes ready to schedule this month without paying again.`;
-      }
-
-      // OPTION C: Locked Assigned Tutor
+      // LOCK ASSIGNED TUTOR (from Admin subscription assignment OR Trial lesson; defaults to María if unset)
       let assignedSlug = null;
       if (sub.assigned_tutor_id) {
         for (const [slug, id] of Object.entries(TUTOR_IDS)) {
@@ -1420,56 +1722,52 @@
         else if (n.includes('dan')) assignedSlug = 'daniela';
         else if (n.includes('val')) assignedSlug = 'valentina';
       }
+      if (!assignedSlug) assignedSlug = 'maria';
 
-      if (assignedSlug && TUTOR_NAMES[assignedSlug]) {
-        assignedTutorLocked = true;
-        const card = document.getElementById(`tutor-card-${assignedSlug}`);
-        selectTutor(assignedSlug, card);
+      assignedTutorLocked = true;
+      const card = document.getElementById(`tutor-card-${assignedSlug}`);
+      selectTutor(assignedSlug, card);
 
-        const tutorDisplayName = TUTOR_NAMES[assignedSlug] || 'Your expert native tutor';
-        const firstName = tutorDisplayName.split(' ')[0];
+      const tutorDisplayName = sub.assigned_tutor_name || TUTOR_NAMES[assignedSlug] || 'María Izquierdo';
+      const firstName = tutorDisplayName.split(' ')[0];
+      const tutorImgEl = document.getElementById(`tutor-img-${assignedSlug}`);
+      const tutorAvatar = sub.assigned_tutor_avatar || (tutorImgEl ? tutorImgEl.src : 'https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG');
 
-        const subEl = document.getElementById('member-status-sub');
-        if (subEl) {
-          subEl.innerHTML = `Your monthly PayPal subscription is active ✓. Your assigned teacher is <strong>${tutorDisplayName}</strong> 👩‍🏫. You have ${totalPlanClasses} classes ready to schedule this month without paying again.<br/><span style="display:inline-block; margin-top: 6px; font-size: 11.5px; color: #0E5A60; font-weight: 500;">💬 To request a teacher change or discuss your schedule, <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I'd%20like%20to%20request%20a%20teacher%20change%20for%20my%20subscription" target="_blank" style="text-decoration:underline; font-weight:700; color: #0E5A60;">message María on WhatsApp ↗</a></span>`;
-        }
-
-        const noticeTitle = document.getElementById('sub-paid-notice-title');
-        if (noticeTitle) noticeTitle.innerText = `Hi, ${sub.student_name || 'Student'}! Active Membership`;
-        const noticeSub = document.getElementById('sub-paid-notice-sub');
-        if (noticeSub) noticeSub.innerText = `Classes are assigned to ${tutorDisplayName} 👩‍🏫. Choose the date and time for each class below:`;
-
-        document.getElementById('stepper-label-1').innerText = `Teacher: ${firstName} ✓`;
-        document.getElementById('stepper-label-2').innerText = `Schedule (${totalPlanClasses} Classes)`;
-
-        // Automatically jump directly to Step 2 so the student books directly with their assigned teacher!
-        setTimeout(() => {
-          goToFlowStep(2);
-        }, 120);
-      } else {
-        assignedTutorLocked = false;
-        // Update Stepper Bar for Members without assigned tutor
-        document.getElementById('stepper-label-1').innerText = 'Teacher';
-        document.getElementById('stepper-label-2').innerText = `Schedule (${totalPlanClasses} Classes)`;
+      // Show Locked Assigned Tutor Banner
+      const lockedBanner = document.getElementById('locked-tutor-banner');
+      if (lockedBanner) {
+        lockedBanner.classList.remove('hidden');
+        const lName = document.getElementById('locked-tutor-name');
+        if (lName) lName.innerText = tutorDisplayName;
+        const lAvatar = document.getElementById('locked-tutor-avatar');
+        if (lAvatar) lAvatar.src = tutorAvatar;
+        const lMeta = document.getElementById('locked-tutor-meta');
+        if (lMeta) lMeta.innerText = `${customTitle} · ${totalPlanClasses} classes remaining this month`;
       }
 
-      document.getElementById('stepper-label-3').innerText = 'Confirmation ✓';
-      document.getElementById('stepper-label-4').innerText = 'Active';
+      const activeBar = document.getElementById('member-active-status-bar');
+      if (activeBar) activeBar.classList.add('hidden');
 
-      // Update Banner Text
+      const noticeTitle = document.getElementById('sub-paid-notice-title');
+      if (noticeTitle) noticeTitle.innerText = `Welcome back, ${sub.student_name || 'Student'}!`;
+      const noticeSub = document.getElementById('sub-paid-notice-sub');
+      if (noticeSub) noticeSub.innerText = `Your subscription is active ✓. Schedule your ${totalPlanClasses} classes with ${tutorDisplayName} below — no extra payment required.`;
+
+      document.getElementById('stepper-label-1').innerText = `Teacher: ${firstName} ✓`;
+      document.getElementById('stepper-label-2').innerText = `Schedule (${totalPlanClasses} Classes)`;
+      document.getElementById('stepper-label-3').innerText = 'Confirmation';
+      document.getElementById('stepper-label-4').innerText = 'Active ✓';
+
       document.getElementById('banner-title').innerText = `${customTitle}`;
-      document.getElementById('banner-sub').innerText = `Active monthly membership. You have ${totalPlanClasses} classes (50 min each) ready to schedule with no additional payment.`;
+      document.getElementById('banner-sub').innerText = `Active monthly membership · ${totalPlanClasses} private 50-minute classes with ${tutorDisplayName}.`;
 
-      // Update Step 1 Continue Buttons (both top and bottom!)
-      const btnStep1 = document.getElementById('btn-step-1-text');
-      if (btnStep1) btnStep1.innerText = `Continue to Schedule (${totalPlanClasses} Classes) →`;
-      const btnTop = document.getElementById('btn-top-continue');
-      if (btnTop) btnTop.innerHTML = `<span>Continue to Schedule (${totalPlanClasses} Classes)</span> <span>→</span>`;
+      // Jump straight into Step 2 (Weekly Calendar + Auto-Schedule) with locked tutor
+      goToFlowStep(2);
+      initMultiClassScheduler();
+      renderWeeklyCalendar();
     }
 
     function applyDeclinedMembership(sub, email) {
-      const quickBar = document.getElementById('member-quick-access-bar');
-      if (quickBar) quickBar.classList.add('hidden');
       const activeBar = document.getElementById('member-active-status-bar');
       if (activeBar) activeBar.classList.add('hidden');
 
@@ -1477,43 +1775,49 @@
       if (declinedBar) {
         declinedBar.classList.remove('hidden');
         const titleEl = document.getElementById('member-declined-title');
-        if (titleEl) titleEl.innerText = '⚠️ Monthly PayPal payment not received or declined';
+        if (titleEl) titleEl.innerText = '⚠️ Payment Expired or Not Processed';
         const subEl = document.getElementById('member-declined-sub');
-        if (subEl) subEl.innerText = `We couldn't verify an active payment for ${email}. Your subscription appears past due or your payment method was declined by PayPal. To continue, please update your payment below.`;
+        if (subEl) subEl.innerText = `We couldn't verify an active payment for ${email}. Your payment method has expired or your latest monthly payment could not be processed. Please update your payment method in PayPal or contact us on WhatsApp.`;
       }
     }
 
     function applyNotFoundMembership(email) {
-      const quickBar = document.getElementById('member-quick-access-bar');
-      if (quickBar) quickBar.classList.remove('hidden');
       const activeBar = document.getElementById('member-active-status-bar');
       if (activeBar) activeBar.classList.add('hidden');
       const declinedBar = document.getElementById('member-declined-status-bar');
       if (declinedBar) declinedBar.classList.add('hidden');
     }
 
-    async function verifyMemberEmail(email) {
-      if (!email || !email.includes('@')) return { success: false };
+    async function verifyMemberEmail(email, pin = '') {
+      if (!email || !email.includes('@')) return { success: false, error: 'Please enter a valid email address.' };
       const cleanEmail = email.trim().toLowerCase();
 
       try {
-        // Secure RPC lookup (checks active/expired subscription + assigned tutor without exposing table data)
-        const { data: rpcRes, error: rpcErr } = await supabaseClient.rpc('check_student_subscription', { p_email: cleanEmail });
-        if (!rpcErr && rpcRes && rpcRes.found) {
-          if (rpcRes.is_valid && rpcRes.success) {
-            applyActiveMembership(rpcRes);
-            return { success: true, sub: rpcRes };
-          } else if (rpcRes.status === 'past_due' || rpcRes.status === 'cancelled' || rpcRes.status === 'suspended') {
-            applyDeclinedMembership(rpcRes, cleanEmail);
-            return { success: false, status: rpcRes.status };
-          }
+        const { data: rpcRes, error: rpcErr } = await supabaseClient.rpc('check_student_subscription', {
+          p_email: cleanEmail,
+          p_pin: pin ? pin.trim() : null
+        });
+        if (rpcErr) throw rpcErr;
+
+        if (rpcRes && rpcRes.is_valid && rpcRes.success) {
+          applyActiveMembership(rpcRes);
+          return { success: true, sub: rpcRes };
+        }
+
+        if (rpcRes && ['past_due', 'expired', 'cancelled', 'suspended', 'declined'].includes(rpcRes.status)) {
+          applyDeclinedMembership(rpcRes, cleanEmail);
+          return { success: false, status: rpcRes.status, error: rpcRes.error };
+        }
+
+        if (rpcRes && ['pin_required', 'pin_invalid', 'no_credits'].includes(rpcRes.status)) {
+          return { success: false, status: rpcRes.status, error: rpcRes.error };
         }
 
         applyNotFoundMembership(cleanEmail);
-        return { success: false, status: 'not_found' };
+        return { success: false, status: 'not_found', error: rpcRes ? rpcRes.error : undefined };
       } catch (err) {
         console.error('Error in verifyMemberEmail:', err);
-        return { success: false, error: err.message };
+        return { success: false, error: 'Connection error while checking your account. Please try again.' };
       }
     }
 
@@ -1603,36 +1907,62 @@
     function selectActiveClassAndSwitchManual(index) {
       setScheduleMode('manual');
       selectActiveClass(index);
-      const target = document.getElementById('schedule-view-manual') || document.getElementById('days-carousel');
+      const target = document.getElementById('weekly-calendar-container') || document.getElementById('schedule-view-manual');
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
     // ===================================================
-    // WEEKLY ROUTINE AUTO-SCHEDULER
+    // WEEKLY ROUTINE AUTO-SCHEDULER (INTERACTIVE WEEKDAY PILLS)
     // ===================================================
-    function applyWeeklyRoutine() {
-      const day1Select = document.getElementById('routine-day-1');
-      const day2Select = document.getElementById('routine-day-2');
-      const timeSelect = document.getElementById('routine-time');
-
-      const day1 = day1Select ? parseInt(day1Select.value, 10) : 2;
-      const day2 = day2Select ? parseInt(day2Select.value, 10) : 4;
-      const timeSlot = timeSelect ? timeSelect.value : '10:30 AM';
-
-      let targetDays = [day1];
-      if (totalPlanClasses >= 8 && day1 !== day2) {
-        targetDays = [day1, day2];
+    function syncRoutinePillsUI() {
+      document.querySelectorAll('#routine-weekday-pills .weekday-pill').forEach(btn => {
+        const d = parseInt(btn.getAttribute('data-day'), 10);
+        btn.classList.toggle('selected', routineSelectedDays.includes(d));
+      });
+      document.querySelectorAll('#routine-time-pills .routine-time-pill').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-time') === routineSelectedTime);
+      });
+      const hint = document.getElementById('routine-days-hint');
+      if (hint) {
+        if (totalPlanClasses >= 12) hint.innerText = '(pick 2–3 days/week, e.g. Mon, Wed & Fri)';
+        else if (totalPlanClasses >= 8) hint.innerText = '(pick 2 days/week, e.g. Tue & Thu)';
+        else hint.innerText = '(pick 1 day/week, e.g. Every Tue)';
       }
+    }
+
+    function toggleRoutineWeekday(dayNum, btn) {
+      const idx = routineSelectedDays.indexOf(dayNum);
+      if (idx !== -1) {
+        if (routineSelectedDays.length > 1) {
+          routineSelectedDays.splice(idx, 1);
+        }
+      } else {
+        const maxDays = totalPlanClasses >= 12 ? 3 : totalPlanClasses >= 8 ? 2 : 1;
+        if (routineSelectedDays.length >= maxDays) {
+          routineSelectedDays.shift();
+        }
+        routineSelectedDays.push(dayNum);
+      }
+      syncRoutinePillsUI();
+    }
+
+    function selectRoutineTime(timeVal, btn) {
+      routineSelectedTime = timeVal;
+      syncRoutinePillsUI();
+    }
+
+    function applyWeeklyRoutine() {
+      const targetDays = routineSelectedDays.length > 0 ? [...routineSelectedDays] : [2];
+      const timeSlot = routineSelectedTime || '10:30 AM';
 
       const matchedDates = [];
       const curr = new Date();
       curr.setDate(curr.getDate() + 1); // Start search from tomorrow
 
-      // Search up to 90 days ahead to find enough slots
       for (let i = 0; i < 90 && matchedDates.length < totalPlanClasses; i++) {
-        const dayOfWeek = curr.getDay(); // 0=Sun, 1=Mon, ..., 6=Sat
+        const dayOfWeek = curr.getDay();
         if (targetDays.includes(dayOfWeek)) {
           const pad = (n) => String(n).padStart(2, '0');
           const iso = `${curr.getFullYear()}-${pad(curr.getMonth() + 1)}-${pad(curr.getDate())}`;
@@ -1642,7 +1972,7 @@
       }
 
       if (matchedDates.length === 0) {
-        alert('Could not calculate routine dates. Please pick your dates manually below.');
+        alert('Could not calculate routine dates. Please pick your dates manually in the calendar below.');
         return;
       }
 
@@ -1674,21 +2004,12 @@
       activeClassIndex = 0;
       if (multiClassSlots[0]?.date) {
         selectedDate = multiClassSlots[0].date;
-        const dayBtn = document.getElementById(`day-btn-${selectedDate}`);
-        if (dayBtn) {
-          document.querySelectorAll('.day-btn').forEach(b => {
-            b.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-gray-200 bg-white text-gray-700';
-            b.querySelector('span').className = 'text-[11px] uppercase font-bold text-gray-400';
-          });
-          dayBtn.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-[#0E5A60] bg-[#0E5A60] text-white shadow-md';
-          dayBtn.querySelector('span').className = 'text-[11px] uppercase font-bold text-[#F2C94C]';
-          dayBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
+        focusCalendarOnDate(selectedDate);
       }
 
       renderClassTabs();
       updateMultiClassSummaryBox();
-      populateSlots();
+      renderWeeklyCalendar();
 
       const summaryBox = document.getElementById('multi-class-summary-box');
       if (summaryBox) {
@@ -1698,8 +2019,8 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       autoDetectTimezone();
-      initPlanMode();
       initDays();
+      initPlanMode();
       loadTutorsFromSupabase();
     });
 
@@ -1833,13 +2154,17 @@
         }
       }
 
-      // Check if user came from monthly email renewal or member shortcut
+      // Check if user came from Student Portal button or monthly renewal email
       if (modeParam === 'member' || modeParam === 'subscription' || planParam === 'member') {
         if (emailParam) {
-          verifyMemberEmail(emailParam);
+          showStudentPortalLogin();
+          const emailInp = document.getElementById('portal-member-email');
+          if (emailInp) emailInp.value = decodeURIComponent(emailParam);
+          verifyMemberEmail(decodeURIComponent(emailParam));
         } else {
-          openMemberLookupModal();
+          showStudentPortalLogin();
         }
+        return;
       }
 
       if (urlParams.get('status') === 'declined') {
@@ -1993,10 +2318,10 @@
 
         // Update Mobile Step Indicator Text
         const mobileStepTitles = {
-          1: 'Paso 1 · Selecciona tu Tutora',
-          2: isMemberFlow ? `Paso 2 · Agendar tus ${totalPlanClasses} Clases` : (isSubscriptionFlow ? 'Paso 2 de 4 · Tus Datos' : 'Paso 2 de 4 · Fecha y Hora'),
-          3: isMemberFlow ? 'Paso 3 · Confirmación' : (isSubscriptionFlow ? 'Paso 3 de 4 · Pago Seguro' : 'Paso 3 de 4 · Tus Datos'),
-          4: isSubscriptionFlow ? 'Paso 4 de 4 · Agendar Clases' : 'Paso 4 de 4 · Pago Seguro'
+          1: 'Step 1 of 4 · Choose Your Teacher',
+          2: isMemberFlow ? `Step 2 · Schedule Your ${totalPlanClasses} Monthly Classes` : (isSubscriptionFlow ? 'Step 2 of 4 · Your Details' : 'Step 2 of 4 · Date & Time'),
+          3: isMemberFlow ? 'Step 3 · Confirmation' : (isSubscriptionFlow ? 'Step 3 of 4 · Secure Payment' : 'Step 3 of 4 · Your Details'),
+          4: isSubscriptionFlow ? 'Step 4 of 4 · Schedule Classes' : 'Step 4 of 4 · Secure Payment'
         };
         const mobInd = document.getElementById('mobile-step-indicator');
         if (mobInd) mobInd.innerText = mobileStepTitles[flowStep] || '';
@@ -2104,81 +2429,169 @@
       setTimeout(initPayPalButtons, 100);
     }
 
+    // ===================================================
+    // WEEKLY CALENDAR GRID (MON–SUN, INSPIRED BY PREPLY)
+    // ===================================================
+    function getMondayOfDate(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const day = d.getDay(); // 0=Sun, 1=Mon...
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      return d;
+    }
+
+    function toIsoDate(d) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
     function initDays() {
-      const carousel = document.getElementById('days-carousel');
-      carousel.innerHTML = '';
-      const today = new Date();
-      // Generate 45 days for full month scheduling
-      for (let i = 1; i <= 45; i++) {
-        const d = new Date(today);
-        d.setDate(today.getDate() + i);
-        const iso = d.toISOString().split('T')[0];
-        const weekday = d.toLocaleDateString('en-US', { weekday: 'short' });
-        const dayNum = d.getDate();
-        const month = d.toLocaleDateString('en-US', { month: 'short' });
-        const isFirst = i === 1;
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      if (!selectedDate) selectedDate = toIsoDate(tomorrow);
+      currentCalendarWeekStart = getMondayOfDate(tomorrow);
+      renderWeeklyCalendar();
+    }
 
-        if (isFirst && !selectedDate) selectedDate = iso;
-
-        const btn = document.createElement('button');
-        btn.id = `day-btn-${iso}`;
-        btn.className = `flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn ${isFirst ? 'border-[#0E5A60] bg-[#0E5A60] text-white shadow-md' : 'border-gray-200 bg-white text-gray-700'}`;
-        btn.innerHTML = `
-          <span class="text-[11px] uppercase font-bold ${isFirst ? 'text-[#F2C94C]' : 'text-gray-400'}">${weekday}</span>
-          <span class="text-lg font-bold my-0.5">${dayNum}</span>
-          <span class="text-[10px] capitalize">${month}</span>
-        `;
-        btn.onclick = () => {
-          document.querySelectorAll('.day-btn').forEach(b => {
-            b.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-gray-200 bg-white text-gray-700';
-            b.querySelector('span').className = 'text-[11px] uppercase font-bold text-gray-400';
-          });
-          btn.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-[#0E5A60] bg-[#0E5A60] text-white shadow-md';
-          btn.querySelector('span').className = 'text-[11px] uppercase font-bold text-[#F2C94C]';
-          selectedDate = iso;
-          populateSlots();
-        };
-        carousel.appendChild(btn);
+    function focusCalendarOnDate(isoStr) {
+      if (!isoStr) return;
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length === 3) {
+        currentCalendarWeekStart = getMondayOfDate(new Date(parts[0], parts[1] - 1, parts[2]));
       }
-      populateSlots();
+    }
+
+    function changeCalendarWeek(deltaWeeks) {
+      if (!currentCalendarWeekStart) initDays();
+      const baseMonday = getMondayOfDate(new Date());
+      const next = new Date(currentCalendarWeekStart);
+      next.setDate(next.getDate() + deltaWeeks * 7);
+      const maxDate = new Date(baseMonday);
+      maxDate.setDate(maxDate.getDate() + 8 * 7);
+      if (next < baseMonday || next > maxDate) return;
+      currentCalendarWeekStart = next;
+      renderWeeklyCalendar();
+    }
+
+    function jumpToCurrentWeek() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      currentCalendarWeekStart = getMondayOfDate(tomorrow);
+      renderWeeklyCalendar();
     }
 
     function populateSlots() {
-      const grid = document.getElementById('slots-grid');
+      renderWeeklyCalendar();
+    }
+
+    function renderWeeklyCalendar() {
+      const grid = document.getElementById('weekly-cal-grid');
+      if (!grid) return;
+
+      if (!currentCalendarWeekStart) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        currentCalendarWeekStart = getMondayOfDate(tomorrow);
+      }
+
+      const today = new Date();
+      const todayIso = toIsoDate(today);
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      const minBookableIso = toIsoDate(tomorrow);
+      const maxBookable = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 60);
+      const maxBookableIso = toIsoDate(maxBookable);
+
+      const weekStart = new Date(currentCalendarWeekStart);
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+
+      // Update range header (e.g., Dec 14 – Dec 20, 2026)
+      const rangeLabel = document.getElementById('weekly-range-label');
+      if (rangeLabel) {
+        const startFmt = weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        const endFmt = weekEnd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        rangeLabel.innerText = `${startFmt} – ${endFmt}`;
+      }
+
+      const prevBtn = document.getElementById('btn-week-prev');
+      if (prevBtn) {
+        prevBtn.disabled = weekStart <= getMondayOfDate(today);
+      }
+
+      const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       grid.innerHTML = '';
-      const slots = ['09:00 AM', '10:30 AM', '02:00 PM', '03:30 PM', '05:00 PM', '06:30 PM'];
 
-      slots.forEach(slot => {
-        const btn = document.createElement('button');
-        const isCurrentActiveSlot = isSubscriptionFlow && multiClassSlots[activeClassIndex]?.date === selectedDate && multiClassSlots[activeClassIndex]?.time === slot;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + i);
+        const iso = toIsoDate(d);
+        const isPast = iso < minBookableIso || iso > maxBookableIso;
+        const isToday = iso === todayIso;
 
-        btn.className = `py-3 px-3 rounded-xl border-2 text-center font-bold text-sm transition time-slot-btn ${isCurrentActiveSlot ? 'border-[#0E5A60] bg-[#0E5A60] text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-[#2A9D8F]'}`;
-        btn.innerHTML = `<span>${slot}</span><span class="block text-[10px] ${isCurrentActiveSlot ? 'text-white/80' : 'text-gray-400'} font-normal">${customDuration} min</span>`;
+        const hasSelectedInCol = isSubscriptionFlow
+          ? multiClassSlots.some(s => s.date === iso)
+          : (selectedDate === iso && !!selectedTimeSlot);
 
-        btn.onclick = () => {
-          if (isSubscriptionFlow) {
-            handleSubscriptionSlotSelect(selectedDate, slot);
-          } else {
-            document.querySelectorAll('.time-slot-btn').forEach(b => {
-              b.classList.remove('border-[#0E5A60]', 'bg-[#0E5A60]', 'text-white');
-              b.classList.add('border-gray-200', 'bg-white', 'text-gray-800');
-            });
-            btn.classList.remove('border-gray-200', 'bg-white', 'text-gray-800');
-            btn.classList.add('border-[#0E5A60]', 'bg-[#0E5A60]', 'text-white');
-            selectedTimeSlot = slot;
-            const btnNext = document.getElementById('btn-to-step-3');
-            if (btnNext) btnNext.disabled = false;
-          }
-        };
-        grid.appendChild(btn);
-      });
+        const col = document.createElement('div');
+        col.className = `weekly-day-col${isPast ? ' is-past' : ''}${isToday ? ' is-today' : ''}${hasSelectedInCol ? ' has-selected' : ''}`;
+
+        const header = document.createElement('div');
+        header.className = 'weekly-day-header';
+        header.innerHTML = `
+          <span class="weekly-day-name">${dayNames[i]}</span>
+          <span class="weekly-day-num">${d.getDate()}</span>
+        `;
+        col.appendChild(header);
+
+        const stack = document.createElement('div');
+        stack.className = 'weekly-slots-stack';
+
+        if (isPast) {
+          stack.innerHTML = `<div class="weekly-past-label">${isToday ? 'Today' : '—'}</div>`;
+        } else {
+          WEEKLY_SLOTS.forEach(slot => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+
+            if (isSubscriptionFlow) {
+              const matchedIdx = multiClassSlots.findIndex(s => s.date === iso && s.time === slot);
+              const isCurrentActive = matchedIdx === activeClassIndex;
+              const isOtherScheduled = matchedIdx !== -1 && matchedIdx !== activeClassIndex;
+              btn.className = `weekly-slot-btn${isCurrentActive ? ' selected' : isOtherScheduled ? ' selected-other' : ''}`;
+              btn.innerHTML = matchedIdx !== -1
+                ? `<span>${slot}</span><span class="weekly-slot-badge">Class ${matchedIdx + 1} ✓</span>`
+                : `<span>${slot}</span>`;
+              btn.onclick = () => handleSubscriptionSlotSelect(iso, slot);
+            } else {
+              const isSelected = selectedDate === iso && selectedTimeSlot === slot;
+              btn.className = `weekly-slot-btn${isSelected ? ' selected' : ''}`;
+              btn.innerHTML = isSelected
+                ? `<span>${slot}</span><span class="weekly-slot-badge">✓ Selected</span>`
+                : `<span>${slot}</span>`;
+              btn.onclick = () => {
+                selectedDate = iso;
+                selectedTimeSlot = slot;
+                const btnNext = document.getElementById('btn-to-step-3');
+                if (btnNext) btnNext.disabled = false;
+                renderWeeklyCalendar();
+              };
+            }
+            stack.appendChild(btn);
+          });
+        }
+
+        col.appendChild(stack);
+        grid.appendChild(col);
+      }
     }
 
     function handleSubscriptionSlotSelect(dateStr, slotStr) {
-      // Check if slot already assigned to another class
-      const existing = multiClassSlots.find((s, idx) => idx !== activeClassIndex && s.date === dateStr && s.time === slotStr);
-      if (existing) {
-        alert(`⚠️ Time slot already selected:\n\nYou already assigned this time (${formatShortDate(dateStr)} at ${slotStr}) to Class ${existing.classNumber}.\n\nPlease choose a different day or time for Class ${activeClassIndex + 1}.`);
+      const existingIdx = multiClassSlots.findIndex(s => s.date === dateStr && s.time === slotStr);
+      if (existingIdx !== -1 && existingIdx !== activeClassIndex) {
+        // Clicking an already assigned slot focuses that class so the student can easily adjust it
+        activeClassIndex = existingIdx;
+        renderClassTabs();
+        renderWeeklyCalendar();
         return;
       }
 
@@ -2191,8 +2604,8 @@
         startTime: range.startTime,
         endTime: range.endTime
       };
+      selectedDate = dateStr;
 
-      // Find next unscheduled class
       const nextUnscheduled = multiClassSlots.findIndex(s => !s.date);
       if (nextUnscheduled !== -1) {
         activeClassIndex = nextUnscheduled;
@@ -2200,7 +2613,7 @@
 
       renderClassTabs();
       updateMultiClassSummaryBox();
-      populateSlots();
+      renderWeeklyCalendar();
     }
 
     function initMultiClassScheduler() {
@@ -2217,20 +2630,17 @@
       if (titleEl) titleEl.innerText = isMemberFlow ? `Schedule Your ${totalPlanClasses} Monthly Classes` : `Schedule Your ${totalPlanClasses} Classes (50 min each)`;
 
       const subEl = document.getElementById('schedule-step-sub');
-      if (subEl) subEl.innerText = `Click on each class card above and choose its date and time in the calendar below, or use the Quick Routine auto-scheduler.`;
+      if (subEl) subEl.innerText = `Pick each session on the weekly calendar below, or switch to Auto-Schedule to repeat the same day and time every week.`;
 
-      const day2Wrap = document.getElementById('routine-day-2-wrap');
-      if (day2Wrap) {
-        if (totalPlanClasses >= 8) {
-          day2Wrap.classList.remove('hidden');
-        } else {
-          day2Wrap.classList.add('hidden');
-        }
-      }
+      if (totalPlanClasses >= 12) routineSelectedDays = [1, 3, 5];
+      else if (totalPlanClasses >= 8) routineSelectedDays = [2, 4];
+      else routineSelectedDays = [2];
+      syncRoutinePillsUI();
 
       document.getElementById('total-count').innerText = totalPlanClasses;
       renderClassTabs();
       updateMultiClassSummaryBox();
+      renderWeeklyCalendar();
     }
 
     function renderClassTabs() {
@@ -2281,22 +2691,12 @@
     function selectActiveClass(index) {
       activeClassIndex = index;
       renderClassTabs();
-      // If active class has a date, focus that date in carousel
       const existing = multiClassSlots[index];
       if (existing && existing.date) {
         selectedDate = existing.date;
-        const dayBtn = document.getElementById(`day-btn-${existing.date}`);
-        if (dayBtn) {
-          document.querySelectorAll('.day-btn').forEach(b => {
-            b.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-gray-200 bg-white text-gray-700';
-            b.querySelector('span').className = 'text-[11px] uppercase font-bold text-gray-400';
-          });
-          dayBtn.className = 'flex-shrink-0 flex flex-col items-center justify-center w-16 h-20 rounded-2xl border-2 transition day-btn border-[#0E5A60] bg-[#0E5A60] text-white shadow-md';
-          dayBtn.querySelector('span').className = 'text-[11px] uppercase font-bold text-[#F2C94C]';
-          dayBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-        }
+        focusCalendarOnDate(existing.date);
       }
-      populateSlots();
+      renderWeeklyCalendar();
     }
 
     function updateMultiClassSummaryBox() {
@@ -2585,20 +2985,17 @@
               if (data && data.subscriptionID) {
                 paidPaypalOrderId = data.subscriptionID;
                 try {
-                  await supabaseClient.from('subscriptions').upsert({
-                    paypal_subscription_id: data.subscriptionID,
-                    paypal_plan_id: PAYPAL_PLAN_IDS[currentPlanKey] || currentPlanKey,
-                    student_email: email,
-                    student_name: name,
-                    plan_name: customTitle,
-                    credits_per_cycle: totalPlanClasses,
-                    credits_remaining: totalPlanClasses,
-                    current_period_start: new Date().toISOString(),
-                    current_period_end: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-                    status: 'active'
-                  }, { onConflict: 'paypal_subscription_id' });
+                  await supabaseClient.rpc('record_paypal_subscription', {
+                    p_paypal_subscription_id: data.subscriptionID,
+                    p_paypal_plan_id: PAYPAL_PLAN_IDS[currentPlanKey] || currentPlanKey,
+                    p_student_email: email,
+                    p_student_name: name,
+                    p_plan_name: customTitle,
+                    p_credits: totalPlanClasses,
+                    p_assigned_tutor_id: tutorId
+                  });
                 } catch (e) {
-                  console.warn('Subscription upsert error:', e);
+                  console.warn('Subscription record error:', e);
                 }
               } else if (actions && actions.order) {
                 const orderData = await actions.order.capture();
