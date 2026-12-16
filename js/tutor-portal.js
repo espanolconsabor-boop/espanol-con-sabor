@@ -123,12 +123,11 @@ function renderTutorProfile(tutor) {
 
   const gcalBtn = document.getElementById('connect-gcal-btn');
   if (gcalBtn) {
+    gcalBtn.href = googleAuthUrl;
     if (tutor.has_gcal_connected) {
-      gcalBtn.innerHTML = '<span>✓ Google Calendar Sincronizado</span>';
-      gcalBtn.className = 'bg-emerald-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl cursor-default flex items-center space-x-1.5 shadow-sm';
-      gcalBtn.href = 'javascript:void(0)';
+      gcalBtn.innerHTML = '<span>✓ Google Calendar Sincronizado (Reconectar)</span>';
+      gcalBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center space-x-1.5 shadow-sm';
     } else {
-      gcalBtn.href = googleAuthUrl;
       gcalBtn.innerHTML = '<span>🗓️ Conectar mi Google Calendar</span>';
     }
   }
