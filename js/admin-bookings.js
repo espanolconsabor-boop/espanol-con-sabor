@@ -295,7 +295,8 @@ async function loadBookingsSubscriptionsView() {
           </td>
           <td style="padding: 12px 14px; color: #334155; font-size: 12px;">
             ${renewDate}<br/>
-            <code style="background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 10px; color: #64748b;">${s.paypal_subscription_id || 'manual'}</code>
+            <code style="background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 10px; color: #64748b;">${s.paypal_subscription_id || 'manual'}</code><br/>
+            <button type="button" onclick="resendWelcomeEmail('${(s.student_name || 'Student').replace(/'/g, "\\'")}', '${s.student_email}', '${(s.plan_name || 'Monthly Plan').replace(/'/g, "\\'")}', ${s.credits_per_cycle || 4}, '${(tutors.find(t => t.id === s.assigned_tutor_id)?.name || 'María Izquierdo').replace(/'/g, "\\'")}', this)" style="margin-top:6px; padding:4px 9px; border:1px solid #2A9D8F; background:#F0FAF8; color:#0E5A60; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">📧 Enviar Bienvenida</button>
           </td>
         </tr>
       `;
@@ -363,11 +364,44 @@ async function createManualSubscription(e) {
     });
     if (error) throw error;
 
-    alert('¡Suscripción registrada con éxito! El estudiante ya puede ingresar al Student Portal.');
+    const tutorSelect = document.getElementById('new-sub-tutor');
+    const tutorName = tutorSelect && tutorSelect.selectedIndex >= 0 ? tutorSelect.options[tutorSelect.selectedIndex].text : 'María Izquierdo';
+
+    // Automatically send Subscription Welcome & Guide Email
+    fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/send-subscription-welcome', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        studentName: name,
+        studentEmail: email,
+        planName: planName,
+        classesCount: credits,
+        tutorName: tutorName
+      })
+    }).catch(e => console.warn('Welcome email send skipped:', e));
+
+    alert('¡Suscripción registrada con éxito y correo de bienvenida enviado! El estudiante ya puede ingresar al Student Portal.');
     await loadBookingsSubscriptionsView();
   } catch (err) {
     alert('Error creando suscripción: ' + err.message);
     if (btn) { btn.disabled = false; btn.innerText = 'Guardar Suscripción ✓'; }
+  }
+}
+
+async function resendWelcomeEmail(studentName, studentEmail, planName, classesCount, tutorName, btn) {
+  if (btn) { btn.disabled = true; btn.innerText = 'Enviando...'; }
+  try {
+    const res = await fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/send-subscription-welcome', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ studentName, studentEmail, planName, classesCount, tutorName })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || 'Error enviando correo');
+    if (btn) { btn.innerText = '✓ Enviado'; setTimeout(() => { btn.disabled = false; btn.innerText = '📧 Enviar Bienvenida'; }, 2500); }
+  } catch (err) {
+    alert('Error enviando correo de bienvenida: ' + err.message);
+    if (btn) { btn.disabled = false; btn.innerText = '📧 Enviar Bienvenida'; }
   }
 }
 

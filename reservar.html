@@ -878,6 +878,86 @@
       align-items: center;
       gap: 5px;
     }
+
+    /* Student Portal Scheduled Classes Grid & Reschedule UI (Matches Image 2 Card Style) */
+    .booked-class-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 2px solid #2A9D8F;
+      border-radius: 18px;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 110px;
+      box-shadow: 0 3px 10px rgba(14, 90, 96, 0.05);
+      transition: all 0.2s ease;
+    }
+    .booked-class-card.rescheduling {
+      border: 2.5px solid #F2B705 !important;
+      background: #FFFDF5 !important;
+      box-shadow: 0 8px 22px rgba(242, 183, 5, 0.24) !important;
+      transform: translateY(-2px);
+    }
+    .booked-class-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #EEF2F5;
+    }
+    .btn-booked-reschedule {
+      background: #FDF8EC;
+      border: 1.5px solid #0E5A60;
+      color: #0E5A60;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .btn-booked-reschedule:hover {
+      background: #0E5A60;
+      color: #FFFFFF;
+    }
+    .btn-booked-meet {
+      color: #2A9D8F;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-booked-meet:hover {
+      color: #0E5A60;
+      text-decoration: underline;
+    }
+    .reschedule-banner {
+      background: #FFFDF4;
+      border: 2px solid #F2B705;
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(242, 183, 5, 0.16);
+    }
+    .reschedule-success-toast {
+      background: #E6F6F2;
+      border: 1.5px solid #2A9D8F;
+      color: #0E5A60;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="min-h-screen py-8 px-4 flex flex-col items-center justify-center">
@@ -1072,6 +1152,33 @@
           <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I'd%20like%20to%20request%20a%20teacher%20change%20for%20my%20monthly%20plan" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:#0E5A60; background:#FFF3D6; padding:8px 14px; border-radius:12px; border:1px solid rgba(242,183,5,0.5); text-decoration:none; white-space:nowrap;">
             Need a teacher change? Message us ↗
           </a>
+        </div>
+
+        <!-- Upcoming Scheduled Classes Grid (Student Portal — View Meet Links & Reschedule in 1 Click) -->
+        <div id="booked-classes-section" class="space-y-3 hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#0E5A60]">
+              📅 Your Scheduled Classes (<span id="booked-classes-count" style="color:#2A9D8F;">0</span> Upcoming)
+            </label>
+            <span style="font-size:12px; color:#52606D;">Free rescheduling with at least 24 hours' notice</span>
+          </div>
+          <div id="reschedule-success-msg" class="reschedule-success-toast hidden"></div>
+          <div id="booked-classes-grid" class="class-tabs-grid">
+            <!-- Populated dynamically from upcoming_bookings -->
+          </div>
+        </div>
+
+        <!-- Inline Reschedule Banner (Shown when student clicks "Reschedule" on any booked class card) -->
+        <div id="reschedule-mode-banner" class="reschedule-banner hidden">
+          <div>
+            <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#B45309;">🔄 Rescheduling Mode</div>
+            <div id="reschedule-mode-text" style="font-size:14px; font-weight:800; color:#0E5A60; margin-top:2px;">Pick a new available day &amp; time in the weekly calendar below.</div>
+            <div id="reschedule-picked-preview" style="font-size:12.5px; color:#2A9D8F; font-weight:700; margin-top:3px;"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" onclick="cancelRescheduleMode()" style="padding:9px 14px; border-radius:10px; border:1.5px solid #CBD5E1; background:#FFFFFF; color:#475569; font-size:12px; font-weight:700; cursor:pointer;">Cancel</button>
+            <button type="button" id="btn-confirm-reschedule" onclick="confirmRescheduleBooking()" disabled class="btn-primary-action" style="padding:10px 18px; font-size:12.5px; opacity:0.5;">✓ Confirm New Time</button>
+          </div>
         </div>
 
         <!-- Multi-Class Panel for Subscriptions & Active Members (Inside Same Scheduling Flow) -->
@@ -1613,6 +1720,11 @@
     let selectedSlotEndIso = '';
     let selectedSlotMatchedTutorId = '';
 
+    // STUDENT PORTAL BOOKED CLASSES & SELF-RESCHEDULE STATE
+    let memberUpcomingBookings = [];
+    let reschedulingBooking = null; // { id, classNumber, oldLabel, start_time, tutor_name }
+    let rescheduleNewSlot = null;   // { iso, label, startTime, endTime }
+
     async function loadStudentPortalConfig() {
       try {
         const { data } = await supabaseClient.rpc('get_student_portal_config');
@@ -1715,7 +1827,11 @@
       isSubscriptionFlow = true;
       activeSubscription = sub;
       activeSubscriptionId = sub.subscription_id || sub.id;
-      totalPlanClasses = sub.credits_remaining || sub.credits_per_cycle || 4;
+      const remainingCredits = typeof sub.credits_remaining === 'number' ? sub.credits_remaining : (sub.credits_per_cycle || 4);
+      totalPlanClasses = remainingCredits;
+      memberUpcomingBookings = Array.isArray(sub.upcoming_bookings) ? sub.upcoming_bookings : [];
+      reschedulingBooking = null;
+      rescheduleNewSlot = null;
       customTitle = sub.plan_name || 'Español con Sabor Monthly Membership';
       customDuration = 50;
 
@@ -1725,8 +1841,8 @@
       const emailInp = document.getElementById('input-email');
       if (emailInp && sub.student_email) emailInp.value = sub.student_email;
 
-      // Initialize multi-class slots
-      multiClassSlots = Array.from({ length: totalPlanClasses }, (_, i) => ({
+      // Initialize multi-class slots for remaining unscheduled credits
+      multiClassSlots = Array.from({ length: Math.max(0, totalPlanClasses) }, (_, i) => ({
         classNumber: i + 1,
         date: '',
         time: '',
@@ -1735,7 +1851,7 @@
         meetLink: ''
       }));
 
-      // Default weekday routine pills based on plan classes
+      // Default weekday routine pills based on remaining classes
       if (totalPlanClasses >= 12) routineSelectedDays = [1, 3, 5];
       else if (totalPlanClasses >= 8) routineSelectedDays = [2, 4];
       else routineSelectedDays = [2];
@@ -1782,7 +1898,11 @@
         const lAvatar = document.getElementById('locked-tutor-avatar');
         if (lAvatar) lAvatar.src = tutorAvatar;
         const lMeta = document.getElementById('locked-tutor-meta');
-        if (lMeta) lMeta.innerText = `${customTitle} · ${totalPlanClasses} classes remaining this month`;
+        if (lMeta) {
+          lMeta.innerText = totalPlanClasses > 0
+            ? `${customTitle} · ${totalPlanClasses} classes left to schedule · ${memberUpcomingBookings.length} upcoming`
+            : `${customTitle} · All classes scheduled (${memberUpcomingBookings.length} upcoming)`;
+        }
       }
 
       const activeBar = document.getElementById('member-active-status-bar');
@@ -1791,20 +1911,203 @@
       const noticeTitle = document.getElementById('sub-paid-notice-title');
       if (noticeTitle) noticeTitle.innerText = `Welcome back, ${sub.student_name || 'Student'}!`;
       const noticeSub = document.getElementById('sub-paid-notice-sub');
-      if (noticeSub) noticeSub.innerText = `Your subscription is active ✓. Schedule your ${totalPlanClasses} classes with ${tutorDisplayName} below — no extra payment required.`;
+      if (noticeSub) {
+        noticeSub.innerText = totalPlanClasses > 0
+          ? `Your subscription is active ✓. Schedule your ${totalPlanClasses} remaining classes with ${tutorDisplayName} below — no extra payment required.`
+          : `All your classes for this cycle are booked! You can view your Meet links or reschedule any upcoming class above.`;
+      }
 
       document.getElementById('stepper-label-1').innerText = `Teacher: ${firstName} ✓`;
-      document.getElementById('stepper-label-2').innerText = `Schedule (${totalPlanClasses} Classes)`;
+      document.getElementById('stepper-label-2').innerText = totalPlanClasses > 0 ? `Schedule (${totalPlanClasses} Left)` : `My Classes (${memberUpcomingBookings.length})`;
       document.getElementById('stepper-label-3').innerText = 'Confirmation';
       document.getElementById('stepper-label-4').innerText = 'Active ✓';
 
       document.getElementById('banner-title').innerText = `${customTitle}`;
-      document.getElementById('banner-sub').innerText = `Active monthly membership · ${totalPlanClasses} private 50-minute classes with ${tutorDisplayName}.`;
+      document.getElementById('banner-sub').innerText = totalPlanClasses > 0
+        ? `Active monthly membership · ${totalPlanClasses} private 50-minute classes ready to schedule with ${tutorDisplayName}.`
+        : `Active monthly membership with ${tutorDisplayName} · Manage or reschedule your upcoming lessons below.`;
 
-      // Jump straight into Step 2 (Weekly Calendar + Auto-Schedule) with locked tutor
+      // Jump straight into Step 2 (Scheduled Classes + Weekly Calendar) with locked tutor
       goToFlowStep(2);
+      renderBookedClassesGrid();
       initMultiClassScheduler();
       fetchLiveAvailability(true);
+    }
+
+    // ===================================================
+    // STUDENT PORTAL: SCHEDULED CLASSES & SELF-RESCHEDULE
+    // ===================================================
+    function formatBookedCardDateTime(isoStr) {
+      const tz = document.getElementById('tz-select')?.value || Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bogota';
+      const d = new Date(isoStr);
+      const dayPart = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', month: 'short', day: 'numeric' }).format(d);
+      const timePart = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: true }).format(d);
+      return `${dayPart} · ${timePart}`;
+    }
+
+    function renderBookedClassesGrid() {
+      const section = document.getElementById('booked-classes-section');
+      const grid = document.getElementById('booked-classes-grid');
+      const countEl = document.getElementById('booked-classes-count');
+      if (!section || !grid) return;
+
+      if (!isMemberFlow || !memberUpcomingBookings || memberUpcomingBookings.length === 0) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      section.classList.remove('hidden');
+      if (countEl) countEl.innerText = memberUpcomingBookings.length;
+
+      const studentEmail = (activeSubscription?.student_email || document.getElementById('input-email')?.value || '').trim().toLowerCase();
+      const isPreviewEmail = studentEmail === 'espanolconsabor0@gmail.com';
+
+      grid.innerHTML = memberUpcomingBookings.map((b, idx) => {
+        const isReschedulingThis = reschedulingBooking && reschedulingBooking.id === b.id;
+        const formatted = formatBookedCardDateTime(b.start_time);
+        const canReschedule = b.can_reschedule || isPreviewEmail;
+        const meetHref = b.meet_link || 'https://meet.google.com';
+
+        return `
+          <div class="booked-class-card${isReschedulingThis ? ' rescheduling' : ''}">
+            <div>
+              <div class="class-tab-header">
+                <span class="class-tab-title">Class ${idx + 1}</span>
+                <span class="class-tab-pill ${isReschedulingThis ? 'active' : 'scheduled'}">${isReschedulingThis ? '🔄 Rescheduling' : '✓ Confirmed'}</span>
+              </div>
+              <p class="class-tab-meta" style="margin-top:6px; font-weight:700; color:#0E5A60;">${formatted}</p>
+            </div>
+            <div class="booked-class-actions">
+              <a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn-booked-meet">🎥 Meet ↗</a>
+              ${canReschedule
+                ? `<button type="button" onclick="startRescheduleBooking('${b.id}', ${idx + 1})" class="btn-booked-reschedule">${isReschedulingThis ? 'Selecting...' : 'Reschedule'}</button>`
+                : `<span style="font-size:10.5px; color:#94A3B8; font-weight:700;" title="Within 24h — message WhatsApp to adjust">&lt; 24h locked</span>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startRescheduleBooking(bookingId, classNum) {
+      const booking = memberUpcomingBookings.find(b => b.id === bookingId);
+      if (!booking) return;
+
+      reschedulingBooking = {
+        id: booking.id,
+        classNumber: classNum,
+        oldLabel: formatBookedCardDateTime(booking.start_time),
+        start_time: booking.start_time
+      };
+      rescheduleNewSlot = null;
+
+      const banner = document.getElementById('reschedule-mode-banner');
+      const modeText = document.getElementById('reschedule-mode-text');
+      const previewEl = document.getElementById('reschedule-picked-preview');
+      const confirmBtn = document.getElementById('btn-confirm-reschedule');
+      const successEl = document.getElementById('reschedule-success-msg');
+      if (successEl) successEl.classList.add('hidden');
+      if (banner) banner.classList.remove('hidden');
+      if (modeText) modeText.innerText = `Rescheduling Class ${classNum} (${reschedulingBooking.oldLabel}) — pick a new available time below:`;
+      if (previewEl) previewEl.innerText = '';
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.style.opacity = '0.5';
+        confirmBtn.innerText = '✓ Confirm New Time';
+      }
+
+      // Ensure weekly calendar is visible even when student had 0 remaining new credits
+      const calWrap = document.getElementById('weekly-calendar-container');
+      if (calWrap) calWrap.classList.remove('hidden');
+
+      renderBookedClassesGrid();
+      renderWeeklyCalendar();
+
+      if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function cancelRescheduleMode() {
+      reschedulingBooking = null;
+      rescheduleNewSlot = null;
+      const banner = document.getElementById('reschedule-mode-banner');
+      if (banner) banner.classList.add('hidden');
+      if (isMemberFlow && totalPlanClasses <= 0) {
+        const calWrap = document.getElementById('weekly-calendar-container');
+        if (calWrap) calWrap.classList.add('hidden');
+      }
+      renderBookedClassesGrid();
+      renderWeeklyCalendar();
+    }
+
+    function selectRescheduleSlot(iso, label, startTime, endTime) {
+      rescheduleNewSlot = { iso, label, startTime, endTime };
+      const previewEl = document.getElementById('reschedule-picked-preview');
+      if (previewEl) previewEl.innerText = `New time selected: ${formatShortDate(iso)} at ${label}`;
+      const confirmBtn = document.getElementById('btn-confirm-reschedule');
+      if (confirmBtn) {
+        confirmBtn.disabled = false;
+        confirmBtn.style.opacity = '1';
+        confirmBtn.innerText = `✓ Confirm: ${formatShortDate(iso)} · ${label}`;
+      }
+      renderWeeklyCalendar();
+    }
+
+    async function confirmRescheduleBooking() {
+      if (!reschedulingBooking || !rescheduleNewSlot) return;
+
+      const confirmBtn = document.getElementById('btn-confirm-reschedule');
+      if (confirmBtn) {
+        confirmBtn.disabled = true;
+        confirmBtn.innerText = 'Updating class...';
+      }
+
+      const studentEmail = (activeSubscription?.student_email || document.getElementById('input-email')?.value || '').trim();
+      const tz = document.getElementById('tz-select')?.value || Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Bogota';
+
+      try {
+        const res = await fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/reschedule-booking', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bookingId: reschedulingBooking.id,
+            studentEmail,
+            newStartTime: rescheduleNewSlot.startTime,
+            newEndTime: rescheduleNewSlot.endTime,
+            timezone: tz
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Could not reschedule this class. Please try another slot.');
+        }
+
+        // Update local upcoming bookings list immediately
+        const target = memberUpcomingBookings.find(b => b.id === reschedulingBooking.id);
+        if (target) {
+          target.start_time = rescheduleNewSlot.startTime;
+          target.end_time = rescheduleNewSlot.endTime;
+        }
+        memberUpcomingBookings.sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+
+        const movedLabel = `${formatShortDate(rescheduleNewSlot.iso)} at ${rescheduleNewSlot.label}`;
+        const classNum = reschedulingBooking.classNumber;
+        cancelRescheduleMode();
+
+        const successEl = document.getElementById('reschedule-success-msg');
+        if (successEl) {
+          successEl.innerText = `✅ Class ${classNum} rescheduled to ${movedLabel}! An updated confirmation email and calendar invite (.ics) has been sent to ${studentEmail}.`;
+          successEl.classList.remove('hidden');
+        }
+
+        // Refresh live availability so the old slot opens up and the new slot is reserved
+        fetchLiveAvailability(true);
+      } catch (err) {
+        alert('⚠️ ' + (err.message || 'Could not reschedule class.'));
+        if (confirmBtn) {
+          confirmBtn.disabled = false;
+          confirmBtn.innerText = '✓ Confirm New Time';
+        }
+      }
     }
 
     function applyDeclinedMembership(sub, email) {
@@ -2741,7 +3044,14 @@
             const btn = document.createElement('button');
             btn.type = 'button';
 
-            if (isSubscriptionFlow) {
+            if (reschedulingBooking) {
+              const isPickedNew = rescheduleNewSlot && rescheduleNewSlot.iso === iso && rescheduleNewSlot.label === slot;
+              btn.className = `weekly-slot-btn${isPickedNew ? ' selected' : ''}`;
+              btn.innerHTML = isPickedNew
+                ? `<span>${slot}</span><span class="weekly-slot-badge">New Time ✓</span>`
+                : `<span>${slot}</span>`;
+              btn.onclick = () => selectRescheduleSlot(iso, slot, slotObj.startTime, slotObj.endTime);
+            } else if (isSubscriptionFlow) {
               const matchedIdx = multiClassSlots.findIndex(s => s.date === iso && s.time === slot);
               const isCurrentActive = matchedIdx === activeClassIndex;
               const isOtherScheduled = matchedIdx !== -1 && matchedIdx !== activeClassIndex;
@@ -2808,13 +3118,26 @@
 
     function initMultiClassScheduler() {
       const panel = document.getElementById('multi-class-panel');
-      if (panel) panel.classList.remove('hidden');
-
+      const calWrap = document.getElementById('weekly-calendar-container');
       const trialNav = document.getElementById('step-2-trial-nav');
       if (trialNav) trialNav.classList.add('hidden');
 
       const durText = document.getElementById('session-duration-text');
       if (durText) durText.innerText = '50 minutes';
+
+      if (isMemberFlow && totalPlanClasses <= 0) {
+        // Student already scheduled all monthly credits — show their Scheduled Classes + Reschedule cleanly!
+        if (panel) panel.classList.add('hidden');
+        if (calWrap && !reschedulingBooking) calWrap.classList.add('hidden');
+        const titleEl = document.getElementById('schedule-step-title');
+        if (titleEl) titleEl.innerText = 'All Classes Scheduled for This Cycle ✓';
+        const subEl = document.getElementById('schedule-step-sub');
+        if (subEl) subEl.innerText = 'Click "Reschedule" on any upcoming class above to pick a new time from your teacher\'s live calendar.';
+        return;
+      }
+
+      if (panel) panel.classList.remove('hidden');
+      if (calWrap) calWrap.classList.remove('hidden');
 
       const titleEl = document.getElementById('schedule-step-title');
       if (titleEl) titleEl.innerText = isMemberFlow ? `Schedule Your ${totalPlanClasses} Monthly Classes` : `Schedule Your ${totalPlanClasses} Classes (50 min each)`;
@@ -3184,6 +3507,18 @@
                     p_credits: totalPlanClasses,
                     p_assigned_tutor_id: tutorId
                   });
+                  // Automatically send Welcome & Subscription Guide Email (non-blocking)
+                  fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/send-subscription-welcome', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      studentName: name,
+                      studentEmail: email,
+                      planName: customTitle,
+                      classesCount: totalPlanClasses,
+                      tutorName: TUTOR_NAMES[selectedTutor] || 'María Izquierdo'
+                    })
+                  }).catch(e => console.warn('Welcome email send skipped:', e));
                 } catch (e) {
                   console.warn('Subscription record error:', e);
                 }
@@ -3354,7 +3689,7 @@
       const parts = iso.split('-');
       if (parts.length !== 3) return iso;
       const d = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-      return d.toLocaleDateString('es-ES', { weekday: 'short', month: 'short', day: 'numeric' });
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
     }
 
     function getBookingTimeRange(dateStr, timeSlotStr, durationMinutes = 30) {
