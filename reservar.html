@@ -1011,7 +1011,7 @@
           <div class="student-portal-icon">🎓</div>
           <h2 class="text-2xl font-extrabold text-[#0E5A60]">Student Portal</h2>
           <p class="text-xs text-gray-600 mt-1 leading-relaxed">
-            Sign in with your registered email to schedule your monthly classes with your assigned teacher — no extra payment required.
+            Use the email you registered with.
           </p>
         </div>
 
@@ -1724,7 +1724,7 @@
 
     function showStudentPortalLogin() {
       document.getElementById('banner-title').innerText = 'Student Portal — Monthly Classes';
-      document.getElementById('banner-sub').innerText = 'Sign in with your registered email to schedule your monthly lessons with your assigned teacher.';
+      document.getElementById('banner-sub').innerText = 'Schedule or manage your monthly lessons.';
       const stepper = document.getElementById('stepper');
       if (stepper) stepper.classList.add('hidden');
       const mobInd = document.getElementById('mobile-step-indicator');
@@ -1806,6 +1806,13 @@
       }
     }
 
+    function cleanSubscriptionTitle(name) {
+      return String(name || 'Monthly Membership')
+        .replace(/\s*\([^)]*(?:\$|\/mo|\/mes|class|clase)[^)]*\)/gi, '')
+        .replace(/\b(Andina|Cafetera|Caribeña)\s+Plan\s+Subscription\b/gi, '$1 Plan')
+        .trim() || 'Monthly Membership';
+    }
+
     function applyActiveMembership(sub) {
       isMemberFlow = true;
       isSubscriptionFlow = true;
@@ -1816,7 +1823,7 @@
       memberUpcomingBookings = Array.isArray(sub.upcoming_bookings) ? sub.upcoming_bookings : [];
       reschedulingBooking = null;
       rescheduleNewSlot = null;
-      customTitle = sub.plan_name || 'Español con Sabor Monthly Membership';
+      customTitle = cleanSubscriptionTitle(sub.plan_name || 'Monthly Membership');
       customDuration = 50;
 
       // Auto fill student data
@@ -2458,21 +2465,21 @@
         totalPlanClasses = 4;
         customPrice = 68;
         customDuration = 50;
-        customTitle = 'Andina Plan Subscription ($68 USD / mo — 4 Classes)';
+        customTitle = 'Andina Plan';
       } else if (planParam === 'cafetera') {
         currentPlanKey = 'cafetera';
         isSubscriptionFlow = true;
         totalPlanClasses = 8;
         customPrice = 128;
         customDuration = 50;
-        customTitle = 'Cafetera Plan Subscription ($128 USD / mo — 8 Classes)';
+        customTitle = 'Cafetera Plan';
       } else if (planParam === 'caribena') {
         currentPlanKey = 'caribena';
         isSubscriptionFlow = true;
         totalPlanClasses = 12;
         customPrice = 180;
         customDuration = 50;
-        customTitle = 'Caribeña Plan Subscription ($180 USD / mo — 12 Classes)';
+        customTitle = 'Caribeña Plan';
       } else if (classesParam > 1) {
         isSubscriptionFlow = true;
         totalPlanClasses = classesParam;

@@ -184,9 +184,9 @@ async function loadBookingsSubscriptionsView() {
           <div>
             <label style="display:block; font-size:11px; font-weight:700; color:#334155; margin-bottom:4px;">Plan Mensual</label>
             <select id="new-sub-plan" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; background:white;">
-              <option value="Andina Plan ($68/mo — 4 Classes)|4">Andina — 4 clases ($68/mo)</option>
-              <option value="Cafetera Plan ($128/mo — 8 Classes)|8" selected>Cafetera — 8 clases ($128/mo)</option>
-              <option value="Caribeña Plan ($180/mo — 12 Classes)|12">Caribeña — 12 clases ($180/mo)</option>
+              <option value="Andina Plan|4">Andina Plan — 4 clases ($68/mo)</option>
+              <option value="Cafetera Plan|8" selected>Cafetera Plan — 8 clases ($128/mo)</option>
+              <option value="Caribeña Plan|12">Caribeña Plan — 12 clases ($180/mo)</option>
             </select>
           </div>
           <div>
