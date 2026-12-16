@@ -10,11 +10,23 @@ let currentTutorPin = sessionStorage.getItem(SESSION_PIN_KEY);
 const daysNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
 document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const gcalStatus = params.get('status');
+  const oauthError = params.get('oauth_error');
+
   if (currentTutorId && currentTutorPin) {
     showDashboard();
     await loadTutorPortalData();
   } else {
     showLoginScreen();
+  }
+
+  if (gcalStatus === 'google_connected') {
+    window.history.replaceState({}, '', window.location.pathname);
+    alert('✅ ¡Tu Google Calendar quedó sincronizado con éxito! Las invitaciones automáticas de Google Calendar y enlaces de Google Meet ya están activos.');
+  } else if (oauthError) {
+    window.history.replaceState({}, '', window.location.pathname);
+    alert('⚠️ No se pudo completar la conexión con Google Calendar (' + oauthError + '). Por favor intenta reconectar nuevamente.');
   }
 });
 
