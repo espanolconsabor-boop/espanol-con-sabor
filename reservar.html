@@ -168,8 +168,20 @@
       transform: none !important;
     }
     .class-tab-card.scheduled {
-      border: 1px solid #3B82F6 !important;
+      border: 1px solid #2A9D8F !important;
       background: #FFFFFF !important;
+    }
+    .class-tab-card.booked-confirmed {
+      border: 1px solid #2A9D8F !important;
+      background: #FFFFFF !important;
+      cursor: default !important;
+    }
+    .class-tab-card.booked-confirmed:hover {
+      border-color: #0E5A60 !important;
+    }
+    .class-tab-card.rescheduling {
+      border: 1.5px solid #F2B705 !important;
+      background: #FFFDF5 !important;
     }
     .class-tab-header {
       display: flex !important;
@@ -185,7 +197,8 @@
       margin: 0 !important;
     }
     .class-tab-card.active .class-tab-title { color: #0E5A60 !important; }
-    .class-tab-card.scheduled .class-tab-title { color: #1E293B !important; }
+    .class-tab-card.scheduled .class-tab-title,
+    .class-tab-card.booked-confirmed .class-tab-title { color: #0E5A60 !important; }
     .class-tab-pill {
       font-size: 10.5px !important;
       font-weight: 600 !important;
@@ -196,7 +209,8 @@
       white-space: nowrap !important;
     }
     .class-tab-pill.active { background: transparent !important; color: #0E5A60 !important; font-weight: 700 !important; }
-    .class-tab-pill.scheduled { background: transparent !important; color: #2563EB !important; font-weight: 700 !important; }
+    .class-tab-pill.scheduled { background: transparent !important; color: #2A9D8F !important; font-weight: 700 !important; }
+    .class-tab-pill.rescheduling { background: transparent !important; color: #B45309 !important; font-weight: 700 !important; }
     .class-tab-pill.pending { background: transparent !important; color: #94A3B8 !important; }
     .class-tab-meta {
       font-size: 11.5px !important;
@@ -206,7 +220,17 @@
       line-height: 1.3 !important;
     }
     .class-tab-card.active .class-tab-meta { color: #0E5A60 !important; font-weight: 600 !important; }
-    .class-tab-card.scheduled .class-tab-meta { color: #2563EB !important; font-weight: 600 !important; }
+    .class-tab-card.scheduled .class-tab-meta { color: #2A9D8F !important; font-weight: 600 !important; }
+    .class-tab-card.booked-confirmed .class-tab-meta { color: #475569 !important; font-weight: 500 !important; }
+    .class-tab-footer {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      margin-top: 8px !important;
+      padding-top: 7px !important;
+      border-top: 1px solid #F1F5F9 !important;
+    }
     @media (max-width: 768px) {
       .class-tabs-grid {
         grid-template-columns: repeat(2, 1fr) !important;
@@ -896,88 +920,29 @@
       gap: 5px;
     }
 
-    /* Student Portal Scheduled Classes List (Clean Thin Blue Border, Airy Mobile Layout) */
-    #booked-classes-section {
-      margin-top: 14px !important;
-      margin-bottom: 18px !important;
-    }
-    .booked-classes-list {
-      display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-      gap: 8px !important;
-    }
-    @media (max-width: 640px) {
-      .booked-classes-list {
-        grid-template-columns: 1fr !important;
-        gap: 7px !important;
-      }
-    }
-    .booked-class-card {
-      position: relative;
-      background: #FFFFFF;
-      border: 1px solid #3B82F6;
-      border-radius: 12px;
-      padding: 10px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .booked-class-card.rescheduling {
-      border: 1.5px solid #F2B705 !important;
-      background: #FFFDF7 !important;
-      box-shadow: none !important;
-    }
-    .booked-class-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .booked-class-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #0F172A;
-      line-height: 1.25;
-    }
-    .booked-class-datetime {
-      font-size: 12px;
-      font-weight: 500;
-      color: #475569;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .booked-class-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    /* Unified Student Portal Action Buttons & Status (Brand Palette Only) */
     .btn-booked-reschedule {
-      background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      color: #334155;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
+      background: #FFF3D6;
+      border: 1px solid #F2C94C;
+      color: #0E5A60;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s ease;
       font-family: inherit;
     }
     .btn-booked-reschedule:hover {
-      border-color: #0E5A60;
+      background: #F2B705;
+      border-color: #F2B705;
       color: #0E5A60;
     }
     .btn-booked-meet {
-      color: #2563EB;
-      font-size: 12px;
-      font-weight: 600;
+      color: #2A9D8F;
+      font-size: 11px;
+      font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -985,7 +950,7 @@
       white-space: nowrap;
     }
     .btn-booked-meet:hover {
-      color: #1D4ED8;
+      color: #0E5A60;
       text-decoration: underline;
     }
     .portal-remaining-bar {
@@ -1010,10 +975,11 @@
       white-space: nowrap;
     }
     .reschedule-banner {
-      background: #FFFDF7;
+      background: #FFF3D6;
       border: 1px solid #F2B705;
       border-radius: 12px;
       padding: 12px 16px;
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1022,11 +988,12 @@
       box-shadow: none;
     }
     .reschedule-success-toast {
-      background: #F8FAFC;
-      border: 1px solid #3B82F6;
-      color: #1E3A8A;
+      background: #F0FAF8;
+      border: 1px solid #2A9D8F;
+      color: #0E5A60;
       border-radius: 10px;
       padding: 10px 14px;
+      margin-top: 12px;
       font-size: 12.5px;
       font-weight: 600;
     }
@@ -1225,20 +1192,15 @@
           </a>
         </div>
 
-        <!-- Upcoming Scheduled Classes List (Thin Blue Borders, Clean Mobile & Desktop) -->
-        <div id="booked-classes-section" class="space-y-2 hidden">
-          <div id="reschedule-success-msg" class="reschedule-success-toast hidden"></div>
-          <div id="booked-classes-grid" class="booked-classes-list">
-            <!-- Populated dynamically from upcoming_bookings -->
-          </div>
-        </div>
+        <!-- Reschedule Feedback Toast -->
+        <div id="reschedule-success-msg" class="reschedule-success-toast hidden"></div>
 
-        <!-- Inline Reschedule Banner (Shown when student clicks "Reschedule" on any booked class card) -->
+        <!-- Inline Reschedule Banner (Shown when student clicks "Reschedule" on any scheduled class card) -->
         <div id="reschedule-mode-banner" class="reschedule-banner hidden">
           <div>
-            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#B45309;">Rescheduling</div>
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#0E5A60;">Rescheduling</div>
             <div id="reschedule-mode-text" style="font-size:13.5px; font-weight:700; color:#0E5A60; margin-top:2px;">Pick a new available day &amp; time in the calendar below.</div>
-            <div id="reschedule-picked-preview" style="font-size:12px; color:#2563EB; font-weight:600; margin-top:3px;"></div>
+            <div id="reschedule-picked-preview" style="font-size:12px; color:#2A9D8F; font-weight:700; margin-top:3px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <button type="button" onclick="cancelRescheduleMode()" style="padding:8px 13px; border-radius:9px; border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; font-size:12px; font-weight:600; cursor:pointer;">Cancel</button>
@@ -1246,15 +1208,15 @@
           </div>
         </div>
 
-        <!-- Multi-Class Panel for Subscriptions & Active Members (Clean Minimal) -->
+        <!-- Unified Multi-Class Panel (Single Grid: Booked Classes + Remaining Classes) -->
         <div id="multi-class-panel" class="space-y-4 hidden">
           <div class="portal-remaining-bar">
             <h4 class="portal-remaining-title" id="sub-paid-notice-title">Classes left to schedule</h4>
-            <span class="portal-remaining-counter" id="sub-paid-notice-sub"><span id="scheduled-count">0</span> of <span id="total-count">4</span> selected</span>
+            <span class="portal-remaining-counter" id="sub-paid-notice-sub"><span id="scheduled-count">0</span> of <span id="total-count">4</span> scheduled</span>
           </div>
 
           <!-- Inline Mode Switcher: Manual vs Auto-Schedule Every Week -->
-          <div class="schedule-mode-toggle-wrap">
+          <div id="schedule-mode-toggle-wrap" class="schedule-mode-toggle-wrap">
             <button type="button" id="tab-mode-manual" onclick="setScheduleMode('manual')" class="schedule-mode-tab active">
               <span>🗓️ Schedule Each Class Manually</span>
             </button>
@@ -1263,10 +1225,10 @@
             </button>
           </div>
 
-          <!-- Mode 1: Manual Multi-Class Cards -->
+          <!-- Mode 1: Single Unified Classes Grid -->
           <div id="schedule-view-manual" class="space-y-2">
             <div id="class-tabs-container" class="class-tabs-grid">
-              <!-- Dynamically populated via JS -->
+              <!-- Dynamically populated via JS (booked + remaining classes in one unified grid) -->
             </div>
           </div>
 
@@ -1871,12 +1833,17 @@
       isSubscriptionFlow = true;
       activeSubscription = sub;
       activeSubscriptionId = sub.subscription_id || sub.id;
-      const remainingCredits = typeof sub.credits_remaining === 'number' ? sub.credits_remaining : (sub.credits_per_cycle || 4);
-      totalPlanClasses = remainingCredits;
       memberUpcomingBookings = Array.isArray(sub.upcoming_bookings) ? sub.upcoming_bookings : [];
+      customTitle = cleanSubscriptionTitle(sub.plan_name || 'Monthly Membership');
+      const cycleTotal = sub.credits_per_cycle || (customTitle.toLowerCase().includes('caribe') ? 12 : customTitle.toLowerCase().includes('cafetera') ? 8 : 4);
+      const rawCredits = typeof sub.credits_remaining === 'number' ? sub.credits_remaining : cycleTotal;
+      const bookedCount = memberUpcomingBookings.length;
+      // Prevent duplicating already-booked classes when credits_remaining hasn't been decremented yet
+      totalPlanClasses = (rawCredits === cycleTotal && bookedCount > 0)
+        ? Math.max(0, cycleTotal - bookedCount)
+        : Math.max(0, rawCredits);
       reschedulingBooking = null;
       rescheduleNewSlot = null;
-      customTitle = cleanSubscriptionTitle(sub.plan_name || 'Monthly Membership');
       customDuration = 50;
 
       // Auto fill student data
@@ -1990,44 +1957,8 @@
     }
 
     function renderBookedClassesGrid() {
-      const section = document.getElementById('booked-classes-section');
-      const grid = document.getElementById('booked-classes-grid');
-      const countEl = document.getElementById('booked-classes-count');
-      if (!section || !grid) return;
-
-      if (!isMemberFlow || !memberUpcomingBookings || memberUpcomingBookings.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-
-      section.classList.remove('hidden');
-      if (countEl) countEl.innerText = memberUpcomingBookings.length;
-
-      const studentEmail = (activeSubscription?.student_email || document.getElementById('input-email')?.value || '').trim().toLowerCase();
-      const isPreviewEmail = studentEmail === 'espanolconsabor0@gmail.com';
-
-      grid.innerHTML = memberUpcomingBookings.map((b, idx) => {
-        const isReschedulingThis = reschedulingBooking && reschedulingBooking.id === b.id;
-        const formatted = formatBookedCardDateTime(b.start_time);
-        const canReschedule = b.can_reschedule || isPreviewEmail;
-        const meetHref = b.meet_link || 'https://meet.google.com';
-
-        return `
-          <div class="booked-class-card${isReschedulingThis ? ' rescheduling' : ''}">
-            <div class="booked-class-info">
-              <span class="booked-class-title">Class ${idx + 1}</span>
-              <span class="booked-class-datetime">${formatted}</span>
-            </div>
-            <div class="booked-class-actions">
-              <a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn-booked-meet">Meet ↗</a>
-              ${canReschedule
-                ? `<button type="button" onclick="startRescheduleBooking('${b.id}', ${idx + 1})" class="btn-booked-reschedule">${isReschedulingThis ? 'Selecting...' : 'Reschedule'}</button>`
-                : `<span style="font-size:11px; color:#94A3B8; font-weight:500;" title="Within 24h — message WhatsApp to adjust">&lt; 24h</span>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
+      // Unified single grid: booked + pending classes render together in renderClassTabs()
+      renderClassTabs();
     }
 
     function startRescheduleBooking(bookingId, classNum) {
@@ -2072,11 +2003,7 @@
       rescheduleNewSlot = null;
       const banner = document.getElementById('reschedule-mode-banner');
       if (banner) banner.classList.add('hidden');
-      if (isMemberFlow && totalPlanClasses <= 0) {
-        const calWrap = document.getElementById('weekly-calendar-container');
-        if (calWrap) calWrap.classList.add('hidden');
-      }
-      renderBookedClassesGrid();
+      renderClassTabs();
       renderWeeklyCalendar();
     }
 
@@ -3163,25 +3090,33 @@
     function initMultiClassScheduler() {
       const panel = document.getElementById('multi-class-panel');
       const calWrap = document.getElementById('weekly-calendar-container');
+      const toggleWrap = document.getElementById('schedule-mode-toggle-wrap');
+      const manualView = document.getElementById('schedule-view-manual');
+      const autoView = document.getElementById('schedule-view-auto');
       const trialNav = document.getElementById('step-2-trial-nav');
       if (trialNav) trialNav.classList.add('hidden');
 
       const durText = document.getElementById('session-duration-text');
       if (durText) durText.innerText = '50 minutes';
 
+      if (panel) panel.classList.remove('hidden');
+      if (calWrap) calWrap.classList.remove('hidden');
+
       if (isMemberFlow && totalPlanClasses <= 0) {
-        // Student already scheduled all monthly credits — show their Scheduled Classes + Reschedule cleanly!
-        if (panel) panel.classList.add('hidden');
-        if (calWrap && !reschedulingBooking) calWrap.classList.add('hidden');
+        // All classes for this cycle are already booked — show them in the single unified grid + keep calendar visible for 1-click rescheduling
+        if (toggleWrap) toggleWrap.classList.add('hidden');
+        if (autoView) autoView.classList.add('hidden');
+        if (manualView) manualView.classList.remove('hidden');
         const titleEl = document.getElementById('schedule-step-title');
-        if (titleEl) titleEl.innerText = 'All Classes Scheduled for This Cycle ✓';
+        if (titleEl) titleEl.innerText = 'Available Schedule';
         const subEl = document.getElementById('schedule-step-sub');
-        if (subEl) subEl.innerText = 'Click "Reschedule" on any upcoming class above to pick a new time from your teacher\'s live calendar.';
+        if (subEl) subEl.innerText = 'Click "Reschedule" on any class above, then pick a new time below.';
+        renderClassTabs();
+        renderWeeklyCalendar();
         return;
       }
 
-      if (panel) panel.classList.remove('hidden');
-      if (calWrap) calWrap.classList.remove('hidden');
+      if (toggleWrap) toggleWrap.classList.remove('hidden');
 
       const titleEl = document.getElementById('schedule-step-title');
       if (titleEl) titleEl.innerText = isMemberFlow ? `Schedule Your ${totalPlanClasses} Monthly Classes` : `Schedule Your ${totalPlanClasses} Classes (50 min each)`;
@@ -3194,7 +3129,6 @@
       else routineSelectedDays = [2];
       syncRoutinePillsUI();
 
-      document.getElementById('total-count').innerText = totalPlanClasses;
       renderClassTabs();
       updateMultiClassSummaryBox();
       renderWeeklyCalendar();
@@ -3205,11 +3139,44 @@
       if (!container) return;
       container.innerHTML = '';
 
-      let scheduledCount = 0;
+      const bookedList = (isMemberFlow && Array.isArray(memberUpcomingBookings)) ? memberUpcomingBookings : [];
+      const studentEmail = (activeSubscription?.student_email || document.getElementById('input-email')?.value || '').trim().toLowerCase();
+      const isPreviewEmail = studentEmail === 'espanolconsabor0@gmail.com';
+
+      // 1) Already-booked upcoming classes (thin brand teal-green border #2A9D8F)
+      bookedList.forEach((b, idx) => {
+        const isReschedulingThis = reschedulingBooking && reschedulingBooking.id === b.id;
+        const formatted = formatBookedCardDateTime(b.start_time);
+        const canReschedule = b.can_reschedule || isPreviewEmail;
+        const meetHref = b.meet_link || 'https://meet.google.com';
+
+        const card = document.createElement('div');
+        card.className = `class-tab-card booked-confirmed${isReschedulingThis ? ' rescheduling' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="class-tab-header">
+              <span class="class-tab-title">Class ${idx + 1}</span>
+              <span class="class-tab-pill ${isReschedulingThis ? 'rescheduling' : 'scheduled'}">${isReschedulingThis ? 'Rescheduling' : 'Scheduled'}</span>
+            </div>
+            <p class="class-tab-meta">${formatted}</p>
+          </div>
+          <div class="class-tab-footer">
+            <a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn-booked-meet">Meet ↗</a>
+            ${canReschedule
+              ? `<button type="button" onclick="startRescheduleBooking('${b.id}', ${idx + 1})" class="btn-booked-reschedule">${isReschedulingThis ? 'Selecting...' : 'Reschedule'}</button>`
+              : `<span style="font-size:10.5px; color:#94A3B8; font-weight:500;" title="Within 24h">&lt; 24h</span>`
+            }
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // 2) Remaining unscheduled classes to book (continuing sequentially in the exact same grid)
+      let newlyScheduledCount = 0;
 
       multiClassSlots.forEach((slot, idx) => {
         const isScheduled = !!slot.date;
-        if (isScheduled) scheduledCount++;
+        if (isScheduled) newlyScheduledCount++;
         const isActive = idx === activeClassIndex;
 
         const tab = document.createElement('button');
@@ -3224,15 +3191,15 @@
         const pillStatusClass = isScheduled ? 'scheduled' : isActive ? 'active' : 'pending';
         const pillText = isScheduled ? 'Scheduled' : isActive ? 'Active' : 'Pending';
 
-        const metaText = isScheduled 
-          ? `${slot.dateFormatted} · ${slot.time}` 
-          : isActive 
-            ? 'Pick time below' 
+        const metaText = isScheduled
+          ? `${slot.dateFormatted} · ${slot.time}`
+          : isActive
+            ? 'Pick time below'
             : 'Unscheduled';
 
         tab.innerHTML = `
           <div class="class-tab-header">
-            <span class="class-tab-title">Class ${idx + 1}</span>
+            <span class="class-tab-title">Class ${bookedList.length + idx + 1}</span>
             <span class="class-tab-pill ${pillStatusClass}">${pillText}</span>
           </div>
           <p class="class-tab-meta">${metaText}</p>
@@ -3241,16 +3208,19 @@
         container.appendChild(tab);
       });
 
+      const totalScheduled = bookedList.length + newlyScheduledCount;
+      const totalAll = bookedList.length + multiClassSlots.length;
+      const leftCount = Math.max(0, multiClassSlots.length - newlyScheduledCount);
+
       const countEl = document.getElementById('scheduled-count');
-      if (countEl) countEl.innerText = scheduledCount;
+      if (countEl) countEl.innerText = totalScheduled;
       const totalEl = document.getElementById('total-count');
-      if (totalEl) totalEl.innerText = multiClassSlots.length;
-      const leftCount = Math.max(0, multiClassSlots.length - scheduledCount);
+      if (totalEl) totalEl.innerText = totalAll;
       const noticeTitle = document.getElementById('sub-paid-notice-title');
       if (noticeTitle) {
         noticeTitle.innerText = leftCount > 0
           ? `${leftCount} ${leftCount === 1 ? 'class' : 'classes'} left to schedule`
-          : `All ${multiClassSlots.length} classes selected`;
+          : `All ${totalAll} classes scheduled`;
       }
     }
 
