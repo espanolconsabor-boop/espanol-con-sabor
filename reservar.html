@@ -2674,7 +2674,7 @@
         // Update Mobile Step Indicator Text
         const mobileStepTitles = {
           1: 'Step 1 of 4 · Choose Your Teacher',
-          2: isMemberFlow ? `Step 2 · Schedule Your ${totalPlanClasses} Monthly Classes` : (isSubscriptionFlow ? 'Step 2 of 4 · Your Details' : 'Step 2 of 4 · Date & Time'),
+          2: isMemberFlow ? (totalPlanClasses > 0 ? `Step 2 · Schedule Your ${totalPlanClasses} Monthly Classes` : 'My Monthly Classes') : (isSubscriptionFlow ? 'Step 2 of 4 · Your Details' : 'Step 2 of 4 · Date & Time'),
           3: isMemberFlow ? 'Step 3 · Confirmation' : (isSubscriptionFlow ? 'Step 3 of 4 · Secure Payment' : 'Step 3 of 4 · Your Details'),
           4: isSubscriptionFlow ? 'Step 4 of 4 · Schedule Classes' : 'Step 4 of 4 · Secure Payment'
         };
