@@ -130,90 +130,91 @@
       }
     }
 
-    /* Multi-Class Tabs Styling */
+    /* Multi-Class Tabs Styling (Clean Thin-Line Minimal Design) */
     .class-tabs-grid {
       display: grid !important;
       grid-template-columns: repeat(4, 1fr) !important;
-      gap: 12px !important;
+      gap: 8px !important;
       margin-top: 8px !important;
     }
     .class-tab-card {
       position: relative !important;
       background: #FFFFFF !important;
-      border: 2px solid #E2E8F0 !important;
-      border-radius: 18px !important;
-      padding: 14px 12px !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 12px !important;
+      padding: 10px 12px !important;
       cursor: pointer !important;
       text-align: left !important;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+      transition: border-color 0.15s ease, background-color 0.15s ease !important;
+      box-shadow: none !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
-      min-height: 82px !important;
+      min-height: 60px !important;
       outline: none !important;
       font-family: inherit !important;
       width: 100% !important;
       box-sizing: border-box !important;
     }
     .class-tab-card:hover {
-      border-color: #2A9D8F !important;
-      transform: translateY(-2px) !important;
-      box-shadow: 0 6px 16px rgba(14, 90, 96, 0.08) !important;
+      border-color: #94A3B8 !important;
+      transform: none !important;
+      box-shadow: none !important;
     }
     .class-tab-card.active {
-      border: 2.5px solid #0E5A60 !important;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EC 100%) !important;
-      box-shadow: 0 8px 22px rgba(14, 90, 96, 0.18) !important;
-      transform: translateY(-2px) !important;
+      border: 1.5px solid #0E5A60 !important;
+      background: #FFFFFF !important;
+      box-shadow: none !important;
+      transform: none !important;
     }
     .class-tab-card.scheduled {
-      border: 2px solid #10B981 !important;
-      background: linear-gradient(180deg, #FFFFFF 0%, #ECFDF5 100%) !important;
+      border: 1px solid #3B82F6 !important;
+      background: #FFFFFF !important;
     }
     .class-tab-header {
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
-      margin-bottom: 6px !important;
+      margin-bottom: 4px !important;
       gap: 6px !important;
     }
     .class-tab-title {
       font-size: 13px !important;
-      font-weight: 800 !important;
+      font-weight: 700 !important;
       color: #1E293B !important;
       margin: 0 !important;
     }
     .class-tab-card.active .class-tab-title { color: #0E5A60 !important; }
-    .class-tab-card.scheduled .class-tab-title { color: #065F46 !important; }
+    .class-tab-card.scheduled .class-tab-title { color: #1E293B !important; }
     .class-tab-pill {
-      font-size: 10px !important;
-      font-weight: 800 !important;
-      padding: 3px 8px !important;
-      border-radius: 50px !important;
-      letter-spacing: 0.02em !important;
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      letter-spacing: 0 !important;
       white-space: nowrap !important;
     }
-    .class-tab-pill.active { background: #F2B705 !important; color: #0E5A60 !important; }
-    .class-tab-pill.scheduled { background: #D1FAE5 !important; color: #047857 !important; }
-    .class-tab-pill.pending { background: #F1F5F9 !important; color: #64748B !important; }
+    .class-tab-pill.active { background: transparent !important; color: #0E5A60 !important; font-weight: 700 !important; }
+    .class-tab-pill.scheduled { background: transparent !important; color: #2563EB !important; font-weight: 700 !important; }
+    .class-tab-pill.pending { background: transparent !important; color: #94A3B8 !important; }
     .class-tab-meta {
-      font-size: 11px !important;
-      font-weight: 600 !important;
+      font-size: 11.5px !important;
+      font-weight: 500 !important;
       color: #64748B !important;
       margin: 0 !important;
-      line-height: 1.35 !important;
+      line-height: 1.3 !important;
     }
-    .class-tab-card.active .class-tab-meta { color: #0E5A60 !important; font-weight: 700 !important; }
-    .class-tab-card.scheduled .class-tab-meta { color: #047857 !important; font-weight: 700 !important; }
+    .class-tab-card.active .class-tab-meta { color: #0E5A60 !important; font-weight: 600 !important; }
+    .class-tab-card.scheduled .class-tab-meta { color: #2563EB !important; font-weight: 600 !important; }
     @media (max-width: 768px) {
       .class-tabs-grid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 8px !important;
       }
       .class-tab-card {
-        padding: 10px 10px !important;
-        min-height: 72px !important;
+        padding: 9px 10px !important;
+        min-height: 56px !important;
       }
     }
 
@@ -840,28 +841,44 @@
       align-items: center !important;
       justify-content: space-between !important;
       flex-wrap: wrap !important;
-      gap: 14px !important;
+      gap: 12px !important;
       background: #FFFFFF !important;
-      border: 2px solid #2A9D8F !important;
-      border-radius: 18px !important;
-      padding: 14px 18px !important;
-      box-shadow: 0 4px 14px rgba(14, 90, 96, 0.06) !important;
+      border: 1px solid #E2E8F0 !important;
+      border-radius: 14px !important;
+      padding: 12px 16px !important;
+      box-shadow: none !important;
     }
     .locked-tutor-left {
       display: flex !important;
       align-items: center !important;
-      gap: 14px !important;
+      gap: 12px !important;
     }
     #locked-tutor-avatar {
-      width: 56px !important;
-      height: 56px !important;
-      min-width: 56px !important;
-      max-width: 56px !important;
+      width: 48px !important;
+      height: 48px !important;
+      min-width: 48px !important;
+      max-width: 48px !important;
       border-radius: 50% !important;
       object-fit: cover !important;
-      border: 2.5px solid #0E5A60 !important;
+      border: 1px solid #CBD5E1 !important;
       flex-shrink: 0 !important;
       display: block !important;
+    }
+    .locked-tutor-change-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #52606D;
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid #E2E8F0;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .locked-tutor-change-link:hover {
+      border-color: #0E5A60;
+      color: #0E5A60;
     }
     .weekday-pill.unavailable-day {
       opacity: 0.4;
@@ -879,84 +896,133 @@
       gap: 5px;
     }
 
-    /* Student Portal Scheduled Classes Grid & Reschedule UI (Matches Image 2 Card Style) */
+    /* Student Portal Scheduled Classes List (Clean Thin Blue Border, Airy Mobile Layout) */
+    .booked-classes-list {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 8px !important;
+    }
+    @media (max-width: 640px) {
+      .booked-classes-list {
+        grid-template-columns: 1fr !important;
+        gap: 7px !important;
+      }
+    }
     .booked-class-card {
       position: relative;
       background: #FFFFFF;
-      border: 2px solid #2A9D8F;
-      border-radius: 18px;
-      padding: 14px 13px;
+      border: 1px solid #3B82F6;
+      border-radius: 12px;
+      padding: 10px 13px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      min-height: 110px;
-      box-shadow: 0 3px 10px rgba(14, 90, 96, 0.05);
-      transition: all 0.2s ease;
+      box-shadow: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .booked-class-card.rescheduling {
-      border: 2.5px solid #F2B705 !important;
-      background: #FFFDF5 !important;
-      box-shadow: 0 8px 22px rgba(242, 183, 5, 0.24) !important;
-      transform: translateY(-2px);
+      border: 1.5px solid #F2B705 !important;
+      background: #FFFDF7 !important;
+      box-shadow: none !important;
+    }
+    .booked-class-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .booked-class-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .booked-class-datetime {
+      font-size: 12px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .booked-class-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-top: 8px;
-      border-top: 1px solid #EEF2F5;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .btn-booked-reschedule {
-      background: #FDF8EC;
-      border: 1.5px solid #0E5A60;
-      color: #0E5A60;
-      font-size: 11px;
-      font-weight: 800;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 600;
       padding: 5px 10px;
-      border-radius: 9px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      white-space: nowrap;
+      transition: all 0.15s ease;
       font-family: inherit;
     }
     .btn-booked-reschedule:hover {
-      background: #0E5A60;
-      color: #FFFFFF;
+      border-color: #0E5A60;
+      color: #0E5A60;
     }
     .btn-booked-meet {
-      color: #2A9D8F;
-      font-size: 11px;
-      font-weight: 800;
+      color: #2563EB;
+      font-size: 12px;
+      font-weight: 600;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      white-space: nowrap;
     }
     .btn-booked-meet:hover {
-      color: #0E5A60;
+      color: #1D4ED8;
       text-decoration: underline;
     }
+    .portal-remaining-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 2px 2px 2px;
+    }
+    .portal-remaining-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0E5A60;
+    }
+    .portal-remaining-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #64748B;
+      white-space: nowrap;
+    }
     .reschedule-banner {
-      background: #FFFDF4;
-      border: 2px solid #F2B705;
-      border-radius: 18px;
-      padding: 16px 20px;
+      background: #FFFDF7;
+      border: 1px solid #F2B705;
+      border-radius: 12px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 6px 20px rgba(242, 183, 5, 0.16);
+      gap: 10px;
+      box-shadow: none;
     }
     .reschedule-success-toast {
-      background: #E6F6F2;
-      border: 1.5px solid #2A9D8F;
-      color: #0E5A60;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 700;
+      background: #F8FAFC;
+      border: 1px solid #3B82F6;
+      color: #1E3A8A;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -1139,31 +1205,24 @@
       <!-- STEP 2: Date & Time (Weekly Calendar Grid + Inline Manual / Auto-Schedule Mode) -->
       <div id="step-2" class="space-y-6 hidden">
 
-        <!-- Locked Assigned Tutor Card (Shown for Active Monthly Members) -->
+        <!-- Locked Assigned Tutor Card (Clean Minimal) -->
         <div id="locked-tutor-banner" class="locked-tutor-banner hidden">
           <div class="locked-tutor-left">
             <img id="locked-tutor-avatar" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG" alt="Assigned Tutor" />
             <div>
-              <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#2A9D8F; display:block;">Your Assigned Teacher</span>
-              <h4 id="locked-tutor-name" style="margin:2px 0 0 0; font-weight:800; color:#0E5A60; font-size:16px; line-height:1.2;">María Izquierdo</h4>
-              <p id="locked-tutor-meta" style="margin:3px 0 0 0; font-size:12px; color:#52606D;">All your monthly lessons are scheduled directly with your assigned tutor.</p>
+              <h4 id="locked-tutor-name" style="margin:0; font-weight:700; color:#0E5A60; font-size:15px; line-height:1.25;">María Izquierdo</h4>
+              <p id="locked-tutor-meta" style="margin:2px 0 0 0; font-size:12.5px; color:#64748B;">Cafetera Plan</p>
             </div>
           </div>
-          <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I'd%20like%20to%20request%20a%20teacher%20change%20for%20my%20monthly%20plan" target="_blank" rel="noopener noreferrer" style="font-size:12px; font-weight:700; color:#0E5A60; background:#FFF3D6; padding:8px 14px; border-radius:12px; border:1px solid rgba(242,183,5,0.5); text-decoration:none; white-space:nowrap;">
-            Need a teacher change? Message us ↗
+          <a href="https://wa.me/573007945333?text=Hi%20Espa%C3%B1ol%20con%20Sabor!%20I'd%20like%20to%20request%20a%20teacher%20change%20for%20my%20monthly%20plan" target="_blank" rel="noopener noreferrer" class="locked-tutor-change-link">
+            Change teacher ↗
           </a>
         </div>
 
-        <!-- Upcoming Scheduled Classes Grid (Student Portal — View Meet Links & Reschedule in 1 Click) -->
-        <div id="booked-classes-section" class="space-y-3 hidden">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-            <label class="block text-xs font-bold uppercase tracking-wider text-[#0E5A60]">
-              📅 Your Scheduled Classes (<span id="booked-classes-count" style="color:#2A9D8F;">0</span> Upcoming)
-            </label>
-            <span style="font-size:12px; color:#52606D;">Free rescheduling with at least 24 hours' notice</span>
-          </div>
+        <!-- Upcoming Scheduled Classes List (Thin Blue Borders, Clean Mobile & Desktop) -->
+        <div id="booked-classes-section" class="space-y-2 hidden">
           <div id="reschedule-success-msg" class="reschedule-success-toast hidden"></div>
-          <div id="booked-classes-grid" class="class-tabs-grid">
+          <div id="booked-classes-grid" class="booked-classes-list">
             <!-- Populated dynamically from upcoming_bookings -->
           </div>
         </div>
@@ -1171,27 +1230,21 @@
         <!-- Inline Reschedule Banner (Shown when student clicks "Reschedule" on any booked class card) -->
         <div id="reschedule-mode-banner" class="reschedule-banner hidden">
           <div>
-            <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#B45309;">🔄 Rescheduling Mode</div>
-            <div id="reschedule-mode-text" style="font-size:14px; font-weight:800; color:#0E5A60; margin-top:2px;">Pick a new available day &amp; time in the weekly calendar below.</div>
-            <div id="reschedule-picked-preview" style="font-size:12.5px; color:#2A9D8F; font-weight:700; margin-top:3px;"></div>
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#B45309;">Rescheduling</div>
+            <div id="reschedule-mode-text" style="font-size:13.5px; font-weight:700; color:#0E5A60; margin-top:2px;">Pick a new available day &amp; time in the calendar below.</div>
+            <div id="reschedule-picked-preview" style="font-size:12px; color:#2563EB; font-weight:600; margin-top:3px;"></div>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" onclick="cancelRescheduleMode()" style="padding:9px 14px; border-radius:10px; border:1.5px solid #CBD5E1; background:#FFFFFF; color:#475569; font-size:12px; font-weight:700; cursor:pointer;">Cancel</button>
-            <button type="button" id="btn-confirm-reschedule" onclick="confirmRescheduleBooking()" disabled class="btn-primary-action" style="padding:10px 18px; font-size:12.5px; opacity:0.5;">✓ Confirm New Time</button>
+            <button type="button" onclick="cancelRescheduleMode()" style="padding:8px 13px; border-radius:9px; border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; font-size:12px; font-weight:600; cursor:pointer;">Cancel</button>
+            <button type="button" id="btn-confirm-reschedule" onclick="confirmRescheduleBooking()" disabled class="btn-primary-action" style="padding:9px 16px; font-size:12px; opacity:0.5;">Confirm New Time</button>
           </div>
         </div>
 
-        <!-- Multi-Class Panel for Subscriptions & Active Members (Inside Same Scheduling Flow) -->
+        <!-- Multi-Class Panel for Subscriptions & Active Members (Clean Minimal) -->
         <div id="multi-class-panel" class="space-y-4 hidden">
-          <div class="p-4 bg-emerald-50 border-2 border-emerald-300 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-            <div class="flex items-center space-x-3">
-              <span class="text-2xl">🎉</span>
-              <div>
-                <h4 class="font-bold text-emerald-900 text-sm" id="sub-paid-notice-title">Subscription Active!</h4>
-                <p class="text-xs text-emerald-700" id="sub-paid-notice-sub">Choose how you want to schedule your classes for this month below:</p>
-              </div>
-            </div>
-            <span class="bg-emerald-200 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap self-start sm:self-center">✓ Active Plan</span>
+          <div class="portal-remaining-bar">
+            <h4 class="portal-remaining-title" id="sub-paid-notice-title">Classes left to schedule</h4>
+            <span class="portal-remaining-counter" id="sub-paid-notice-sub"><span id="scheduled-count">0</span> of <span id="total-count">4</span> selected</span>
           </div>
 
           <!-- Inline Mode Switcher: Manual vs Auto-Schedule Every Week -->
@@ -1206,12 +1259,6 @@
 
           <!-- Mode 1: Manual Multi-Class Cards -->
           <div id="schedule-view-manual" class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold uppercase tracking-wider text-[#0E5A60]" id="multi-class-header-label">
-                Your Classes to Schedule (<span id="scheduled-count" class="text-[#2A9D8F]">0</span> of <span id="total-count">4</span> Scheduled)
-              </label>
-              <span class="text-xs text-gray-500 hidden sm:inline">Click any time slot in the weekly calendar below</span>
-            </div>
             <div id="class-tabs-container" class="class-tabs-grid">
               <!-- Dynamically populated via JS -->
             </div>
@@ -1880,7 +1927,13 @@
       const tutorImgEl = document.getElementById(`tutor-img-${assignedSlug}`);
       const tutorAvatar = sub.assigned_tutor_avatar || (tutorImgEl ? tutorImgEl.src : 'https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG');
 
-      // Show Locked Assigned Tutor Banner
+      // Clean plan name helper (e.g. "Cafetera Plan ($128/mo — 8 Classes)" -> "Cafetera Plan")
+      const cleanPlanName = (customTitle || 'Monthly Plan')
+        .replace(/\s*\([^)]*\)\s*/g, '')
+        .replace(/\s*Subscription\s*/gi, '')
+        .trim() || 'Monthly Plan';
+
+      // Show Locked Assigned Tutor Banner (Clean Minimal)
       const lockedBanner = document.getElementById('locked-tutor-banner');
       if (lockedBanner) {
         lockedBanner.classList.remove('hidden');
@@ -1889,34 +1942,28 @@
         const lAvatar = document.getElementById('locked-tutor-avatar');
         if (lAvatar) lAvatar.src = tutorAvatar;
         const lMeta = document.getElementById('locked-tutor-meta');
-        if (lMeta) {
-          lMeta.innerText = totalPlanClasses > 0
-            ? `${customTitle} · ${totalPlanClasses} classes left to schedule · ${memberUpcomingBookings.length} upcoming`
-            : `${customTitle} · All classes scheduled (${memberUpcomingBookings.length} upcoming)`;
-        }
+        if (lMeta) lMeta.innerText = cleanPlanName;
       }
 
       const activeBar = document.getElementById('member-active-status-bar');
       if (activeBar) activeBar.classList.add('hidden');
 
       const noticeTitle = document.getElementById('sub-paid-notice-title');
-      if (noticeTitle) noticeTitle.innerText = `Welcome back, ${sub.student_name || 'Student'}!`;
-      const noticeSub = document.getElementById('sub-paid-notice-sub');
-      if (noticeSub) {
-        noticeSub.innerText = totalPlanClasses > 0
-          ? `Your subscription is active ✓. Schedule your ${totalPlanClasses} remaining classes with ${tutorDisplayName} below — no extra payment required.`
-          : `All your classes for this cycle are booked! You can view your Meet links or reschedule any upcoming class above.`;
+      if (noticeTitle) {
+        noticeTitle.innerText = totalPlanClasses > 0
+          ? `${totalPlanClasses} ${totalPlanClasses === 1 ? 'class' : 'classes'} left to schedule`
+          : 'All classes scheduled';
       }
 
-      document.getElementById('stepper-label-1').innerText = `Teacher: ${firstName} ✓`;
-      document.getElementById('stepper-label-2').innerText = totalPlanClasses > 0 ? `Schedule (${totalPlanClasses} Left)` : `My Classes (${memberUpcomingBookings.length})`;
+      document.getElementById('stepper-label-1').innerText = `Teacher: ${firstName}`;
+      document.getElementById('stepper-label-2').innerText = totalPlanClasses > 0 ? `Schedule (${totalPlanClasses} Left)` : `My Classes`;
       document.getElementById('stepper-label-3').innerText = 'Confirmation';
-      document.getElementById('stepper-label-4').innerText = 'Active ✓';
+      document.getElementById('stepper-label-4').innerText = 'Active';
 
-      document.getElementById('banner-title').innerText = `${customTitle}`;
+      document.getElementById('banner-title').innerText = cleanPlanName;
       document.getElementById('banner-sub').innerText = totalPlanClasses > 0
-        ? `Active monthly membership · ${totalPlanClasses} private 50-minute classes ready to schedule with ${tutorDisplayName}.`
-        : `Active monthly membership with ${tutorDisplayName} · Manage or reschedule your upcoming lessons below.`;
+        ? `${totalPlanClasses} ${totalPlanClasses === 1 ? 'class' : 'classes'} left to schedule with ${tutorDisplayName}`
+        : `Classes with ${tutorDisplayName}`;
 
       // Jump straight into Step 2 (Scheduled Classes + Weekly Calendar) with locked tutor
       goToFlowStep(2);
@@ -1961,18 +2008,15 @@
 
         return `
           <div class="booked-class-card${isReschedulingThis ? ' rescheduling' : ''}">
-            <div>
-              <div class="class-tab-header">
-                <span class="class-tab-title">Class ${idx + 1}</span>
-                <span class="class-tab-pill ${isReschedulingThis ? 'active' : 'scheduled'}">${isReschedulingThis ? '🔄 Rescheduling' : '✓ Confirmed'}</span>
-              </div>
-              <p class="class-tab-meta" style="margin-top:6px; font-weight:700; color:#0E5A60;">${formatted}</p>
+            <div class="booked-class-info">
+              <span class="booked-class-title">Class ${idx + 1}</span>
+              <span class="booked-class-datetime">${formatted}</span>
             </div>
             <div class="booked-class-actions">
-              <a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn-booked-meet">🎥 Meet ↗</a>
+              <a href="${meetHref}" target="_blank" rel="noopener noreferrer" class="btn-booked-meet">Meet ↗</a>
               ${canReschedule
                 ? `<button type="button" onclick="startRescheduleBooking('${b.id}', ${idx + 1})" class="btn-booked-reschedule">${isReschedulingThis ? 'Selecting...' : 'Reschedule'}</button>`
-                : `<span style="font-size:10.5px; color:#94A3B8; font-weight:700;" title="Within 24h — message WhatsApp to adjust">&lt; 24h locked</span>`
+                : `<span style="font-size:11px; color:#94A3B8; font-weight:500;" title="Within 24h — message WhatsApp to adjust">&lt; 24h</span>`
               }
             </div>
           </div>
@@ -3172,12 +3216,12 @@
         tab.className = cardClass;
 
         const pillStatusClass = isScheduled ? 'scheduled' : isActive ? 'active' : 'pending';
-        const pillText = isScheduled ? '✓ Scheduled' : isActive ? '✍️ Active' : '⏳ Pending';
+        const pillText = isScheduled ? 'Scheduled' : isActive ? 'Active' : 'Pending';
 
         const metaText = isScheduled 
           ? `${slot.dateFormatted} · ${slot.time}` 
           : isActive 
-            ? 'Pick time below 👇' 
+            ? 'Pick time below' 
             : 'Unscheduled';
 
         tab.innerHTML = `
@@ -3193,6 +3237,15 @@
 
       const countEl = document.getElementById('scheduled-count');
       if (countEl) countEl.innerText = scheduledCount;
+      const totalEl = document.getElementById('total-count');
+      if (totalEl) totalEl.innerText = multiClassSlots.length;
+      const leftCount = Math.max(0, multiClassSlots.length - scheduledCount);
+      const noticeTitle = document.getElementById('sub-paid-notice-title');
+      if (noticeTitle) {
+        noticeTitle.innerText = leftCount > 0
+          ? `${leftCount} ${leftCount === 1 ? 'class' : 'classes'} left to schedule`
+          : `All ${multiClassSlots.length} classes selected`;
+      }
     }
 
     function selectActiveClass(index) {
