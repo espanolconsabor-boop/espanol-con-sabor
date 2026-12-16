@@ -727,67 +727,48 @@ async function saveTutorChanges(e) {
   }
 }
 
+const ACADEMY_BOOKING_DOMAIN = 'https://espanolconsaboracademy.com';
+
+const DIRECT_PLAN_PRESETS = {
+  trial: {
+    label: 'Clase de Prueba (30 Min)',
+    price: 15,
+    priceText: '$15 USD (Pago único)',
+    classesText: '1 clase · 30 min · Agendado Google Meet',
+    badge: 'Prueba · $15 USD',
+    planParam: '',
+  },
+  andina: {
+    label: 'Suscripción Plan Andina (4 Clases / mes)',
+    price: 68,
+    priceText: '$68 USD / mes',
+    classesText: '4 clases/mes · 50 min c/u · Google Meet',
+    badge: 'Plan Andina · $68/mes',
+    planParam: 'andina',
+  },
+  cafetera: {
+    label: 'Suscripción Plan Cafetera (8 Clases / mes — Más Popular)',
+    price: 128,
+    priceText: '$128 USD / mes',
+    classesText: '8 clases/mes · 50 min c/u · Google Meet',
+    badge: 'Plan Cafetera · $128/mes',
+    planParam: 'cafetera',
+  },
+  caribena: {
+    label: 'Suscripción Plan Caribeña (12 Clases / mes — Inmersivo)',
+    price: 180,
+    priceText: '$180 USD / mes',
+    classesText: '12 clases/mes · 50 min c/u · Google Meet',
+    badge: 'Plan Caribeña · $180/mes',
+    planParam: 'caribena',
+  },
+};
+
 async function loadBookingsLinksView() {
   const container = document.getElementById('booking-subtab-content');
   if (!container) return;
 
   const origin = window.location.origin;
-
-  const links = [
-    // CLASES DE PRUEBA
-    {
-      title: 'Clase de Prueba General (30 Min — $15 USD)',
-      desc: 'El estudiante elige libremente entre cualquier tutora o asignación automática.',
-      url: `${origin}/reservar.html`,
-      badge: 'Prueba $15',
-    },
-    {
-      title: 'Clase de Prueba — María Izquierdo',
-      desc: 'Abre el agendador directamente preseleccionando a María para su clase de prueba.',
-      url: `${origin}/reservar.html?tutor=maria`,
-      badge: 'Prueba María',
-    },
-    {
-      title: 'Clase de Prueba — Daniela García',
-      desc: 'Abre el agendador directamente preseleccionando a Daniela para su clase de prueba.',
-      url: `${origin}/reservar.html?tutor=daniela`,
-      badge: 'Prueba Daniela',
-    },
-    {
-      title: 'Clase de Prueba — Valentina Gómez',
-      desc: 'Abre el agendador directamente preseleccionando a Valentina para su clase de prueba.',
-      url: `${origin}/reservar.html?tutor=valentina`,
-      badge: 'Prueba Valentina',
-    },
-
-    // PLANES DE SUSCRIPCIÓN MENSUAL (PAGOS RECURRENTES)
-    {
-      title: '💳 Suscripción Plan Andina ($68 USD / mes)',
-      desc: '4 clases individuales al mes (50 min c/u) con tutora nativa. Permite agendar las 4 clases en una sola sesión.',
-      url: `${origin}/reservar.html?plan=andina`,
-      badge: 'Plan $68/mes (4 clases)',
-    },
-    {
-      title: '💳 Suscripción Plan Cafetera ($128 USD / mes — Más Popular)',
-      desc: '8 clases individuales al mes (50 min c/u) con tutora nativa. Permite agendar las 8 clases en una sola sesión.',
-      url: `${origin}/reservar.html?plan=cafetera`,
-      badge: 'Plan $128/mes (8 clases)',
-    },
-    {
-      title: '💳 Suscripción Plan Caribeña ($180 USD / mes — Inmersivo)',
-      desc: '12 clases individuales al mes (50 min c/u) con tutora nativa dedicada. Permite agendar las 12 clases en una sola sesión.',
-      url: `${origin}/reservar.html?plan=caribena`,
-      badge: 'Plan $180/mes (12 clases)',
-    },
-
-    // PORTAL TUTORAS
-    {
-      title: 'Portal Privado de Tutoras (Protegido por PIN)',
-      desc: 'Espacio donde cada tutora ingresa con su PIN para sincronizar su Google Calendar y ver sus alumnos.',
-      url: `${origin}/tutor.html`,
-      badge: 'Acceso Privado',
-    },
-  ];
 
   container.innerHTML = `
     <div style="max-width: 900px; display: flex; flex-direction: column; gap: 24px;">
@@ -854,38 +835,96 @@ async function loadBookingsLinksView() {
           </div>
         </div>
       </div>
-      
-      <!-- Listado de Enlaces Directos -->
-      <div style="background: white; border: 1px solid #eaeaea; border-radius: 16px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.04);">
-        <h3 style="margin: 0 0 6px 0; color: #0E5A60; font-size: 18px;">🔗 Enlaces Directos para Compartir</h3>
-        <p style="color: #666; font-size: 13px; margin: 0 0 20px 0;">
-          Puedes copiar estos enlaces para enviarlos por WhatsApp, Instagram, correo electrónico o botones en tu web.
-        </p>
 
-        <div style="display: flex; flex-direction: column; gap: 14px;">
-          ${links
-            .map(
-              (l, idx) => `
-            <div style="padding: 16px; border: 1px solid #eee; border-radius: 12px; background: #fafafa; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <strong style="color: #0E5A60; font-size: 14px;">${l.title}</strong>
-                <span style="font-size: 11px; background: #FFF3D6; color: #0E5A60; font-weight: 700; padding: 2px 8px; border-radius: 4px; border: 1px solid #F2B705/30;">${l.badge}</span>
+      <!-- GENERADOR DINÁMICO DE ENLACES DIRECTOS PARA COMPARTIR -->
+      <div style="background: white; border: 1px solid #eaeaea; border-radius: 16px; padding: 24px; box-shadow: 0 2px 10px rgba(14,90,96,0.06); color: #1e293b;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <h3 style="margin: 0; color: #0E5A60; font-size: 18px; font-weight: 800;">🔗 Enlaces Directos para Compartir</h3>
+            <p style="color: #64748b; font-size: 13px; margin: 4px 0 0 0;">
+              Elige prueba o plan oficial, tutora y comparte al instante el enlace de reserva con agendado automático de Google Meet usando el dominio de la Academia.
+            </p>
+          </div>
+          <span id="direct-concept-badge" style="background: #FFF3D6; color: #0E5A60; border: 1px solid rgba(242,183,5,0.45); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800;">Prueba · $15 USD</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px;">
+          <div>
+            <label for="direct-concept" style="display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Concepto / Título:</label>
+            <select id="direct-concept" onchange="updateDirectShareLink()" style="width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0E5A60; font-weight: 700; box-sizing: border-box;">
+              <option value="trial" selected>Clase de Prueba (30 Min)</option>
+              <option value="andina">Suscripción Plan Andina (4 Clases / mes)</option>
+              <option value="cafetera">Suscripción Plan Cafetera (8 Clases / mes — Más Popular)</option>
+              <option value="caribena">Suscripción Plan Caribeña (12 Clases / mes — Inmersivo)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="direct-price" style="display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Precio Automático (USD):</label>
+            <input type="text" id="direct-price" readonly value="$15 USD (Pago único)" style="width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0E5A60; font-weight: 800; box-sizing: border-box;" />
+          </div>
+
+          <div>
+            <label for="direct-tutor" style="display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Tutora Asignada:</label>
+            <select id="direct-tutor" onchange="updateDirectShareLink()" style="width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-weight: 600; box-sizing: border-box;">
+              <option value="">Cualquier Tutora Disponible</option>
+              <option value="maria">María Izquierdo</option>
+              <option value="daniela">Daniela García</option>
+              <option value="valentina">Valentina Gómez</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="direct-details" style="display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Incluye (Automático):</label>
+            <input type="text" id="direct-details" readonly value="1 clase · 30 min · Agendado Google Meet" style="width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #2A9D8F; font-weight: 700; box-sizing: border-box;" />
+          </div>
+
+          <div>
+            <label for="direct-name" style="display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px;">Nombre Alumno (opcional):</label>
+            <input type="text" id="direct-name" placeholder="Ej: John Doe" oninput="updateDirectShareLink()" style="width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; box-sizing: border-box;" />
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; background: #F0FAF8; border-radius: 12px; padding: 12px; border: 1px solid rgba(42,157,143,0.28);">
+          <span style="font-size: 11px; color: #0E5A60; font-weight: 800; display: block; margin-bottom: 6px;">🎥 Enlace Oficial con Agendado Google Meet Listo:</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <input type="text" readonly id="direct-output-url" style="flex: 1; min-width: 220px; padding: 8px 12px; font-size: 12px; background: white; border-radius: 8px; border: 1px solid #cbd5e1; color: #0E5A60; font-weight: 600;" />
+            <button type="button" onclick="copyDirectShareLink(this)" style="background: #0E5A60; color: white; font-weight: 700; border: none; padding: 8px 16px; border-radius: 8px; font-size: 12px; cursor: pointer; white-space: nowrap;">
+              Copiar 📋
+            </button>
+            <a id="direct-preview-link" href="${ACADEMY_BOOKING_DOMAIN}/reservar.html" target="_blank" rel="noopener noreferrer" style="background: white; color: #0E5A60; border: 1px solid #0E5A60; font-weight: 700; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; display: inline-flex; align-items: center; white-space: nowrap;">
+              Abrir ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos compactos a Portales -->
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #eef2f7;">
+          <div style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px;">
+            Accesos Rápidos a Portales
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fafafa;">
+              <div style="min-width: 0;">
+                <div style="font-size: 12px; font-weight: 700; color: #0E5A60;">🎓 Portal de Estudiantes</div>
+                <input type="text" readonly id="portal-student-url" value="${ACADEMY_BOOKING_DOMAIN}/reservar.html?mode=member" style="width: 100%; border: none; background: transparent; font-size: 11px; color: #64748b; padding: 2px 0 0 0;" />
               </div>
-              <p style="margin: 0; font-size: 12px; color: #666;">${l.desc}</p>
-              
-              <div style="display: flex; gap: 8px; margin-top: 4px;">
-                <input type="text" readonly id="link-input-${idx}" value="${l.url}" style="flex: 1; padding: 8px 12px; font-size: 12px; background: white; border: 1px solid #ddd; border-radius: 8px; color: #333;" />
-                <button onclick="copyLinkByIndex(${idx})" style="background: #0E5A60; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;">
-                  Copiar 📋
-                </button>
-                <a href="${l.url}" target="_blank" style="background: white; border: 1px solid #0E5A60; color: #0E5A60; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap;">
-                  Abrir ↗
-                </a>
+              <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                <button type="button" onclick="copyUrlInput('portal-student-url', '¡Enlace del Portal de Estudiantes copiado!', this)" style="background: #0E5A60; color: white; border: none; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;">Copiar</button>
+                <a href="${ACADEMY_BOOKING_DOMAIN}/reservar.html?mode=member" target="_blank" rel="noopener noreferrer" style="background: white; border: 1px solid #0E5A60; color: #0E5A60; text-decoration: none; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700;">Abrir ↗</a>
               </div>
             </div>
-          `
-            )
-            .join('')}
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fafafa;">
+              <div style="min-width: 0;">
+                <div style="font-size: 12px; font-weight: 700; color: #0E5A60;">👩‍🏫 Portal Tutoras (PIN)</div>
+                <input type="text" readonly id="portal-tutor-url" value="${ACADEMY_BOOKING_DOMAIN}/tutor.html" style="width: 100%; border: none; background: transparent; font-size: 11px; color: #64748b; padding: 2px 0 0 0;" />
+              </div>
+              <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                <button type="button" onclick="copyUrlInput('portal-tutor-url', '¡Enlace del Portal de Tutoras copiado!', this)" style="background: #0E5A60; color: white; border: none; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer;">Copiar</button>
+                <a href="${ACADEMY_BOOKING_DOMAIN}/tutor.html" target="_blank" rel="noopener noreferrer" style="background: white; border: 1px solid #0E5A60; color: #0E5A60; text-decoration: none; padding: 6px 10px; border-radius: 7px; font-size: 11px; font-weight: 700;">Abrir ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -906,7 +945,8 @@ async function loadBookingsLinksView() {
     </div>
   `;
 
-  setTimeout(updateCustomGeneratedLink, 50);
+  updateCustomGeneratedLink();
+  updateDirectShareLink();
 }
 
 function updateCustomGeneratedLink() {
@@ -927,20 +967,58 @@ function updateCustomGeneratedLink() {
   if (prevEl) prevEl.href = url;
 }
 
-function copyGeneratedCustomLink() {
-  const inputEl = document.getElementById('gen-output-url');
-  if (!inputEl) return;
-  inputEl.select();
-  navigator.clipboard.writeText(inputEl.value);
-  alert('¡Enlace con tarifa personalizada copiado al portapapeles!\n' + inputEl.value);
+function updateDirectShareLink() {
+  const conceptKey = document.getElementById('direct-concept')?.value || 'trial';
+  const preset = DIRECT_PLAN_PRESETS[conceptKey] || DIRECT_PLAN_PRESETS.trial;
+  const tutor = document.getElementById('direct-tutor')?.value || '';
+  const rawName = document.getElementById('direct-name')?.value.trim() || '';
+
+  const priceEl = document.getElementById('direct-price');
+  const detailsEl = document.getElementById('direct-details');
+  const badgeEl = document.getElementById('direct-concept-badge');
+  if (priceEl) priceEl.value = preset.priceText;
+  if (detailsEl) detailsEl.value = preset.classesText;
+  if (badgeEl) badgeEl.textContent = preset.badge;
+
+  const queryParts = [];
+  if (preset.planParam) queryParts.push(`plan=${encodeURIComponent(preset.planParam)}`);
+  if (tutor) queryParts.push(`tutor=${encodeURIComponent(tutor)}`);
+  if (rawName) queryParts.push(`name=${encodeURIComponent(rawName)}`);
+
+  const url = queryParts.length
+    ? `${ACADEMY_BOOKING_DOMAIN}/reservar.html?${queryParts.join('&')}`
+    : `${ACADEMY_BOOKING_DOMAIN}/reservar.html`;
+
+  const inputEl = document.getElementById('direct-output-url');
+  const prevEl = document.getElementById('direct-preview-link');
+  if (inputEl) inputEl.value = url;
+  if (prevEl) prevEl.href = url;
 }
 
-function copyLinkByIndex(idx) {
-  const input = document.getElementById(`link-input-${idx}`);
-  if (!input) return;
-  input.select();
-  navigator.clipboard.writeText(input.value);
-  alert('¡Enlace copiado al portapapeles!\n' + input.value);
+async function copyUrlInput(inputId, alertTitle, btnEl) {
+  const inputEl = document.getElementById(inputId);
+  if (!inputEl) return;
+  inputEl.select();
+  inputEl.setSelectionRange(0, 99999);
+  try {
+    await navigator.clipboard.writeText(inputEl.value);
+  } catch (err) {
+    document.execCommand('copy');
+  }
+  if (btnEl) {
+    const orig = btnEl.innerText;
+    btnEl.innerText = '✓ ¡Copiado!';
+    setTimeout(() => { btnEl.innerText = orig; }, 1800);
+  }
+  alert(`${alertTitle}\n${inputEl.value}`);
+}
+
+function copyGeneratedCustomLink() {
+  copyUrlInput('gen-output-url', '¡Enlace con tarifa personalizada copiado al portapapeles!');
+}
+
+function copyDirectShareLink(btnEl) {
+  copyUrlInput('direct-output-url', '¡Enlace directo copiado al portapapeles!', btnEl);
 }
 
 function copyEmbedIframe() {
