@@ -137,10 +137,13 @@ function renderTutorProfile(tutor) {
   if (gcalBtn) {
     gcalBtn.href = googleAuthUrl;
     if (tutor.has_gcal_connected) {
-      gcalBtn.innerHTML = '<span>✓ Google Calendar Sincronizado (Reconectar)</span>';
-      gcalBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition flex items-center space-x-1.5 shadow-sm';
+      gcalBtn.innerHTML = '<span>✓ Google Calendar Sincronizado · Reconectar</span>';
+      gcalBtn.className = 'btn-gcal-sync';
+      gcalBtn.style.cssText = 'background: rgba(255,255,255,0.16); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.5); text-decoration: none; padding: 9px 15px; border-radius: 12px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer;';
     } else {
       gcalBtn.innerHTML = '<span>🗓️ Conectar mi Google Calendar</span>';
+      gcalBtn.className = 'btn-gcal-sync';
+      gcalBtn.style.cssText = '';
     }
   }
 }
