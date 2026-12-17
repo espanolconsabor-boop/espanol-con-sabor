@@ -513,7 +513,7 @@ async function loadSiteContent() {
     footerCreditsEl.textContent = v.footer_credits;
   }
 
-  // Términos y Condiciones (PDF subido en Admin o Modal Legal integrado)
+  // Términos y Condiciones (PDF subido en Admin o página oficial /terms.html)
   const termsLink = document.getElementById('footer-terms-link');
   if (termsLink) {
     if (v.terms_pdf_url && v.terms_pdf_url.trim()) {
@@ -521,12 +521,9 @@ async function loadSiteContent() {
       termsLink.target = '_blank';
       termsLink.onclick = null;
     } else {
-      termsLink.href = '#terms';
+      termsLink.href = '/terms.html';
       termsLink.removeAttribute('target');
-      termsLink.onclick = (e) => {
-        e.preventDefault();
-        openTermsModal();
-      };
+      termsLink.onclick = null;
     }
   }
 

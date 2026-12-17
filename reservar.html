@@ -1648,6 +1648,7 @@
 
     // MEMBER & RECURRING SUBSCRIPTION ENGINE
     let isMemberFlow = false;
+    let isCustomRateLink = false;
     let activeSubscription = null;
     let activeSubscriptionId = null;
     let currentPlanKey = '';
@@ -2434,6 +2435,7 @@
       const classesParam = parseInt(urlParams.get('classes') || '0');
       const modeParam = (urlParams.get('mode') || '').toLowerCase();
       const planParam = (urlParams.get('plan') || '').toLowerCase();
+      isCustomRateLink = !planParam && !!(priceParam || classesParam >= 1 || (durationParam && parseInt(durationParam) !== 30));
 
       // Detect Subscription Plans
       if (planParam === 'andina') {
@@ -2522,13 +2524,25 @@
         return;
       }
 
+      // Ensure clean non-member UI state when starting a fresh Trial, Plan, or Custom Rate Link
+      isMemberFlow = false;
+      assignedTutorLocked = false;
+      activeSubscription = null;
+      activeSubscriptionId = null;
+      memberUpcomingBookings = [];
+      const lbHide = document.getElementById('locked-tutor-banner');
+      if (lbHide) lbHide.classList.add('hidden');
+
       if (urlParams.get('status') === 'declined') {
         applyDeclinedMembership(null, emailParam || '');
       }
 
       // Configure UI based on flow
       if (isSubscriptionFlow) {
-        document.getElementById('banner-title').innerText = `${customTitle}`;
+        const displayBannerTitle = (!planParam && customPrice > 0)
+          ? `${customTitle} — $${customPrice} USD (${totalPlanClasses} Classes)`
+          : `${customTitle}`;
+        document.getElementById('banner-title').innerText = displayBannerTitle;
         document.getElementById('banner-sub').innerText = `${totalPlanClasses} private 50-minute lessons with your native Colombian teacher. Pick your tutor, enter your details, complete checkout, and schedule all ${totalPlanClasses} classes right away.`;
 
         // Update Stepper Bar labels
@@ -2561,7 +2575,11 @@
           meetLink: ''
         }));
       } else {
-        // Standard Trial Flow
+        // Standard Trial Flow or Single Custom Class Link
+        if (isCustomRateLink) {
+          document.getElementById('banner-title').innerText = `${customTitle} — $${customPrice} USD (${customDuration} Min)`;
+          document.getElementById('banner-sub').innerText = `${customDuration} minutes · Personalized 1-on-1 Spanish lesson with your Colombian teacher.`;
+        }
         document.getElementById('session-duration-text').innerText = `${customDuration} minutes`;
         document.getElementById('summary-title').innerText = customTitle;
         document.getElementById('summary-price').innerText = `$${customPrice}`;
@@ -3344,7 +3362,7 @@
                   class_number: `${i + 1} de ${totalPlanClasses}`,
                   paypal_order_id: paidPaypalOrderId
                 },
-                paymentType: (isMemberFlow && activeSubscriptionId) ? 'subscription_credit' : 'single_session',
+                paymentType: activeSubscriptionId ? 'subscription_credit' : 'single_session',
                 subscriptionId: activeSubscriptionId || undefined,
                 paypalOrderId: paidPaypalOrderId || undefined,
                 isPaid: true,
@@ -3532,7 +3550,7 @@
               if (data && data.subscriptionID) {
                 paidPaypalOrderId = data.subscriptionID;
                 try {
-                  await supabaseClient.rpc('record_paypal_subscription', {
+                  const recSubRes = await supabaseClient.rpc('record_paypal_subscription', {
                     p_paypal_subscription_id: data.subscriptionID,
                     p_paypal_plan_id: PAYPAL_PLAN_IDS[currentPlanKey] || currentPlanKey,
                     p_student_email: email,
@@ -3541,6 +3559,9 @@
                     p_credits: totalPlanClasses,
                     p_assigned_tutor_id: tutorId
                   });
+                  if (recSubRes && recSubRes.data && recSubRes.data.subscription_id) {
+                    activeSubscriptionId = recSubRes.data.subscription_id;
+                  }
                   // Automatically send Welcome & Subscription Guide Email (non-blocking)
                   fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/send-subscription-welcome', {
                     method: 'POST',
@@ -3559,15 +3580,45 @@
               } else if (actions && actions.order) {
                 const orderData = await actions.order.capture();
                 paidPaypalOrderId = orderData.id;
+                // If student purchased a multi-class Custom Rate Link package, register them for Student Portal & send welcome email
+                if (isSubscriptionFlow && totalPlanClasses > 1) {
+                  try {
+                    const recOrderRes = await supabaseClient.rpc('record_paypal_subscription', {
+                      p_paypal_subscription_id: `ORDER-${orderData.id}`,
+                      p_paypal_plan_id: `custom_${totalPlanClasses}`,
+                      p_student_email: email,
+                      p_student_name: name,
+                      p_plan_name: customTitle,
+                      p_credits: totalPlanClasses,
+                      p_assigned_tutor_id: tutorId
+                    });
+                    if (recOrderRes && recOrderRes.data && recOrderRes.data.subscription_id) {
+                      activeSubscriptionId = recOrderRes.data.subscription_id;
+                    }
+                    fetch('https://xpmyayjtowdhrjdbezas.supabase.co/functions/v1/send-subscription-welcome', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        studentName: name,
+                        studentEmail: email,
+                        planName: customTitle,
+                        classesCount: totalPlanClasses,
+                        tutorName: TUTOR_NAMES[selectedTutor] || 'María Izquierdo'
+                      })
+                    }).catch(e => console.warn('Custom package welcome email skipped:', e));
+                  } catch (e) {
+                    console.warn('Custom package subscription record error:', e);
+                  }
+                }
               }
 
               if (isSubscriptionFlow) {
-                // Subscription Flow: Payment captured! Advance to Date & Time to schedule all classes
+                // Subscription / Custom Package Flow: Payment captured! Advance to Date & Time to schedule all classes
                 goToFlowStep(4);
                 initMultiClassScheduler();
                 fetchLiveAvailability(true);
               } else {
-                // Trial Class Flow: Single session booking (uses exact ISO timestamp from get-availability)
+                // Trial Class or Single Custom Class Flow (uses exact ISO timestamp from get-availability)
                 const timeRange = (selectedSlotStartIso && selectedSlotEndIso)
                   ? { startTime: selectedSlotStartIso, endTime: selectedSlotEndIso }
                   : getBookingTimeRange(selectedDate, selectedTimeSlot, customDuration);
@@ -3576,7 +3627,7 @@
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
-                    bookingLinkId: 'b1111111-1111-1111-1111-111111111111',
+                    bookingLinkId: isCustomRateLink ? 'b2222222-2222-2222-2222-222222222222' : 'b1111111-1111-1111-1111-111111111111',
                     tutorId: effectiveTutorId,
                     studentName: name,
                     studentEmail: email,
