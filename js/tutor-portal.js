@@ -214,38 +214,95 @@ function renderTutorClasses(bookings) {
     .join('');
 }
 
+function buildTimeSlotRowHtml(dayNum, startVal, endVal, canRemove) {
+  return `
+    <div class="time-slot-row" data-day="${dayNum}">
+      <div class="time-field-group">
+        <span class="time-field-label">Desde</span>
+        <input type="time" class="tutor-time-input start-time-input" value="${startVal}" />
+      </div>
+      <span class="time-sep">—</span>
+      <div class="time-field-group">
+        <span class="time-field-label">Hasta</span>
+        <input type="time" class="tutor-time-input end-time-input" value="${endVal}" />
+      </div>
+      ${canRemove
+        ? `<button type="button" class="btn-remove-slot" onclick="removeScheduleSlot(this, ${dayNum})" title="Eliminar franja">✕</button>`
+        : `<span style="width:30px; flex-shrink:0;"></span>`
+      }
+    </div>
+  `;
+}
+
+function updateDayBadgeCount(dayNum) {
+  const card = document.querySelector(`.rule-card[data-day="${dayNum}"]`);
+  if (!card) return;
+  const chk = card.querySelector('.day-available-chk');
+  const rows = card.querySelectorAll('.time-slot-row');
+  const badge = card.querySelector('.rule-day-count');
+  const isOn = chk ? chk.checked : false;
+  card.classList.toggle('is-enabled', isOn);
+  if (badge) {
+    badge.innerText = !isOn
+      ? 'No disponible'
+      : rows.length === 1
+        ? '1 franja'
+        : `${rows.length} franjas`;
+  }
+}
+
 function renderTutorSchedule(rules) {
   const container = document.getElementById('schedule-rules');
   if (!container) return;
 
-  const weekDays = [1, 2, 3, 4, 5, 6]; // Lun a Sáb
+  const weekDays = [1, 2, 3, 4, 5, 6, 0]; // Lunes a Domingo
 
   container.innerHTML = weekDays
     .map((dayNum) => {
-      const dayRule = rules?.find((r) => r.day_of_week === dayNum);
-      const isAvailable = dayRule ? dayRule.is_available : dayNum <= 5;
-      const start = dayRule ? dayRule.start_time.slice(0, 5) : '09:00';
-      const end = dayRule ? dayRule.end_time.slice(0, 5) : '18:00';
+      const dayRules = (rules || [])
+        .filter((r) => r.day_of_week === dayNum && r.is_available !== false && r.is_active !== false)
+        .sort((a, b) => String(a.start_time || '').localeCompare(String(b.start_time || '')));
+
+      const isAvailable = dayRules.length > 0;
+      const slotsToRender = isAvailable
+        ? dayRules.map((r) => ({
+            start: String(r.start_time || '09:00').slice(0, 5),
+            end: String(r.end_time || '13:00').slice(0, 5),
+          }))
+        : [{ start: '09:00', end: '13:00' }];
+
+      const slotsHtml = slotsToRender
+        .map((s, idx) => buildTimeSlotRowHtml(dayNum, s.start, s.end, idx > 0))
+        .join('');
+
+      const countLabel = !isAvailable
+        ? 'No disponible'
+        : slotsToRender.length === 1
+          ? '1 franja'
+          : `${slotsToRender.length} franjas`;
 
       return `
-        <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50/50 space-y-2 rule-card" data-day="${dayNum}">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-sm text-[#0E5A60]">${daysNames[dayNum]}</span>
-            <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" class="sr-only peer day-available-chk" ${isAvailable ? 'checked' : ''} onchange="toggleDayStatus(${dayNum}, this.checked)">
-              <div class="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2A9D8F]"></div>
+        <div class="rule-card ${isAvailable ? 'is-enabled' : ''}" data-day="${dayNum}">
+          <div class="rule-card-header">
+            <div class="rule-day-title-wrap">
+              <span class="rule-day-title">${daysNames[dayNum]}</span>
+              <span class="rule-day-count">${countLabel}</span>
+            </div>
+            <label class="tutor-switch" title="Activar o desactivar ${daysNames[dayNum]}">
+              <input type="checkbox" class="day-available-chk" ${isAvailable ? 'checked' : ''} onchange="toggleDayStatus(${dayNum}, this.checked)" />
+              <span class="tutor-switch-slider"></span>
             </label>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 text-xs pt-1 ${isAvailable ? '' : 'opacity-40 pointer-events-none'}" id="inputs-day-${dayNum}">
-            <div>
-              <span class="text-gray-400 block text-[10px]">Desde</span>
-              <input type="time" class="start-time-input w-full p-1.5 border border-gray-200 rounded-lg bg-white" value="${start}">
-            </div>
-            <div>
-              <span class="text-gray-400 block text-[10px]">Hasta</span>
-              <input type="time" class="end-time-input w-full p-1.5 border border-gray-200 rounded-lg bg-white" value="${end}">
-            </div>
+          <div class="day-slots-list ${isAvailable ? '' : 'is-disabled'}" id="inputs-day-${dayNum}">
+            ${slotsHtml}
+          </div>
+
+          <div class="rule-card-footer">
+            <button type="button" class="btn-add-slot" onclick="addScheduleSlot(${dayNum})">
+              <span>+</span>
+              <span>Agregar franja</span>
+            </button>
           </div>
         </div>
       `;
@@ -256,29 +313,81 @@ function renderTutorSchedule(rules) {
 function toggleDayStatus(dayNum, isChecked) {
   const inputs = document.getElementById(`inputs-day-${dayNum}`);
   if (inputs) {
-    inputs.classList.toggle('opacity-40', !isChecked);
-    inputs.classList.toggle('pointer-events-none', !isChecked);
+    inputs.classList.toggle('is-disabled', !isChecked);
   }
+  updateDayBadgeCount(dayNum);
+}
+
+function addScheduleSlot(dayNum) {
+  const list = document.getElementById(`inputs-day-${dayNum}`);
+  if (!list) return;
+
+  // Smart default: suggest 1 hour after the previous slot's end (e.g. lunch break)
+  let nextStart = '14:00';
+  let nextEnd = '18:00';
+  const rows = list.querySelectorAll('.time-slot-row');
+  if (rows.length > 0) {
+    const lastEnd = rows[rows.length - 1].querySelector('.end-time-input')?.value || '12:00';
+    const [hStr, mStr] = lastEnd.split(':');
+    const endH = parseInt(hStr, 10);
+    if (!isNaN(endH)) {
+      const sH = Math.min(20, endH + 1);
+      const eH = Math.min(22, sH + 4);
+      nextStart = `${String(sH).padStart(2, '0')}:${mStr || '00'}`;
+      nextEnd = `${String(eH).padStart(2, '0')}:${mStr || '00'}`;
+    }
+  }
+
+  list.insertAdjacentHTML('beforeend', buildTimeSlotRowHtml(dayNum, nextStart, nextEnd, true));
+  updateDayBadgeCount(dayNum);
+}
+
+function removeScheduleSlot(btnEl, dayNum) {
+  const row = btnEl.closest('.time-slot-row');
+  if (row) row.remove();
+  updateDayBadgeCount(dayNum);
 }
 
 async function saveScheduleChanges() {
   const cards = document.querySelectorAll('.rule-card');
   const rulesToSave = [];
+  let validationError = '';
 
   cards.forEach((card) => {
-    const day = parseInt(card.getAttribute('data-day'));
-    const isAvailable = card.querySelector('.day-available-chk').checked;
-    const start = card.querySelector('.start-time-input').value;
-    const end = card.querySelector('.end-time-input').value;
+    const day = parseInt(card.getAttribute('data-day'), 10);
+    const isAvailable = card.querySelector('.day-available-chk')?.checked;
+    if (!isAvailable) return;
 
-    rulesToSave.push({
-      tutor_id: currentTutorId,
-      day_of_week: day,
-      is_available: isAvailable,
-      start_time: start + ':00',
-      end_time: end + ':00',
+    const rows = card.querySelectorAll('.time-slot-row');
+    rows.forEach((row) => {
+      const start = row.querySelector('.start-time-input')?.value || '';
+      const end = row.querySelector('.end-time-input')?.value || '';
+      if (!start || !end) return;
+      if (start >= end) {
+        validationError = `En ${daysNames[day]}, la hora "Hasta" (${end}) debe ser posterior a "Desde" (${start}).`;
+        return;
+      }
+      rulesToSave.push({
+        tutor_id: currentTutorId,
+        day_of_week: day,
+        is_available: true,
+        start_time: start + ':00',
+        end_time: end + ':00',
+      });
     });
   });
+
+  if (validationError) {
+    alert('⚠️ ' + validationError);
+    return;
+  }
+
+  const saveBtn = document.querySelector('.btn-save-schedule');
+  const origLabel = saveBtn ? saveBtn.innerText : 'Guardar Cambios ✓';
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.innerText = 'Guardando...';
+  }
 
   try {
     const { data: res, error } = await supabaseClient.rpc('save_tutor_schedule', {
@@ -290,8 +399,19 @@ async function saveScheduleChanges() {
     if (error) throw error;
     if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudieron guardar los horarios.');
 
-    alert('¡Tus horarios de disponibilidad han sido guardados con éxito!');
+    if (saveBtn) {
+      saveBtn.innerText = '¡Guardado ✓!';
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtn.innerText = origLabel;
+      }, 1800);
+    }
+    alert('¡Tus franjas horarias de disponibilidad han sido guardadas con éxito!');
   } catch (err) {
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.innerText = origLabel;
+    }
     alert('Error al guardar horarios: ' + err.message);
   }
 }

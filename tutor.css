@@ -575,15 +575,237 @@ body {
 
 .schedule-days-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
 
 .rule-card {
-  padding: 16px;
-  border-radius: 18px;
-  border: 1.5px solid #e2e8f0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
   background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.rule-card.is-enabled {
+  border-color: rgba(42, 157, 143, 0.55);
+  background: #FFFFFF;
+}
+
+.rule-card:not(.is-enabled) {
+  opacity: 0.72;
+}
+
+.rule-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rule-day-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rule-day-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0E5A60;
+}
+
+.rule-day-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #2A9D8F;
+  background: #F0FAF8;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.rule-card:not(.is-enabled) .rule-day-count {
+  color: #94a3b8;
+  background: #f1f5f9;
+}
+
+/* Brand Toggle Switch (Replaces raw browser blue checkbox) */
+.tutor-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.tutor-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.tutor-switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: #cbd5e1;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.tutor-switch-slider::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  top: 3px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.tutor-switch input:checked + .tutor-switch-slider {
+  background-color: #2A9D8F;
+}
+
+.tutor-switch input:checked + .tutor-switch-slider::before {
+  transform: translateX(18px);
+}
+
+.tutor-switch input:focus-visible + .tutor-switch-slider {
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.25);
+}
+
+/* Time Slots Container & Brand-Styled Inputs */
+.day-slots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.day-slots-list.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.time-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.time-field-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.time-field-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.tutor-time-input {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #0E5A60;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tutor-time-input:focus {
+  border-color: #2A9D8F;
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.16);
+}
+
+.time-sep {
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 14px;
+  flex-shrink: 0;
+}
+
+.btn-remove-slot {
+  width: 30px;
+  height: 30px;
+  margin-top: 14px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #FFFFFF;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.btn-remove-slot:hover {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.rule-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
+}
+
+.btn-add-slot {
+  background: #FFF3D6;
+  color: #0E5A60;
+  border: 1px solid #F2C94C;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-add-slot:hover {
+  background: #F2B705;
+  border-color: #F2B705;
+  color: #0E5A60;
+}
+
+.rule-card:not(.is-enabled) .btn-add-slot {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .schedule-days-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* ===================================================
