@@ -307,11 +307,6 @@ function switchTab(tab) {
   classesView.classList.toggle('hidden', !isClasses);
   scheduleView.classList.toggle('hidden', isClasses);
 
-  if (isClasses) {
-    tabBtnClasses.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0E5A60] text-white shadow-xs';
-    tabBtnSchedule.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50';
-  } else {
-    tabBtnClasses.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50';
-    tabBtnSchedule.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-[#0E5A60] text-white shadow-xs';
-  }
+  if (tabBtnClasses) tabBtnClasses.classList.toggle('active', isClasses);
+  if (tabBtnSchedule) tabBtnSchedule.classList.toggle('active', !isClasses);
 }
