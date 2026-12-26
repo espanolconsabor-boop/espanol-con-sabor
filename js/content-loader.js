@@ -45,7 +45,7 @@ window._staticBlogPosts = [
 
 function extractYouTubeId(url) {
   if (!url) return null;
-  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([\w-]{11})/);
   return match ? match[1] : null;
 }
 
@@ -120,7 +120,7 @@ async function loadTeachers() {
         photo_url: tutor.avatar_url || tutor.home_avatar_url || t.photo_url || t.home_avatar_url || 'images/founder_avatar.jpg',
         headline: tutor.headline || t.bio || 'Native Spanish Instructor',
         bio: tutor.bio || t.bio || 'Especialista en conversación y cultura colombiana con enfoque práctico y personalizado.',
-        video_url: tutor.video_url || t.video_url || null,
+        video_url: t.video_url || tutor.video_url || null,
         rating: tutor.rating ?? ratingsMap[t.id] ?? t.rating ?? 5.0
       };
     });
@@ -193,14 +193,14 @@ async function loadTeachers() {
       const ytId = extractYouTubeId(t.video_url);
       const bookHref = slug ? `reservar.html?tutor=${slug}` : `reservar.html`;
 
-      const isDirectVideo = t.video_url && /\.(mp4|webm|mov)(\?|$)/i.test(t.video_url);
+      const isDirectVideo = t.video_url && (/\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(t.video_url) || t.video_url.includes('/teachers/videos/'));
       const videoMarkup = ytId ? `
         <div class="about-video-embed">
           <iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="Intro video: ${t.name}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       ` : isDirectVideo ? `
         <div class="about-video-embed">
-          <video controls preload="metadata" poster="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+          <video controls playsinline preload="metadata" poster="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:16px;background:#000;">
             <source src="${t.video_url}" />
           </video>
         </div>
