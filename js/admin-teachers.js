@@ -84,8 +84,6 @@ async function refreshTeacherList() {
 function showTeacherForm(teacher = null) {
   const currentRating = teacher ? (teacher._rating ?? teacher.rating ?? '5.0') : '5.0';
   const existingVideoUrl = (teacher?.video_url || '').trim();
-  const initialMode = isUploadedDirectVideoUrl(existingVideoUrl) ? 'upload' : 'youtube';
-  let videoMode = initialMode;
   let clearExistingVideo = false;
 
   const wrapper = document.getElementById('teacher-form-wrapper');
@@ -96,30 +94,29 @@ function showTeacherForm(teacher = null) {
       <label class="admin-form-label">Calificación de tutor (0.0 a 5.0)</label>
       <input type="number" id="t-rating" step="0.1" min="0" max="5" placeholder="5.0" value="${currentRating}" required />
 
-      <!-- VIDEO DE PRESENTACIÓN PARA ABOUT US (YOUTUBE O ARCHIVO SUBIDO) -->
+      <!-- VIDEO DE PRESENTACIÓN PARA ABOUT US (YOUTUBE + SUBIR DESDE COMPUTADOR SIEMPRE VISIBLES) -->
       <div style="background:#FDF8EC; border:1px solid rgba(42,157,143,0.35); border-radius:14px; padding:14px; margin:6px 0;">
         <label class="admin-form-label" style="margin-top:0; color:#0E5A60; font-weight:800;">🎬 Video de Presentación (Sección About Us)</label>
-        <p style="font-size:12px; color:#52606D; margin:2px 0 10px;">
-          Elige si prefieres pegar un enlace de YouTube o subir un archivo de video directamente desde tu computador o celular.
+        <p style="font-size:12px; color:#52606D; margin:2px 0 12px;">
+          Puedes usar cualquiera de las dos opciones: pegar un link de YouTube <strong>o</strong> subir el video directamente desde tu computador.
         </p>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button type="button" id="btn-vmode-youtube" style="flex:1; min-width:150px; padding:9px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #0E5A60;">
-            🔗 Link de YouTube
-          </button>
-          <button type="button" id="btn-vmode-upload" style="flex:1; min-width:150px; padding:9px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid #0E5A60;">
-            📁 Subir Video (MP4 / MOV)
-          </button>
-        </div>
-
-        <div id="vpanel-youtube">
+        <div style="margin-bottom:10px;">
+          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60;">🔗 Opción 1: Pegar link de YouTube</label>
           <input type="url" id="t-video" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/... o YouTube Short" value="${isYouTubeVideoUrl(existingVideoUrl) ? existingVideoUrl : ''}" style="margin-bottom:4px;" />
           <span style="font-size:11px; color:#64748b; display:block;">Acepta enlaces normales de YouTube, youtu.be y YouTube Shorts.</span>
         </div>
 
-        <div id="vpanel-upload" style="display:none;">
-          <input type="file" id="t-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" />
-          <span style="font-size:11px; color:#64748b; display:block; margin-top:4px;">Formatos: MP4, MOV o WebM (máx. 50 MB). Ideal: video corto de 30 a 60 segundos.</span>
+        <div style="display:flex; align-items:center; gap:10px; margin:12px 0; color:#64748b; font-size:11px; font-weight:700; text-transform:uppercase;">
+          <span style="flex:1; height:1px; background:rgba(14,90,96,0.15);"></span>
+          <span>o</span>
+          <span style="flex:1; height:1px; background:rgba(14,90,96,0.15);"></span>
+        </div>
+
+        <div>
+          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60;">📁 Opción 2: Subir video desde tu computador (MP4 / MOV / WebM)</label>
+          <input type="file" id="t-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" style="background:#FFFFFF; padding:8px; border-radius:10px; border:1px dashed #2A9D8F; width:100%; box-sizing:border-box;" />
+          <span style="font-size:11px; color:#64748b; display:block; margin-top:4px;">Máx. 50 MB. Si seleccionas un archivo aquí, se sube directo a tu página y reemplaza el link de YouTube.</span>
         </div>
 
         <div id="t-video-current-box" style="${existingVideoUrl ? '' : 'display:none;'} margin-top:12px; padding-top:10px; border-top:1px solid rgba(14,90,96,0.12);">
@@ -153,30 +150,6 @@ function showTeacherForm(teacher = null) {
       </div>
     </form>
   `;
-
-  const btnYT = document.getElementById('btn-vmode-youtube');
-  const btnUp = document.getElementById('btn-vmode-upload');
-  const panelYT = document.getElementById('vpanel-youtube');
-  const panelUp = document.getElementById('vpanel-upload');
-
-  function applyVideoModeUI(mode) {
-    videoMode = mode;
-    const isYT = mode === 'youtube';
-    panelYT.style.display = isYT ? 'block' : 'none';
-    panelUp.style.display = isYT ? 'none' : 'block';
-
-    btnYT.style.background = isYT ? '#0E5A60' : '#FFFFFF';
-    btnYT.style.color = isYT ? '#FFFFFF' : '#0E5A60';
-    btnYT.style.borderColor = isYT ? '#0E5A60' : '#CBD5E1';
-
-    btnUp.style.background = !isYT ? '#0E5A60' : '#FFFFFF';
-    btnUp.style.color = !isYT ? '#FFFFFF' : '#0E5A60';
-    btnUp.style.borderColor = !isYT ? '#0E5A60' : '#CBD5E1';
-  }
-
-  btnYT.addEventListener('click', () => applyVideoModeUI('youtube'));
-  btnUp.addEventListener('click', () => applyVideoModeUI('upload'));
-  applyVideoModeUI(initialMode);
 
   const removeBtn = document.getElementById('btn-remove-video');
   if (removeBtn) {
@@ -217,38 +190,35 @@ function showTeacherForm(teacher = null) {
       let home_avatar_url = teacher?.home_avatar_url || null;
       let video_url = clearExistingVideo ? null : (existingVideoUrl || null);
 
-      if (videoMode === 'youtube') {
-        if (ytUrlVal) {
-          video_url = ytUrlVal;
-        } else if (clearExistingVideo || isYouTubeVideoUrl(existingVideoUrl)) {
-          video_url = null;
+      // Prioridad 1: Si seleccionó un archivo local desde su computador, subirlo a Supabase Storage
+      if (videoFileInput && videoFileInput.files[0]) {
+        const vFile = videoFileInput.files[0];
+        const maxBytes = 50 * 1024 * 1024;
+        if (vFile.size > maxBytes) {
+          alert('El video supera los 50 MB. Comprímelo un poco o súbelo a YouTube (puede ser "No listado") y pega el enlace.');
+          return;
         }
-      } else if (videoMode === 'upload') {
-        if (videoFileInput && videoFileInput.files[0]) {
-          const vFile = videoFileInput.files[0];
-          const maxBytes = 50 * 1024 * 1024;
-          if (vFile.size > maxBytes) {
-            alert('El video supera los 50 MB. Comprímelo un poco o súbelo a YouTube (puede ser "No listado") y pega el enlace.');
-            return;
-          }
-          if (submitBtn) submitBtn.innerText = 'Subiendo video... ⏳';
-          const safeFileName = vFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-          const storagePath = `teachers/videos/${Date.now()}_${safeFileName}`;
-          const { error: videoUploadErr } = await supabaseClient.storage
-            .from('photos')
-            .upload(storagePath, vFile, {
-              contentType: vFile.type || 'video/mp4',
-              upsert: true
-            });
-          if (videoUploadErr) {
-            alert('Error subiendo video: ' + videoUploadErr.message);
-            return;
-          }
-          const { data: vUrlData } = supabaseClient.storage.from('photos').getPublicUrl(storagePath);
-          video_url = vUrlData.publicUrl;
-        } else if (clearExistingVideo) {
-          video_url = null;
+        if (submitBtn) submitBtn.innerText = 'Subiendo video... ⏳';
+        const safeFileName = vFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `teachers/videos/${Date.now()}_${safeFileName}`;
+        const { error: videoUploadErr } = await supabaseClient.storage
+          .from('photos')
+          .upload(storagePath, vFile, {
+            contentType: vFile.type || 'video/mp4',
+            upsert: true
+          });
+        if (videoUploadErr) {
+          alert('Error subiendo video: ' + videoUploadErr.message);
+          return;
         }
+        const { data: vUrlData } = supabaseClient.storage.from('photos').getPublicUrl(storagePath);
+        video_url = vUrlData.publicUrl;
+      } else if (ytUrlVal) {
+        // Prioridad 2: Si pegó un link de YouTube
+        video_url = ytUrlVal;
+      } else if (clearExistingVideo || isYouTubeVideoUrl(existingVideoUrl)) {
+        // Si borró el enlace o dio clic en Quitar video
+        video_url = null;
       }
 
       if (fileInput.files[0]) {
