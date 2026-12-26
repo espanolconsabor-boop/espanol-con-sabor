@@ -34,10 +34,11 @@ async function renderTeachers(content) {
 
 async function refreshTeacherList() {
   const list = document.getElementById('teacher-list');
-  const [teachersRes, tutorsRes, ratingsRes] = await Promise.all([
+  const [teachersRes, tutorsRes, ratingsRes, badgesRes] = await Promise.all([
     supabaseClient.from('teachers').select('*').order('display_order'),
     supabaseClient.from('tutors').select('*').order('name'),
-    supabaseClient.from('site_content').select('*').like('key', 'teacher_rating_%')
+    supabaseClient.from('site_content').select('*').like('key', 'teacher_rating_%'),
+    supabaseClient.from('site_content').select('*').like('key', 'teacher_badges_%')
   ]);
 
   if (teachersRes.error && tutorsRes.error) {
@@ -51,6 +52,10 @@ async function refreshTeacherList() {
   const ratingsMap = {};
   (ratingsRes.data || []).forEach(r => {
     ratingsMap[r.key.replace('teacher_rating_', '')] = r.value;
+  });
+  const badgesMap = {};
+  (badgesRes.data || []).forEach(b => {
+    badgesMap[b.key.replace('teacher_badges_', '')] = b.value;
   });
 
   // Unificar registros de 'teachers' con su correspondiente en 'tutors'
@@ -73,10 +78,10 @@ async function refreshTeacherList() {
       has_gcal: !!(tutor?.google_refresh_token_vault && tutor.google_refresh_token_vault.trim()),
       is_active: tutor ? tutor.is_active !== false : true,
       rating: parseFloat(tutor?.rating ?? ratingsMap[t.id] ?? t.rating ?? 5.0).toFixed(1),
+      badges: badgesMap[t.id] || '✅ Native Speaker, ☕ Culture Coach, ⭐ Top Rated',
       headline: tutor?.headline || '',
       bio: tutor?.bio || t.bio || '',
-      photo_url: t.photo_url || tutor?.avatar_url || '',
-      home_avatar_url: t.home_avatar_url || tutor?.home_avatar_url || '',
+      photo_url: t.photo_url || tutor?.avatar_url || t.home_avatar_url || '',
       video_url: t.video_url || tutor?.video_url || '',
       display_order: t.display_order ?? 0
     };
@@ -95,10 +100,10 @@ async function refreshTeacherList() {
       has_gcal: !!(tu.google_refresh_token_vault && tu.google_refresh_token_vault.trim()),
       is_active: tu.is_active !== false,
       rating: parseFloat(tu.rating ?? 5.0).toFixed(1),
+      badges: '✅ Native Speaker, ☕ Culture Coach, ⭐ Top Rated',
       headline: tu.headline || '',
       bio: tu.bio || '',
-      photo_url: tu.avatar_url || '',
-      home_avatar_url: tu.home_avatar_url || '',
+      photo_url: tu.avatar_url || tu.home_avatar_url || '',
       video_url: tu.video_url || '',
       display_order: 99
     });
@@ -215,14 +220,14 @@ function showTeacherForm(item = null) {
       </div>
 
       <!-- VIDEO DE PRESENTACIÓN PARA ABOUT US (YOUTUBE + SUBIR DESDE COMPUTADOR SIEMPRE VISIBLES) -->
-      <div style="background:#FDF8EC; border:1px solid rgba(42,157,143,0.35); border-radius:14px; padding:14px; margin:8px 0;">
-        <label class="admin-form-label" style="margin-top:0; color:#0E5A60; font-weight:800;">🎬 Video de Presentación (Sección About Us)</label>
+      <div style="background:#FDF8EC; border:1px solid rgba(42,157,143,0.35); border-radius:14px; padding:14px; margin:8px 0; color:#0E5A60;">
+        <label class="admin-form-label" style="margin-top:0; color:#0E5A60 !important; font-weight:800;">🎬 Video de Presentación (Sección About Us)</label>
         <p style="font-size:12px; color:#52606D; margin:2px 0 12px;">
           Puedes pegar un link de YouTube <strong>o</strong> subir el archivo de video directamente desde tu computador.
         </p>
 
         <div style="margin-bottom:10px;">
-          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60;">🔗 Opción 1: Pegar link de YouTube</label>
+          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60 !important;">🔗 Opción 1: Pegar link de YouTube</label>
           <input type="url" id="t-video" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/... o YouTube Short" value="${isYouTubeVideoUrl(existingVideoUrl) ? existingVideoUrl : ''}" style="margin-bottom:4px;" />
           <span style="font-size:11px; color:#64748b; display:block;">Acepta enlaces normales de YouTube, youtu.be y YouTube Shorts.</span>
         </div>
@@ -234,8 +239,8 @@ function showTeacherForm(item = null) {
         </div>
 
         <div>
-          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60;">📁 Opción 2: Subir video desde tu computador (MP4 / MOV / WebM)</label>
-          <input type="file" id="t-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" style="background:#FFFFFF; padding:8px; border-radius:10px; border:1px dashed #2A9D8F; width:100%; box-sizing:border-box;" />
+          <label class="admin-form-label" style="margin-top:0; font-size:12px; color:#0E5A60 !important;">📁 Opción 2: Subir video desde tu computador (MP4 / MOV / WebM)</label>
+          <input type="file" id="t-video-file" accept="video/mp4,video/webm,video/quicktime,video/*" style="background:#FFFFFF; color:#0E5A60; padding:8px; border-radius:10px; border:1px dashed #2A9D8F; width:100%; box-sizing:border-box;" />
           <span style="font-size:11px; color:#64748b; display:block; margin-top:4px;">Máx. 50 MB. Si seleccionas un archivo aquí, se sube directo a tu página y reemplaza el link de YouTube.</span>
         </div>
 
@@ -260,28 +265,20 @@ function showTeacherForm(item = null) {
       <label class="admin-form-label">Especialidad / Titular corto</label>
       <input type="text" id="t-headline" placeholder="Ej: Conversación, Cultura Colombiana &amp; Fluidez" value="${item?.headline || ''}" />
 
+      <label class="admin-form-label">🏷️ Etiquetas en About Us (separadas por coma)</label>
+      <input type="text" id="t-badges" placeholder="Ej: ✅ Native Speaker, ☕ Culture Coach, 🎶 Colombian Slang" value="${item?.badges || '✅ Native Speaker, ☕ Culture Coach, ⭐ Top Rated'}" />
+
       <label class="admin-form-label">Biografía / Descripción (Home, About Us y Reservas)</label>
       <textarea id="t-bio" rows="3" placeholder="Biografía / Especialidad">${item?.bio || ''}</textarea>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:6px;">
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-          <label class="admin-form-label" style="margin-top:0;">📷 Foto de Perfil (Reservas &amp; Portal)</label>
-          <input type="file" id="t-photo" accept="image/*" style="margin-bottom:6px;" />
-          <input type="url" id="t-photo-url" placeholder="O pega enlace de imagen (https://...)" value="${item?.photo_url || ''}" oninput="document.getElementById('t-photo-preview').src = this.value" />
-          <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
-            <img id="t-photo-preview" src="${item?.photo_url || 'https://placehold.co/96x96?text=Foto'}" style="width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid #0E5A60;" />
-            <span style="font-size:11px; color:#64748b;">Vista previa perfil</span>
-          </div>
-        </div>
-
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
-          <label class="admin-form-label" style="margin-top:0;">🖼️ Foto Especial para Home (Opcional)</label>
-          <input type="file" id="t-home-photo" accept="image/*" style="margin-bottom:6px;" />
-          <input type="url" id="t-home-photo-url" placeholder="O pega enlace para Home (https://...)" value="${item?.home_avatar_url || ''}" oninput="document.getElementById('t-home-photo-preview').src = this.value" />
-          <div style="display:flex; align-items:center; gap:10px; margin-top:8px;">
-            <img id="t-home-photo-preview" src="${item?.home_avatar_url || item?.photo_url || 'https://placehold.co/96x96?text=Home'}" style="width:48px; height:48px; border-radius:10px; object-fit:cover; border:2px solid #2A9D8F;" />
-            <span style="font-size:11px; color:#64748b;">Si está vacío usa la foto de perfil</span>
-          </div>
+      <!-- UNA SOLA FOTO UNIFICADA PARA HOME, ABOUT US, RESERVAS Y PORTAL -->
+      <div style="background:#FFFFFF; border:1px solid #e2e8f0; border-radius:12px; padding:14px; margin-top:6px; color:#0E5A60;">
+        <label class="admin-form-label" style="margin-top:0; color:#0E5A60 !important; font-weight:800;">📷 Foto de la Profesora (se usa en Home, About Us, Reservas y Portal)</label>
+        <input type="file" id="t-photo" accept="image/*" style="margin-bottom:8px; color:#0E5A60; background:#f8fafc; padding:8px; border-radius:8px; border:1px dashed #2A9D8F; width:100%; box-sizing:border-box;" />
+        <input type="url" id="t-photo-url" placeholder="O pega enlace de imagen (https://...)" value="${item?.photo_url || ''}" oninput="document.getElementById('t-photo-preview').src = this.value" />
+        <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+          <img id="t-photo-preview" src="${item?.photo_url || 'https://placehold.co/96x96?text=Foto'}" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid #0E5A60;" />
+          <span style="font-size:12px; color:#52606D;">Vista previa (una sola foto sincronizada en toda la página)</span>
         </div>
       </div>
 
@@ -327,6 +324,7 @@ function showTeacherForm(item = null) {
       const email = document.getElementById('t-email').value.trim();
       const accessPin = document.getElementById('t-pin').value.trim() || '1234';
       const headline = document.getElementById('t-headline').value.trim();
+      const badgesVal = (document.getElementById('t-badges')?.value || '').trim();
       const bio = document.getElementById('t-bio').value.trim();
       const order = parseInt(document.getElementById('t-order').value, 10) || 0;
       const ratingVal = parseFloat(document.getElementById('t-rating').value) || 5.0;
@@ -334,9 +332,7 @@ function showTeacherForm(item = null) {
       const ytUrlVal = (document.getElementById('t-video')?.value || '').trim();
       const videoFileInput = document.getElementById('t-video-file');
       const fileInput = document.getElementById('t-photo');
-      const homeFileInput = document.getElementById('t-home-photo');
       let photo_url = (document.getElementById('t-photo-url')?.value || '').trim() || item?.photo_url || null;
-      let home_avatar_url = (document.getElementById('t-home-photo-url')?.value || '').trim() || null;
       let video_url = clearExistingVideo ? null : (existingVideoUrl || null);
 
       // Prioridad 1: archivo de video subido desde el computador
@@ -379,23 +375,13 @@ function showTeacherForm(item = null) {
         photo_url = urlData.publicUrl;
       }
 
-      if (homeFileInput && homeFileInput.files[0]) {
-        if (submitBtn) submitBtn.innerText = 'Subiendo foto de Home...';
-        const file = homeFileInput.files[0];
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-        const fileName = `teachers/home_${Date.now()}_${safeName}`;
-        const { error: uploadError } = await supabaseClient.storage.from('photos').upload(fileName, file);
-        if (uploadError) { alert('Error subiendo foto de Home: ' + uploadError.message); return; }
-        const { data: urlData } = supabaseClient.storage.from('photos').getPublicUrl(fileName);
-        home_avatar_url = urlData.publicUrl;
-      }
-
+      // Una sola foto sincronizada en Home, About Us, Reservas y Portal
       const teacherPayload = {
         name,
         city,
         bio: bio || headline,
         photo_url,
-        home_avatar_url,
+        home_avatar_url: photo_url,
         video_url,
         display_order: order
       };
@@ -418,10 +404,12 @@ function showTeacherForm(item = null) {
       }
 
       if (savedTeacherId) {
-        await supabaseClient.from('site_content').upsert([{ key: `teacher_rating_${savedTeacherId}`, value: ratingStr }], { onConflict: 'key' });
+        const metaRows = [{ key: `teacher_rating_${savedTeacherId}`, value: ratingStr }];
+        if (badgesVal) metaRows.push({ key: `teacher_badges_${savedTeacherId}`, value: badgesVal });
+        await supabaseClient.from('site_content').upsert(metaRows, { onConflict: 'key' });
       }
 
-      // 2. Sincronizar en tabla 'tutors' (PIN, correo, disponibilidad, portal /tutor y reservas)
+      // 2. Sincronizar en tabla 'tutors' (PIN, correo, foto unificada, video, portal /tutor y reservas)
       const tutorPayload = {
         name,
         rating: ratingVal,
@@ -429,7 +417,7 @@ function showTeacherForm(item = null) {
         headline: headline || bio,
         bio: bio || headline,
         video_url,
-        home_avatar_url,
+        home_avatar_url: photo_url,
         updated_at: new Date().toISOString()
       };
       if (email) tutorPayload.email = email;

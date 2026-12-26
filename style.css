@@ -2067,20 +2067,23 @@ section[id] { scroll-margin-top: 80px; }
 }
 .about-video-book-pill {
   position: absolute !important;
-  bottom: 14px !important;
-  right: 14px !important;
+  top: 12px !important;
+  right: 12px !important;
+  bottom: auto !important;
   z-index: 20 !important;
+  width: 38px !important;
+  height: 38px !important;
   background: var(--gold, #F2B705) !important;
   color: #0E5A60 !important;
   font-weight: 800 !important;
-  font-size: 12px !important;
-  padding: 8px 16px !important;
-  border-radius: 9999px !important;
+  font-size: 16px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.28) !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  justify-content: center !important;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
   cursor: pointer !important;
 }

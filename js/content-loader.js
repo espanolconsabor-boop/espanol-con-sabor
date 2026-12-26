@@ -64,15 +64,22 @@ async function loadTeachers() {
     return '';
   };
 
-  // Cargar calificaciones si hay en site_content
+  // Cargar calificaciones y etiquetas personalizadas desde site_content
   let ratingsMap = {};
+  let badgesMap = {};
   try {
-    const { data: ratingsData } = await supabaseClient.from('site_content').select('*').like('key', 'teacher_rating_%');
-    (ratingsData || []).forEach(r => {
+    const [ratingsRes, badgesRes] = await Promise.all([
+      supabaseClient.from('site_content').select('*').like('key', 'teacher_rating_%'),
+      supabaseClient.from('site_content').select('*').like('key', 'teacher_badges_%')
+    ]);
+    (ratingsRes.data || []).forEach(r => {
       ratingsMap[r.key.replace('teacher_rating_', '')] = r.value;
     });
+    (badgesRes.data || []).forEach(b => {
+      badgesMap[b.key.replace('teacher_badges_', '')] = b.value;
+    });
   } catch (rErr) {
-    console.warn('Error loading ratings:', rErr);
+    console.warn('Error loading teacher metadata:', rErr);
   }
 
   // 1. Cargar desde 'teachers' (fuente de verdad para ciudad, orden y datos configurados en admin)
@@ -121,7 +128,8 @@ async function loadTeachers() {
         headline: tutor.headline || t.bio || 'Native Spanish Instructor',
         bio: tutor.bio || t.bio || 'Especialista en conversación y cultura colombiana con enfoque práctico y personalizado.',
         video_url: t.video_url || tutor.video_url || null,
-        rating: tutor.rating ?? ratingsMap[t.id] ?? t.rating ?? 5.0
+        rating: tutor.rating ?? ratingsMap[t.id] ?? t.rating ?? 5.0,
+        badges: badgesMap[t.id] || ''
       };
     });
   } else if (tutorsList.length) {
@@ -213,11 +221,16 @@ async function loadTeachers() {
         </div>
       `;
 
+      const badgeItems = (t.badges && t.badges.trim())
+        ? t.badges.split(',').map(s => s.trim()).filter(Boolean)
+        : ['✅ Native Speaker', '☕ Culture Coach', '⭐ Top Rated'];
+      const badgesHtml = badgeItems.map(b => `<span class="trust-badge">${b}</span>`).join('');
+
       return `
         <article class="about-teacher-row-card" id="about-teacher-${slug || t.id}">
           <div class="about-teacher-media">
             ${videoMarkup}
-            <a href="${bookHref}" class="about-video-book-pill">📅 Book with ${firstName} →</a>
+            <a href="${bookHref}" class="about-video-book-pill" title="Book with ${firstName}" aria-label="Book with ${firstName}">📅</a>
           </div>
           <div class="about-teacher-content">
             <div class="about-teacher-top">
@@ -233,9 +246,7 @@ async function loadTeachers() {
             <p class="about-teacher-headline">${t.headline || 'Native Spanish Instructor'}</p>
             <p class="about-teacher-bio">${t.bio || 'Especialista en conversación y cultura colombiana con enfoque práctico y personalizado.'}</p>
             <div class="teacher-badges" style="margin-bottom: 20px;">
-              <span class="trust-badge">✅ Native Speaker</span>
-              <span class="trust-badge">☕ Culture Coach</span>
-              <span class="trust-badge">⭐ Top Rated</span>
+              ${badgesHtml}
             </div>
             <a href="${bookHref}" class="btn-book-teacher" style="display:inline-block; width: auto; padding: 12px 28px; text-decoration: none;">Book with ${firstName} →</a>
           </div>

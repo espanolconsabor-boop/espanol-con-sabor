@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261111_v5" />
+  <link rel="stylesheet" href="style.css?v=20261225d" />
 
   <!-- Critical Layout Overrides (Guaranteed Instant Cache-Bust) -->
   <style>
@@ -854,59 +854,6 @@
       </div>
     </section>
 
-    <!-- Interactive Level Quiz Section -->
-    <section class="quiz-section" id="quiz-section">
-      <div class="container">
-        <div class="quiz-card" id="quiz-card">
-          
-          <!-- Quiz Question View -->
-          <div id="quiz-question-view">
-            <div class="quiz-header">
-              <span class="section-tag">2-Minute Interactive Assessment</span>
-              <h2 style="font-size: 2rem; font-weight: 800; color: var(--teal-deep); margin-top: 8px;">What's Your Colombian Spanish Level?</h2>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 580px; margin: 6px auto 0;">Answer 5 quick real-life travel situations to diagnose your level and find your ideal native Colombian teacher.</p>
-              
-              <div class="quiz-progress-bar">
-                <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
-              </div>
-              <span class="quiz-q-num" id="quiz-q-counter">Question 1 of 5</span>
-              <h3 class="quiz-question-text" id="quiz-question-text">Loading question...</h3>
-            </div>
-
-            <div class="quiz-options-grid" id="quiz-options-grid">
-              <!-- Dynamically populated options -->
-            </div>
-          </div>
-
-          <!-- Quiz Result View (Hidden initially) -->
-          <div class="quiz-result-box" id="quiz-result-view">
-            <span class="quiz-result-badge" id="quiz-result-level-badge">Level Diagnosis</span>
-            <h3 class="quiz-result-title" id="quiz-result-title">Your Level: B1 Intermediate</h3>
-            <p class="quiz-result-desc" id="quiz-result-desc">Explanation text...</p>
-
-            <div class="quiz-teacher-recommendation" id="quiz-teacher-rec">
-              <img id="quiz-rec-avatar" src="https://xpmyayjtowdhrjdbezas.supabase.co/storage/v1/object/public/photos/teachers/1794456639987_IMG_6253.JPG" alt="Recommended Native Teacher" class="quiz-rec-avatar" />
-              <div class="quiz-rec-info">
-                <div class="quiz-q-num" style="margin-bottom:2px;">Recommended Native Teacher</div>
-                <h4 id="quiz-rec-name">María Izquierdo (Bogotá)</h4>
-                <p id="quiz-rec-bio">Expert in building speaking confidence from your very first conversation.</p>
-              </div>
-            </div>
-
-            <div class="quiz-result-actions">
-              <a href="reservar" class="btn-primary btn-lg" id="quiz-book-btn">
-                📅 Book Your $15 Trial Class Now →
-              </a>
-              <button class="btn-plan btn-plan--outline" onclick="resetQuiz()" style="cursor:pointer; padding: 14px 24px;">
-                🔄 Retake Quiz
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
     <!-- Testimonials Gallery (Single Row Carousel with Arrows) -->
     <section class="testimonials" id="testimonials-section">
       <div class="container">
@@ -992,42 +939,6 @@
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Pricing Overview on Home (Conversion Boost) -->
-    <section class="home-pricing-preview" id="home-pricing-preview" style="padding: 72px 0; background: #FDF8EC;">
-      <div class="container">
-        <div class="section-header" style="text-align: center; margin-bottom: 36px;">
-          <span class="section-tag">Transparent Pricing</span>
-          <h2 class="section-title">Start Simple, Grow at Your Own Pace</h2>
-          <p class="section-sub">Begin with a 30-minute trial class or jump straight into our most popular monthly plan. Cancel anytime.</p>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 720px; margin: 0 auto;">
-          <div style="background: #FFFFFF; border: 1.5px solid rgba(14,90,96,0.12); border-radius: 20px; padding: 30px 26px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.04);">
-            <div>
-              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F; text-transform: uppercase; letter-spacing: 0.04em;">🚀 First Lesson</div>
-              <h3 style="font-size: 1.35rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Trial Class</h3>
-              <div style="font-size: 2.25rem; font-weight: 900; color: #0E5A60; line-height: 1;">$15 <span style="font-size: 0.88rem; font-weight: 600; color: #64748B;">/30 min</span></div>
-              <p style="font-size: 0.9rem; color: #52606D; margin: 14px 0 22px;">Level assessment, personalized roadmap &amp; zero commitment.</p>
-            </div>
-            <a href="#book" onclick="showTab('book'); return false;" class="btn-secondary" style="display: block; text-align: center; text-decoration: none; padding: 12px 18px; border-radius: 12px; font-weight: 700;">See Trial Details →</a>
-          </div>
-
-          <div style="background: #FFFFFF; border: 2.5px solid #F2B705; border-radius: 20px; padding: 30px 26px; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 24px rgba(14,90,96,0.1); position: relative;">
-            <span style="position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #F2B705; color: #0E5A60; font-size: 0.74rem; font-weight: 800; padding: 4px 14px; border-radius: 999px; white-space: nowrap;">★ Most Popular</span>
-            <div>
-              <div style="font-size: 0.82rem; font-weight: 700; color: #2A9D8F;">☕ Cafetera</div>
-              <h3 style="font-size: 1.35rem; font-weight: 800; color: #0E5A60; margin: 6px 0 12px;">Growth</h3>
-              <div style="font-size: 2.25rem; font-weight: 900; color: #0E5A60; line-height: 1;">$16 <span style="font-size: 0.88rem; font-weight: 600; color: #64748B;">/lesson</span></div>
-              <p style="font-size: 0.9rem; color: #52606D; margin: 14px 0 22px;">8 private 50-min classes / month ($128/mo) + conversation tables.</p>
-            </div>
-            <a href="#book" onclick="showTab('book'); return false;" class="btn-primary" style="display: block; text-align: center; text-decoration: none; padding: 12px 18px; border-radius: 12px; font-weight: 800;">View Cafetera Plan →</a>
-          </div>
-        </div>
-        <div style="text-align: center; margin-top: 28px;">
-          <a href="#book" onclick="showTab('book'); return false;" class="btn-secondary" style="display: inline-block; text-decoration: none; padding: 12px 28px; border-radius: 999px; font-weight: 800; font-size: 0.95rem;">Explore All Plans →</a>
         </div>
       </div>
     </section>
@@ -1224,8 +1135,7 @@
               <span class="credential-badge">4+ Years Teaching Experience</span>
             </div>
             <blockquote class="founder-quote">"I didn't just want to teach grammar rules. I wanted to share the music, the warmth, the joy of speaking Spanish the way we Colombians do — with heart."</blockquote>
-            <p class="founder-text">María founded Español con Sabor after 4+ years of teaching Spanish on international platforms. Frustrated by textbook-heavy approaches that left students sounding robotic, she developed a cultural immersion methodology that weaves Colombian music, literature, food, and daily life into every lesson.</p>
-            <p class="founder-text">Today, the school has grown to a team of expert native tutors, students from 12+ countries, and one clear mission: make Colombian Spanish accessible, joyful, and genuinely transformative.</p>
+            <p class="founder-text">After 4+ years teaching Spanish online, María founded Español con Sabor to bring real Colombian culture, warmth, and natural conversation to every 1-on-1 lesson.</p>
           </div>
         </div>
       </div>
@@ -1249,7 +1159,7 @@
                   <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Bogotá</span>
                 </div>
               </div>
-              <a href="reservar.html?tutor=maria" class="about-video-book-pill">📅 Book with María →</a>
+              <a href="reservar.html?tutor=maria" class="about-video-book-pill" title="Book with María" aria-label="Book with María">📅</a>
             </div>
             <div class="about-teacher-content">
               <div class="about-teacher-top">
@@ -1281,7 +1191,7 @@
                   <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Cartagena</span>
                 </div>
               </div>
-              <a href="reservar.html?tutor=daniela" class="about-video-book-pill">📅 Book with Daniela →</a>
+              <a href="reservar.html?tutor=daniela" class="about-video-book-pill" title="Book with Daniela" aria-label="Book with Daniela">📅</a>
             </div>
             <div class="about-teacher-content">
               <div class="about-teacher-top">
@@ -1313,7 +1223,7 @@
                   <span class="about-play-sub" style="background:rgba(255,255,255,0.92); color:#0E5A60; font-weight:700; padding:6px 12px; border-radius:999px; font-size:0.78rem;">🇨🇴 Native Tutor · Bogotá</span>
                 </div>
               </div>
-              <a href="reservar.html?tutor=valentina" class="about-video-book-pill">📅 Book with Valentina →</a>
+              <a href="reservar.html?tutor=valentina" class="about-video-book-pill" title="Book with Valentina" aria-label="Book with Valentina">📅</a>
             </div>
             <div class="about-teacher-content">
               <div class="about-teacher-top">
@@ -1653,7 +1563,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-client.js"></script>
-  <script src="js/content-loader.js?v=20261225a"></script>
+  <script src="js/content-loader.js?v=20261225d"></script>
   <script src="app.js"></script>
   <script src="js/interactive-tools.js?v=20261216" defer></script>
 </body>
