@@ -7,11 +7,11 @@ async function renderBookingsManager(container) {
   container.innerHTML = `
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
       <div>
-        <h2 style="color: #0E5A60; margin: 0 0 4px 0; font-size: 22px;">📅 Gestión de Clases & Agendamiento</h2>
-        <p style="color: #666; margin: 0; font-size: 13px;">Monitoreo en tiempo real de reservas, pagos Rapyd y tutoras oficiales.</p>
+        <h2 style="color: #0E5A60; margin: 0 0 4px 0; font-size: 22px;">📅 Gestión de Clases &amp; Agendamiento</h2>
+        <p style="color: #666; margin: 0; font-size: 13px;">Monitoreo en tiempo real de reservas, suscripciones PayPal y enlaces de reserva.</p>
       </div>
       <div style="background: #e6f4ea; color: #137333; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #ceead6;">
-        ● Supabase & Rapyd En Vivo
+        ● Supabase &amp; PayPal En Vivo
       </div>
     </div>
 
@@ -19,87 +19,11 @@ async function renderBookingsManager(container) {
     <div style="display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; overflow-x: auto;">
       <button onclick="switchBookingSubtab('calendar')" id="btn-subtab-calendar" class="admin-tab active" style="font-size: 13px;">🗓️ Reservas y Calendario</button>
       <button onclick="switchBookingSubtab('subscriptions')" id="btn-subtab-subs" class="admin-tab" style="font-size: 13px;">💳 Suscripciones Mensuales</button>
-      <button onclick="switchBookingSubtab('tutors')" id="btn-subtab-tutors" class="admin-tab" style="font-size: 13px;">👩‍🏫 Tutoras Oficiales</button>
       <button onclick="switchBookingSubtab('links')" id="btn-subtab-links" class="admin-tab" style="font-size: 13px;">🔗 Enlaces de Reserva</button>
     </div>
 
     <div id="booking-subtab-content">
       <p style="color: #888; text-align: center; padding: 30px;">Cargando datos desde Supabase...</p>
-    </div>
-
-    <!-- Modal Editar Tutora -->
-    <div id="modal-edit-tutor" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999; align-items: center; justify-content: center; padding: 16px;">
-      <div style="background: white; border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #eee; padding-bottom: 12px;">
-          <h3 id="modal-tutor-title" style="margin: 0; color: #0E5A60; font-size: 18px;">Editar Perfil de Tutora</h3>
-          <button onclick="closeTutorModal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #888;">&times;</button>
-        </div>
-        <form id="form-edit-tutor" onsubmit="saveTutorChanges(event)" style="display: flex; flex-direction: column; gap: 14px;">
-          <input type="hidden" id="edit-tutor-id" />
-          
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Nombre Completo</label>
-            <input type="text" id="edit-tutor-name" required style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Correo Electrónico (Notificaciones & Google Cal)</label>
-            <input type="email" id="edit-tutor-email" required style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Foto de Perfil (Reservas & Portal)</label>
-            <input type="file" id="edit-tutor-file" accept="image/*" style="font-size: 12px; margin-bottom: 6px; width: 100%;" />
-            <input type="url" id="edit-tutor-avatar" placeholder="O pega el enlace de la imagen (https://...)" oninput="document.getElementById('edit-tutor-avatar-preview').src = this.value" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-            <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
-              <img id="edit-tutor-avatar-preview" src="" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #0E5A60;" />
-              <span style="font-size: 11px; color: #666;">Vista previa perfil</span>
-            </div>
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #0E5A60; margin-bottom: 4px;">🖼️ Foto Especial para Home (Opcional - Imagen distinta para el inicio)</label>
-            <input type="file" id="edit-tutor-home-file" accept="image/*" style="font-size: 12px; margin-bottom: 6px; width: 100%;" />
-            <input type="url" id="edit-tutor-home-avatar" placeholder="O pega el enlace de la imagen para Home (https://...)" oninput="document.getElementById('edit-tutor-home-preview').src = this.value" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-            <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
-              <img id="edit-tutor-home-preview" src="" style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 2px solid #2A9D8F;" />
-              <span style="font-size: 11px; color: #666;">Vista previa Home (si no subes una, se usará la foto de perfil)</span>
-            </div>
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #0E5A60; margin-bottom: 4px;">🎬 Video de YouTube (Presentación en About Us)</label>
-            <input type="url" id="edit-tutor-video-url" placeholder="https://www.youtube.com/watch?v=... o https://youtu.be/..." style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-            <small style="display: block; font-size: 11px; color: #666; margin-top: 4px;">Pega el enlace del video de YouTube donde la tutora se presenta para que los alumnos escuchen su voz y acento.</small>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div>
-              <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Calificación ⭐ (0.0 a 5.0)</label>
-              <input type="number" id="edit-tutor-rating" step="0.1" min="1" max="5" value="5.0" required style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; font-weight: 700; color: #0E5A60; box-sizing: border-box;" />
-            </div>
-            <div>
-              <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Código PIN de Acceso</label>
-              <input type="text" id="edit-tutor-pin" maxlength="6" required placeholder="Ej: 1024" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: 2px; color: #0E5A60; box-sizing: border-box;" />
-            </div>
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Especialidad / Título</label>
-            <input type="text" id="edit-tutor-headline" placeholder="Ej: Conversación, Cultura & DELE" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;" />
-          </div>
-
-          <div>
-            <label style="display: block; font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px;">Biografía / Descripción Breve</label>
-            <textarea id="edit-tutor-bio" rows="3" style="width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 13px; box-sizing: border-box;"></textarea>
-          </div>
-
-          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; border-top: 1px solid #eee; padding-top: 14px;">
-            <button type="button" onclick="closeTutorModal()" style="padding: 8px 16px; border: 1px solid #ccc; background: white; border-radius: 8px; font-size: 13px; cursor: pointer;">Cancelar</button>
-            <button type="submit" id="btn-save-tutor" style="padding: 8px 18px; border: none; background: #0E5A60; color: white; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;">Guardar Cambios ✓</button>
-          </div>
-        </form>
-      </div>
     </div>
   `;
 
@@ -110,17 +34,14 @@ async function renderBookingsManager(container) {
 async function switchBookingSubtab(subtab) {
   const calBtn = document.getElementById('btn-subtab-calendar');
   const subsBtn = document.getElementById('btn-subtab-subs');
-  const tutBtn = document.getElementById('btn-subtab-tutors');
   const lnkBtn = document.getElementById('btn-subtab-links');
 
   if (calBtn) calBtn.classList.toggle('active', subtab === 'calendar');
   if (subsBtn) subsBtn.classList.toggle('active', subtab === 'subscriptions');
-  if (tutBtn) tutBtn.classList.toggle('active', subtab === 'tutors');
   if (lnkBtn) lnkBtn.classList.toggle('active', subtab === 'links');
 
   if (subtab === 'calendar') await loadBookingsCalendarView();
   if (subtab === 'subscriptions') await loadBookingsSubscriptionsView();
-  if (subtab === 'tutors') await loadBookingsTutorsView();
   if (subtab === 'links') await loadBookingsLinksView();
 }
 
@@ -562,170 +483,7 @@ async function loadBookingsCalendarView() {
   }
 }
 
-async function loadBookingsTutorsView() {
-  const container = document.getElementById('booking-subtab-content');
-  if (!container) return;
-
-  const { data: tutors } = await supabaseClient.from('tutors').select('*').order('name');
-
-  window._saborTutorsCache = tutors || [];
-
-  container.innerHTML = `
-    <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-      <p style="color: #666; font-size: 13px; margin: 0;">Gestiona la información de las tutoras oficiales, sus fotos, tarifas y códigos de acceso.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
-      ${(tutors || [])
-        .map(
-          (t) => `
-        <div style="background: white; border: 1px solid #eaeaea; border-radius: 16px; padding: 22px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-              <div style="display: flex; align-items: center; gap: 14px;">
-                <img src="${t.avatar_url || 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2'}" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid #0E5A60;" />
-                <div>
-                  <h4 style="margin: 0; color: #0E5A60; font-size: 17px; font-weight: 800;">${t.name}</h4>
-                  <p style="margin: 2px 0 0 0; color: #777; font-size: 12px;">${t.email}</p>
-                </div>
-              </div>
-              <span style="background: #e6f4ea; color: #137333; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700;">Activa</span>
-            </div>
-
-            <p style="font-size: 12px; color: #2A9D8F; font-weight: 700; margin: 0 0 6px 0;">${t.headline || 'Tutora Oficial de Español'}</p>
-            <p style="font-size: 12px; color: #555; line-height: 1.5; margin: 0 0 16px 0;">${t.bio || 'Especialista en conversación y cultura colombiana.'}</p>
-          </div>
-
-          <div style="padding-top: 14px; border-top: 1px solid #f0f0f0;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px;">
-              <span>⭐ Calificación: <strong style="color: #0E5A60; font-size: 13px;">${parseFloat(t.rating || 5.0).toFixed(1)} / 5.0</strong></span>
-              <span style="background: #FFF3D6; color: #0E5A60; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; border: 1px solid #F2B705/30;">PIN Portal: <strong>${t.access_pin || '1234'}</strong></span>
-            </div>
-            <button onclick="openTutorModal('${t.id}')" style="width: 100%; padding: 8px 14px; background: #0E5A60; color: white; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;">
-              ✏️ Editar Datos, Calificación & Foto
-            </button>
-          </div>
-        </div>
-      `
-        )
-        .join('')}
-    </div>
-  `;
-}
-
-function openTutorModal(tutorId) {
-  const tutor = (window._saborTutorsCache || []).find((t) => t.id === tutorId);
-  if (!tutor) return;
-
-  document.getElementById('edit-tutor-id').value = tutor.id;
-  document.getElementById('edit-tutor-name').value = tutor.name || '';
-  document.getElementById('edit-tutor-email').value = tutor.email || '';
-  document.getElementById('edit-tutor-avatar').value = tutor.avatar_url || '';
-  document.getElementById('edit-tutor-avatar-preview').src = tutor.avatar_url || '';
-  document.getElementById('edit-tutor-home-avatar').value = tutor.home_avatar_url || '';
-  document.getElementById('edit-tutor-home-preview').src = tutor.home_avatar_url || tutor.avatar_url || '';
-  document.getElementById('edit-tutor-video-url').value = tutor.video_url || '';
-  document.getElementById('edit-tutor-rating').value = (parseFloat(tutor.rating) || 5.0).toFixed(1);
-  document.getElementById('edit-tutor-pin').value = tutor.access_pin || '1234';
-  document.getElementById('edit-tutor-headline').value = tutor.headline || '';
-  document.getElementById('edit-tutor-bio').value = tutor.bio || '';
-  const fileInput = document.getElementById('edit-tutor-file');
-  if (fileInput) fileInput.value = '';
-  const homeFileInput = document.getElementById('edit-tutor-home-file');
-  if (homeFileInput) homeFileInput.value = '';
-
-  const modal = document.getElementById('modal-edit-tutor');
-  modal.style.display = 'flex';
-}
-
-function closeTutorModal() {
-  const modal = document.getElementById('modal-edit-tutor');
-  if (modal) modal.style.display = 'none';
-}
-
-async function saveTutorChanges(e) {
-  e.preventDefault();
-  const btn = document.getElementById('btn-save-tutor');
-  btn.disabled = true;
-  btn.innerText = 'Guardando en Supabase...';
-
-  const tutorId = document.getElementById('edit-tutor-id').value;
-  let avatarUrl = document.getElementById('edit-tutor-avatar').value.trim();
-  const fileInput = document.getElementById('edit-tutor-file');
-  let homeAvatarUrl = document.getElementById('edit-tutor-home-avatar').value.trim();
-  const homeFileInput = document.getElementById('edit-tutor-home-file');
-  const videoUrlVal = document.getElementById('edit-tutor-video-url').value.trim();
-
-  try {
-    if (fileInput && fileInput.files && fileInput.files[0]) {
-      btn.innerText = 'Subiendo foto a Supabase...';
-      const file = fileInput.files[0];
-      const fileName = `teachers/${Date.now()}_${file.name}`;
-      const { error: uploadError } = await supabaseClient.storage.from('photos').upload(fileName, file);
-      if (uploadError) throw new Error('Error subiendo foto: ' + uploadError.message);
-      const { data: urlData } = supabaseClient.storage.from('photos').getPublicUrl(fileName);
-      avatarUrl = urlData.publicUrl;
-    }
-
-    if (homeFileInput && homeFileInput.files && homeFileInput.files[0]) {
-      btn.innerText = 'Subiendo foto de Home a Supabase...';
-      const file = homeFileInput.files[0];
-      const fileName = `teachers/home_${Date.now()}_${file.name}`;
-      const { error: uploadError } = await supabaseClient.storage.from('photos').upload(fileName, file);
-      if (uploadError) throw new Error('Error subiendo foto de Home: ' + uploadError.message);
-      const { data: urlData } = supabaseClient.storage.from('photos').getPublicUrl(fileName);
-      homeAvatarUrl = urlData.publicUrl;
-    }
-
-    const ratingNum = parseFloat(document.getElementById('edit-tutor-rating').value) || 5.0;
-    const nameVal = document.getElementById('edit-tutor-name').value.trim();
-    const emailVal = document.getElementById('edit-tutor-email').value.trim();
-    const pinVal = document.getElementById('edit-tutor-pin').value.trim();
-    const headlineVal = document.getElementById('edit-tutor-headline').value.trim();
-    const bioVal = document.getElementById('edit-tutor-bio').value.trim();
-
-    const updates = {
-      name: nameVal,
-      email: emailVal,
-      avatar_url: avatarUrl,
-      home_avatar_url: homeAvatarUrl || null,
-      video_url: videoUrlVal || null,
-      rating: ratingNum,
-      access_pin: pinVal,
-      headline: headlineVal,
-      bio: bioVal,
-      updated_at: new Date().toISOString(),
-    };
-
-    const { error } = await supabaseClient.from('tutors').update(updates).eq('id', tutorId);
-    if (error) throw error;
-
-    // Sync to teachers table if present
-    try {
-      const firstName = nameVal.split(' ')[0];
-      const teacherUpdates = {
-        name: nameVal,
-        photo_url: avatarUrl,
-        home_avatar_url: homeAvatarUrl || null,
-        video_url: videoUrlVal || null,
-        bio: headlineVal || bioVal,
-        rating: ratingNum
-      };
-      await supabaseClient.from('teachers').update(teacherUpdates).ilike('name', `%${firstName}%`);
-    } catch (syncErr) {
-      console.warn('Sync to teachers table skipped:', syncErr);
-    }
-
-    alert('¡Datos de la tutora actualizados con éxito en Supabase!');
-    closeTutorModal();
-    await loadBookingsTutorsView();
-  } catch (err) {
-    alert('Error al guardar: ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = 'Guardar Cambios ✓';
-  }
-}
+// Gestión unificada de Profesores y Tutoras Oficiales movida a la pestaña principal 'Profesores' (js/admin-teachers.js)
 
 const ACADEMY_BOOKING_DOMAIN = 'https://espanolconsaboracademy.com';
 
