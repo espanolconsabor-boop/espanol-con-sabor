@@ -806,11 +806,11 @@
     .weekday-pills-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 10px;
+      margin-top: 10px;
     }
     .weekday-pill {
-      padding: 9px 14px;
+      padding: 9px 15px;
       border-radius: 12px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
@@ -834,11 +834,11 @@
     .time-pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
+      gap: 10px;
+      margin-top: 10px;
     }
     .routine-time-pill {
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 11px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
@@ -1236,22 +1236,11 @@
             </div>
           </div>
 
-          <!-- Mode 2: Auto-Schedule Same Day & Time Every Week (Interactive Weekday Pills) -->
+          <!-- Mode 2: Auto-Schedule Same Day & Time Every Week (Clean & Spacious) -->
           <div id="schedule-view-auto" class="auto-schedule-box hidden">
-            <div class="auto-schedule-header">
-              <h4 class="auto-schedule-title">
-                <span>⚡</span>
-                <span>Auto-Schedule Every Week (Same Day &amp; Time)</span>
-              </h4>
-              <span class="auto-schedule-badge">Save Time</span>
-            </div>
-            <p class="auto-schedule-sub">
-              <strong>Save time and reach your Spanish goals faster</strong> — lock in your favorite day(s) and time so your full month is scheduled automatically in one click.
-            </p>
-
-            <div class="space-y-4">
-              <div>
-                <label class="routine-picker-label">Choose your recurring weekday(s) <span id="routine-days-hint" style="font-weight:500; text-transform:none; color:#52606D;">(e.g. Every Tue, or Every Tue &amp; Thu)</span></label>
+            <div>
+              <div style="margin-bottom: 22px;">
+                <label class="routine-picker-label" style="display:block; margin-bottom:2px;">Choose your recurring weekday(s)</label>
                 <div class="weekday-pills-row" id="routine-weekday-pills">
                   <button type="button" class="weekday-pill" data-day="1" onclick="toggleRoutineWeekday(1, this)">Every Mon</button>
                   <button type="button" class="weekday-pill selected" data-day="2" onclick="toggleRoutineWeekday(2, this)">Every Tue</button>
@@ -1263,8 +1252,8 @@
                 </div>
               </div>
 
-              <div>
-                <label class="routine-picker-label">Preferred Time (same time every session)</label>
+              <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(14, 90, 96, 0.08);">
+                <label class="routine-picker-label" style="display:block; margin-bottom:2px;">Preferred Time</label>
                 <div class="time-pill-row" id="routine-time-pills">
                   <button type="button" class="routine-time-pill" data-time="09:00 AM" onclick="selectRoutineTime('09:00 AM', this)">09:00 AM</button>
                   <button type="button" class="routine-time-pill selected" data-time="10:30 AM" onclick="selectRoutineTime('10:30 AM', this)">10:30 AM</button>
@@ -1276,10 +1265,10 @@
               </div>
             </div>
 
-            <div class="auto-schedule-footer">
+            <div class="auto-schedule-footer" style="margin-top: 22px;">
               <div class="flexible-rescheduling-badge">
                 <span>🔄</span>
-                <span><strong>Flexible Rescheduling:</strong> Need to move one date later? Free 24h rescheduling anytime.</span>
+                <span>Free 24h flexible rescheduling anytime</span>
               </div>
               <button type="button" onclick="applyWeeklyRoutine()" class="btn-primary-action">
                 <span>⚡ Auto-Schedule My Month →</span>
@@ -2254,20 +2243,25 @@
             slots.forEach(s => timeSet.add(s.label));
           }
         });
-        const times = timeSet.size > 0 ? Array.from(timeSet) : WEEKLY_SLOTS_FALLBACK;
+        const toMinutes = (lbl) => {
+          const m = String(lbl || '').match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+          if (!m) return 9999;
+          let h = parseInt(m[1], 10);
+          const min = parseInt(m[2], 10);
+          const ap = m[3].toUpperCase();
+          if (ap === 'PM' && h !== 12) h += 12;
+          if (ap === 'AM' && h === 12) h = 0;
+          return h * 60 + min;
+        };
+        const times = (timeSet.size > 0 ? Array.from(timeSet) : WEEKLY_SLOTS_FALLBACK)
+          .slice()
+          .sort((a, b) => toMinutes(a) - toMinutes(b));
         if (!times.includes(routineSelectedTime) && times.length > 0) {
           routineSelectedTime = times[0];
         }
         timeContainer.innerHTML = times.map(t => `
           <button type="button" class="routine-time-pill${t === routineSelectedTime ? ' selected' : ''}" data-time="${t}" onclick="selectRoutineTime('${t}', this)">${t}</button>
         `).join('');
-      }
-
-      const hint = document.getElementById('routine-days-hint');
-      if (hint) {
-        if (totalPlanClasses >= 12) hint.innerText = '(pick 2–3 days/week, e.g. Mon, Wed & Fri)';
-        else if (totalPlanClasses >= 8) hint.innerText = '(pick 2 days/week, e.g. Tue & Thu)';
-        else hint.innerText = '(pick 1 day/week, e.g. Every Tue)';
       }
     }
 
@@ -2696,7 +2690,7 @@
         // Update Mobile Step Indicator Text
         const mobileStepTitles = {
           1: 'Step 1 of 4 · Choose Your Teacher',
-          2: isMemberFlow ? (totalPlanClasses > 0 ? `Step 2 · Schedule Your ${totalPlanClasses} Monthly Classes` : 'My Monthly Classes') : (isSubscriptionFlow ? 'Step 2 of 4 · Your Details' : 'Step 2 of 4 · Date & Time'),
+          2: isMemberFlow ? (totalPlanClasses > 0 ? 'Step 2 · Schedule Your Monthly Classes' : 'My Monthly Classes') : (isSubscriptionFlow ? 'Step 2 of 4 · Your Details' : 'Step 2 of 4 · Date & Time'),
           3: isMemberFlow ? 'Step 3 · Confirmation' : (isSubscriptionFlow ? 'Step 3 of 4 · Secure Payment' : 'Step 3 of 4 · Your Details'),
           4: isSubscriptionFlow ? 'Step 4 of 4 · Schedule Classes' : 'Step 4 of 4 · Secure Payment'
         };
@@ -3141,10 +3135,13 @@
       if (toggleWrap) toggleWrap.classList.remove('hidden');
 
       const titleEl = document.getElementById('schedule-step-title');
-      if (titleEl) titleEl.innerText = isMemberFlow ? `Schedule Your ${totalPlanClasses} Monthly Classes` : `Schedule Your ${totalPlanClasses} Classes (50 min each)`;
+      if (titleEl) titleEl.innerText = isMemberFlow ? 'Schedule Your Monthly Classes' : `Schedule Your ${totalPlanClasses} Classes (50 min each)`;
 
       const subEl = document.getElementById('schedule-step-sub');
-      if (subEl) subEl.innerText = `Pick each session on the weekly calendar below, or switch to Auto-Schedule to repeat the same day and time every week.`;
+      if (subEl) {
+        subEl.innerText = '';
+        subEl.classList.add('hidden');
+      }
 
       if (totalPlanClasses >= 12) routineSelectedDays = [1, 3, 5];
       else if (totalPlanClasses >= 8) routineSelectedDays = [2, 4];
